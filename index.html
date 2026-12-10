@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101914">
+  <title>BandarGame — Work B</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b110e;--panel:#131d17;--raised:#1b281f;--line:#304036;--text:#f2f4e9;--muted:#a6b6a8;--accent:#ceef78;--ink:#172014;--radius:20px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0 0,#26352355,transparent 55%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+    button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:not-allowed;opacity:.45}button,input,summary{touch-action:manipulation}button:active{transform:translateY(2px);filter:brightness(.85)}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}[hidden]{display:none!important}[data-busy="true"],[data-busy]:not([data-busy="false"]){opacity:.6;cursor:progress;animation:busy 1s ease-in-out infinite alternate}
+    @keyframes busy{to{filter:brightness(.75)}}@keyframes pulse{50%{opacity:.35;r:8}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    .shell{max-width:1240px;margin:auto;padding:22px 18px 48px}.topbar,.wallet,.brand,.section-head,.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.topbar{flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}.brand{justify-content:flex-start}.brand-icon{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-weight:950;font-size:23px}.brand strong{display:block;font-size:18px;letter-spacing:-.6px}.eyebrow{font-size:10px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.wallet{flex-wrap:wrap;justify-content:flex-start}.chip{border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700}.network::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin-right:6px}.button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--raised);padding:10px 16px;font-weight:750}.intro{padding:30px 0 24px}.intro h1{font-size:clamp(34px,6vw,62px);line-height:1.05;letter-spacing:-2px;margin:10px 0 14px;max-width:800px}.intro h1 span{color:var(--accent)}.rule{font-size:13px;color:var(--muted);margin:0}.rule strong{color:var(--text)}
+    .pacing{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}.round-label{font-size:17px;letter-spacing:1px;font-weight:850}.kind{color:var(--accent);background:#ceef780d;border-color:#ceef7833}.timer-row{display:flex;align-items:center;gap:16px;margin-top:16px}.track{height:5px;background:#354237;border-radius:6px;flex:1;overflow:hidden}.track span{display:block;height:100%;background:var(--accent);width:100%;transition:width 1s linear}.seconds{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;min-width:72px;text-align:right}.actions{font-size:12px;color:var(--muted)}.actions strong{color:var(--text)}.arena{display:grid;gap:18px}.left-column{display:grid;gap:18px;align-content:start}.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:20px}.section-head h2{font-size:15px;margin:0;letter-spacing:-.2px}.section-head .eyebrow{font-size:9px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin:24px 0}.stat-label{color:var(--muted);font-size:11px;display:block;margin-bottom:4px}.number{font-size:clamp(25px,4vw,35px);font-weight:750;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1.1}.stat.primary .number{color:var(--accent)}.substats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:18px;gap:8px}.substats .number{font-size:24px}.chart-wrap{margin:24px -4px 0}.chart{width:100%;height:auto;display:block;overflow:visible}.chart text{font-family:inherit;font-size:10px;fill:var(--muted)}.chart .grid{stroke:var(--line);stroke-dasharray:3 5}.chart .path{stroke:var(--accent);stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.chart .current{fill:var(--accent);animation:pulse 2s infinite}.chart-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:8px}.cast{display:grid;grid-template-columns:1fr 1fr;gap:12px}.character{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.portrait{width:68px;height:68px;display:block;margin-bottom:10px}.character h3{font-size:12px;margin:0 0 6px}.speech{font-size:12px;color:var(--muted);margin:0;min-height:36px}.tape-card{display:flex;gap:18px;align-items:center}.tape-art{width:94px;flex-shrink:0}.tape-card h2{font-size:13px;margin:0 0 6px}.tape-card p{font-size:11px;color:var(--muted);margin:0 0 8px}.hash{display:block;color:var(--accent);font-size:11px;overflow-wrap:anywhere}.seal-open{display:none}[data-open="true"] .seal-closed{display:none}[data-open="true"] .seal-open{display:block}
+    .moment{border:1px solid #ceef7840;border-radius:14px;background:#ceef7809;padding:16px 20px;margin:18px 0;min-height:76px;display:flex;align-items:center;gap:16px}.moment-symbol{font-size:24px;color:var(--accent)}.moment strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}.moment p{font-size:13px;color:var(--muted);margin:3px 0 0}
+    .controls h2{font-size:20px;letter-spacing:-.6px;margin:0}.control-intro{color:var(--muted);font-size:12px;margin:5px 0 24px}.dial-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}.dial-side{color:var(--accent);font-size:20px;font-weight:850}.dial{width:100%;height:44px;accent-color:var(--accent);cursor:pointer;margin:16px 0 0}.zones{display:grid;grid-template-columns:repeat(3,1fr);font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:8px}.zones span:nth-child(2){text-align:center}.zones span:last-child{text-align:right}.zones [data-selected="true"]{color:var(--accent);font-weight:850}.dial-hint{font-size:11px;color:var(--muted);margin:0 0 26px}.tools-label{font-size:12px;font-weight:750;display:block;margin-bottom:12px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tool{position:relative;text-align:left;min-height:98px;border:1px solid var(--line);border-radius:12px;background:var(--raised);padding:12px;transition:background .15s,border-color .15s,transform .1s}.tool[aria-pressed="true"]{border-color:var(--accent);background:#ceef7810}.tool[aria-pressed="true"]::after{content:"●";position:absolute;right:10px;top:8px;color:var(--accent);font-size:9px}.tool strong{font-size:12px;display:block;padding-right:10px}.tool small{display:block;font-size:10px;color:var(--muted);margin:4px 0 8px;line-height:1.4}.fee{font-size:10px;color:var(--accent);font-variant-numeric:tabular-nums}.tool:first-child{grid-column:1/-1;min-height:72px}.tool:first-child small{margin-bottom:0}.tool:first-child .fee{position:absolute;right:14px;bottom:13px}.act{width:100%;border:0;border-radius:14px;background:var(--accent);color:var(--ink);font-size:17px;font-weight:900;padding:19px;min-height:62px;margin-top:20px;box-shadow:0 4px 0 #7c9844;transition:transform .06s,box-shadow .06s}.act:active{transform:translateY(4px);box-shadow:0 0 0 #7c9844;filter:brightness(.9)}.state-note{font-size:11px;text-align:center;color:var(--muted);margin:15px 0 0}.fine{font-size:11px;color:var(--muted)}.end-section{margin-top:20px}.end-section h2{font-size:30px;letter-spacing:-1px;margin:7px 0 20px}.step{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--line)}.step span{color:var(--muted);font-size:13px}.step strong{font-size:22px;font-variant-numeric:tabular-nums}.mirror-grid{display:grid;gap:18px}.mirror-stage{text-align:center;border:1px dashed var(--line);border-radius:14px;padding:26px}.mirror-stage svg{width:140px}.mirror-stage p{font-size:12px;color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:14px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}details{margin-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}summary{cursor:pointer;min-height:48px;display:flex;align-items:center}#bandar-receipt-list{overflow-wrap:anywhere;padding-bottom:16px}footer{display:flex;justify-content:space-between;gap:12px;margin-top:24px;font-size:10px;color:var(--muted);letter-spacing:1px}
+    @media(min-width:850px){.shell{padding:28px 36px 50px}.arena{grid-template-columns:minmax(0,1.2fr) minmax(340px,.85fr);gap:24px}.panel{padding:26px}.intro{padding-top:38px}.stats{grid-template-columns:1.4fr 1fr}.controls{align-self:start}.mirror-grid{grid-template-columns:1fr 1fr}.cast .portrait{float:left;margin:0 14px 0 0}.character{min-height:110px}.pacing{padding:18px 24px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="topbar">
+        <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong>BandarGame</strong><div class="eyebrow">Work B / sealed market</div></div></div>
+        <div class="wallet" aria-label="Wallet">
+          <span class="chip network" id="bandar-network">Sepolia</span>
+          <span class="chip" id="bandar-wallet-address">Not connected</span>
+          <button class="button" id="bandar-wallet-btn" type="button">Connect wallet ↗</button>
+        </div>
+      </div>
+      <div class="intro">
+        <div class="eyebrow" id="bandar-season-line">12 rounds. Private moves. Real consequences.</div>
+        <h1>Play the crowd.<br><span>Beat the closing bell.</span></h1>
+        <p class="rule">Start at <strong>200,000</strong>. Profit earns points + a climb. <strong>Finish below 200,000 and you drop.</strong></p>
+      </div>
+    </header>
+
+    <section class="pacing" aria-label="Round clock">
+      <div class="between">
+        <span class="round-label" id="bandar-round-badge">ROUND — / 12</span>
+        <span class="chip kind" id="bandar-kind-chip">NORMAL · 60s</span>
+      </div>
+      <div class="timer-row">
+        <div class="track" role="progressbar" id="bandar-countdown-track" aria-label="Round time remaining" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60"><span id="bandar-countdown-bar"></span></div>
+        <div class="seconds"><span id="bandar-countdown">60</span><span class="fine"> s</span></div>
+      </div>
+      <div class="between actions"><span>Rounds 4 &amp; 9: <strong>LONG · 300s</strong></span><span>Actions used <strong id="bandar-actions-left">0 / 60</strong></span></div>
+    </section>
+
+    <section class="moment" id="bandar-moment" aria-live="polite" aria-atomic="true">
+      <span class="moment-symbol" aria-hidden="true">◈</span>
+      <div><strong id="bandar-moment-title">Before the noise</strong><p id="bandar-moment-line">Connect. Take your seat. The tape stays sealed.</p></div>
+    </section>
+
+    <main>
+      <div class="arena">
+        <div class="left-column">
+          <section class="panel" aria-label="Market and portfolio">
+            <div class="section-head"><h2>Your seat at the market</h2><span class="eyebrow">Encrypted actions</span></div>
+            <div class="stats">
+              <div class="stat primary"><span class="stat-label">Cash balance</span><div class="number" id="bandar-cash">200,000</div></div>
+              <div class="stat"><span class="stat-label">Inventory / units</span><div class="number" id="bandar-inventory">0</div></div>
+            </div>
+            <div class="substats">
+              <div><span class="stat-label">Mark / quote</span><div class="number" id="bandar-mark">100</div></div>
+              <div><span class="stat-label">Heat</span><div class="number" id="bandar-heat">—</div></div>
+              <div><span class="stat-label">Crowd signal</span><div class="number" id="bandar-crowd">—</div></div>
+            </div>
+            <div class="chart-wrap">
+              <svg class="chart" id="bandar-chart" viewBox="0 0 520 200" role="img" aria-labelledby="bandar-chart-title bandar-chart-desc">
+                <title id="bandar-chart-title">Revealed market closes</title>
+                <desc id="bandar-chart-desc">Starting mark is 100. Round closes appear only as they are revealed.</desc>
+                <g class="grid"><path d="M28 30H496M28 95H496M28 160H496"/></g>
+                <text x="0" y="99" id="bandar-chart-mid-label">100</text>
+                <g id="bandar-chart-series"><path class="path" id="bandar-chart-path" d=""/><g id="bandar-chart-dots"></g></g>
+                <circle class="current" id="bandar-chart-current" cx="28" cy="95" r="5"/>
+                <text x="28" y="191">START</text><text x="460" y="191">R12</text>
+              </svg>
+              <div class="chart-caption"><span>● Revealed closes only</span><span>No peeking at the tape.</span></div>
+            </div>
+          </section>
+
+          <section class="cast" aria-label="The room">
+            <article class="character">
+              <svg class="portrait" viewBox="0 0 80 80" role="img" aria-label="The Bandar, a confident market host">
+                <rect width="80" height="80" rx="22" fill="#29392b"/>
+                <path d="M10 80Q12 56 40 56T70 80" fill="#ceef78"/>
+                <path d="M29 56L40 71 51 56" fill="#172014"/>
+                <path d="M23 30Q20 8 42 10Q65 10 58 36" fill="#0b110e"/>
+                <path d="M24 29Q40 34 57 23V42Q55 59 40 60Q25 55 24 42Z" fill="#b6c5a1"/>
+                <path d="M22 29L39 20 58 26" fill="none" stroke="#0b110e" stroke-width="7"/>
+                <path d="M28 36L37 34M46 34L54 36" stroke="#172014" stroke-width="3"/>
+                <path d="M34 47Q42 53 50 44" fill="none" stroke="#172014" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <h3>THE BANDAR / host</h3>
+              <p class="speech" id="bandar-host-line">“Santai. Let your moves do the talking.”</p>
+            </article>
+            <article class="character">
+              <svg class="portrait" id="bandar-crowd-face" viewBox="0 0 80 80" role="img" aria-label="Crowd mood: waiting" data-mood="neutral">
+                <rect width="80" height="80" rx="22" fill="#29392b"/>
+                <circle cx="12" cy="42" r="14" fill="#53654e"/><circle cx="68" cy="42" r="14" fill="#53654e"/>
+                <path d="M15 80V66Q15 52 40 52T65 66V80" fill="#839775"/>
+                <rect x="19" y="13" width="42" height="47" rx="20" fill="#d5debd"/>
+                <path d="M20 29Q25 7 42 11Q61 12 61 31L50 23 42 28 33 23Z" fill="#172014"/>
+                <g id="bandar-crowd-eyes" fill="#172014"><circle cx="31" cy="37" r="3"/><circle cx="49" cy="37" r="3"/></g>
+                <path id="bandar-crowd-mouth" d="M33 48H47" fill="none" stroke="#172014" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <h3>THE CROWD / signal</h3>
+              <p class="speech" id="bandar-crowd-line">“Quiet room. Everybody watching.”</p>
+            </article>
+          </section>
+
+          <section class="panel tape-card" id="bandar-sealed-tape" data-open="false" aria-label="Sealed season commitment">
+            <svg class="tape-art" viewBox="0 0 110 100" role="img" aria-label="The Tape, a sealed cassette">
+              <rect x="5" y="15" width="100" height="71" rx="14" fill="#29392b" stroke="#71816b"/>
+              <rect x="14" y="25" width="82" height="34" rx="8" fill="#0b110e"/>
+              <g fill="#a6b6a8"><circle cx="32" cy="42" r="11"/><circle cx="78" cy="42" r="11"/></g>
+              <g fill="#172014"><circle cx="32" cy="42" r="4"/><circle cx="78" cy="42" r="4"/></g>
+              <path d="M33 78L39 65H71L77 78Z" fill="#53654e"/>
+              <g class="seal-closed"><path d="M52 13H64V89H52Z" fill="#ceef78"/><circle cx="58" cy="49" r="13" fill="#ceef78" stroke="#172014"/><path d="M53 48V44A5 5 0 0 1 63 44V48M52 48H64V56H52Z" fill="none" stroke="#172014" stroke-width="2"/></g>
+              <g class="seal-open" stroke="#ceef78" stroke-width="3" fill="none"><path d="M57 15V30L66 25M57 86V66L49 72"/></g>
+            </svg>
+            <div><div class="eyebrow">The Tape / 13 closes</div><h2>Sealed before the first move.</h2><p id="bandar-tape-line">“My ending is locked. Yours isn't.”</p><code class="hash" id="bandar-commitment" title="Season commitment hash">Commitment pending</code></div>
+          </section>
+        </div>
+
+        <section class="panel controls" aria-labelledby="bandar-controls-title">
+          <h2 id="bandar-controls-title">Make your move.</h2>
+          <p class="control-intro">Pick a direction. Bring a tool. Keep it private.</p>
+          <div class="dial-top"><label for="bandar-dial">Trade dial <output id="bandar-dial-value" for="bandar-dial">1000</output></label><output class="dial-side" id="bandar-dial-side" for="bandar-dial">HOLD</output></div>
+          <input class="dial" id="bandar-dial" type="range" min="0" max="2000" step="25" value="1000" aria-describedby="bandar-dial-help">
+          <div class="zones" id="bandar-dial-zones"><span data-side="sell" data-selected="false">SELL</span><span data-side="hold" data-selected="true">HOLD</span><span data-side="buy" data-selected="false">BUY</span></div>
+          <p class="dial-hint" id="bandar-dial-help">0 = full sell · 1000 = hold · 2000 = full buy</p>
+          <span class="tools-label" id="bandar-tools-label">Choose your edge <span class="fine">/ one tool per action</span></span>
+          <div class="tools" id="bandar-tools" role="group" aria-labelledby="bandar-tools-label">
+            <button class="tool" type="button" id="bandar-tool-0" data-tool="0" aria-pressed="true"><strong>00 / No tool</strong><small>Just the trade. No extra noise.</small><span class="fee" id="bandar-tool-fee-0">Fee: 0</span></button>
+            <button class="tool" type="button" id="bandar-tool-1" data-tool="1" aria-pressed="false"><strong>01 / KOL rental</strong><small>Borrow a voice. Draw attention.</small><span class="fee" id="bandar-tool-fee-1">Fee: —</span></button>
+            <button class="tool" type="button" id="bandar-tool-2" data-tool="2" aria-pressed="false"><strong>02 / Promo</strong><small>Put your story in the spotlight.</small><span class="fee" id="bandar-tool-fee-2">Fee: —</span></button>
+            <button class="tool" type="button" id="bandar-tool-3" data-tool="3" aria-pressed="false"><strong>03 / Buzzer army</strong><small>Turn up the crowd's volume.</small><span class="fee" id="bandar-tool-fee-3">Fee: —</span></button>
+            <button class="tool" type="button" id="bandar-tool-4" data-tool="4" aria-pressed="false"><strong>04 / Rumor</strong><small>Send a whisper through the room.</small><span class="fee" id="bandar-tool-fee-4">Fee: —</span></button>
+            <button class="tool" type="button" id="bandar-tool-5" data-tool="5" aria-pressed="false"><strong>05 / Research</strong><small>Look for an edge in the noise.</small><span class="fee" id="bandar-tool-fee-5">Fee: —</span></button>
+            <button class="tool" type="button" id="bandar-tool-6" data-tool="6" aria-pressed="false"><strong>06 / Market theatre</strong><small>Make the room watch your play.</small><span class="fee" id="bandar-tool-fee-6">Fee: —</span></button>
+          </div>
+          <button class="act" type="button" id="bandar-act-btn" aria-describedby="bandar-state-note">ACT →</button>
+          <p class="state-note" id="bandar-state-note" role="status">Connect your wallet to submit an encrypted move.</p>
+          <p class="fine" style="text-align:center;margin:10px 0 0">Your move is encrypted on Zama FHEVM.</p>
+        </section>
+      </div>
+
+      <section class="panel end-section" id="bandar-finale" hidden aria-labelledby="bandar-finale-title" aria-live="polite">
+        <div class="eyebrow">The final reckoning</div>
+        <h2 id="bandar-finale-title">The balance doesn't bluff.</h2>
+        <p class="fine">Starting line: 200,000. Profit climbs. Loss drops. Break-even earns no profit points.</p>
+        <div class="step" id="bandar-finale-balance-step" hidden><span>01 / Final balance</span><strong id="bandar-final-balance">—</strong></div>
+        <div class="step" id="bandar-finale-profit-step" hidden><span>02 / Profit or loss</span><strong id="bandar-final-profit">—</strong></div>
+        <div class="step" id="bandar-finale-points-step" hidden><span>03 / Points earned</span><strong id="bandar-final-points">—</strong></div>
+        <div class="step" id="bandar-finale-ladder-step" hidden><span>04 / Ladder movement</span><strong id="bandar-final-ladder">—</strong></div>
+      </section>
+
+      <section class="panel end-section" id="bandar-mirror" hidden aria-labelledby="bandar-mirror-title">
+        <div class="eyebrow">Mirror phase / nothing left to hide</div>
+        <h2 id="bandar-mirror-title">Break the seal. Read the room.</h2>
+        <div class="mirror-grid">
+          <div class="mirror-stage" id="bandar-tape-opening" data-open="false">
+            <svg viewBox="0 0 160 110" role="img" aria-label="Season tape opening">
+              <path d="M18 28Q80 0 142 28" fill="none" stroke="#53654e" stroke-dasharray="3 6"/>
+              <rect x="15" y="30" width="130" height="70" rx="12" fill="#29392b" stroke="#71816b"/>
+              <rect x="28" y="42" width="104" height="35" rx="7" fill="#0b110e"/>
+              <g fill="#a6b6a8"><circle cx="49" cy="59" r="12"/><circle cx="111" cy="59" r="12"/></g>
+              <path d="M62 88Q80 98 98 88" fill="none" stroke="#ceef78" stroke-width="3"/>
+              <path class="seal-closed" d="M75 26H85V104H75Z" fill="#ceef78"/>
+              <g class="seal-open" fill="none" stroke="#ceef78" stroke-width="4"><path d="M77 26V43L88 34M81 102V76L71 85"/><path d="M40 15L34 5M120 15L126 5M80 12V0"/></g>
+            </svg>
+            <p id="bandar-mirror-line">13 closes. One committed story.</p>
+            <code class="hash" id="bandar-mirror-commitment">—</code>
+            <p id="bandar-commitment-status" role="status">Waiting for the tape to open.</p>
+          </div>
+          <div>
+            <div class="section-head"><h2>Watch it back</h2><button class="button" id="bandar-replay-btn" type="button">Replay ↻</button></div>
+            <p class="fine" id="bandar-replay-note">Your moves against the opened tape.</p>
+            <div id="bandar-replay" aria-label="Season replay"></div>
+            <h3 style="font-size:14px;margin-top:24px">The ladder</h3>
+            <table aria-label="Season standings"><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead><tbody id="bandar-standings"><tr><td colspan="3">Standings arrive at the mirror.</td></tr></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <details id="bandar-receipts"><summary>↗ Receipts / onchain trail</summary><div id="bandar-receipt-list">No receipts yet. Your confirmed moves will appear here.</div></details>
+    </main>
+    <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
+  </div>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js"></script>
+</body>
+</html>
