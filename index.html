@@ -15,9 +15,187 @@
     .moment{border:1px solid #ceef7840;border-radius:14px;background:#ceef7809;padding:16px 20px;margin:18px 0;min-height:76px;display:flex;align-items:center;gap:16px}.moment-symbol{font-size:24px;color:var(--accent)}.moment strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}.moment p{font-size:13px;color:var(--muted);margin:3px 0 0}
     .controls h2{font-size:20px;letter-spacing:-.6px;margin:0}.control-intro{color:var(--muted);font-size:12px;margin:5px 0 24px}.dial-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}.dial-side{color:var(--accent);font-size:20px;font-weight:850}.dial{width:100%;height:44px;accent-color:var(--accent);cursor:pointer;margin:16px 0 0}.zones{display:grid;grid-template-columns:repeat(3,1fr);font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:8px}.zones span:nth-child(2){text-align:center}.zones span:last-child{text-align:right}.zones [data-selected="true"]{color:var(--accent);font-weight:850}.dial-hint{font-size:11px;color:var(--muted);margin:0 0 26px}.tools-label{font-size:12px;font-weight:750;display:block;margin-bottom:12px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tool{position:relative;text-align:left;min-height:98px;border:1px solid var(--line);border-radius:12px;background:var(--raised);padding:12px;transition:background .15s,border-color .15s,transform .1s}.tool[aria-pressed="true"]{border-color:var(--accent);background:#ceef7810}.tool[aria-pressed="true"]::after{content:"●";position:absolute;right:10px;top:8px;color:var(--accent);font-size:9px}.tool strong{font-size:12px;display:block;padding-right:10px}.tool small{display:block;font-size:10px;color:var(--muted);margin:4px 0 8px;line-height:1.4}.fee{font-size:10px;color:var(--accent);font-variant-numeric:tabular-nums}.tool:first-child{grid-column:1/-1;min-height:72px}.tool:first-child small{margin-bottom:0}.tool:first-child .fee{position:absolute;right:14px;bottom:13px}.act{width:100%;border:0;border-radius:14px;background:var(--accent);color:var(--ink);font-size:17px;font-weight:900;padding:19px;min-height:62px;margin-top:20px;box-shadow:0 4px 0 #7c9844;transition:transform .06s,box-shadow .06s}.act:active{transform:translateY(4px);box-shadow:0 0 0 #7c9844;filter:brightness(.9)}.state-note{font-size:11px;text-align:center;color:var(--muted);margin:15px 0 0}.fine{font-size:11px;color:var(--muted)}.end-section{margin-top:20px}.end-section h2{font-size:30px;letter-spacing:-1px;margin:7px 0 20px}.step{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--line)}.step span{color:var(--muted);font-size:13px}.step strong{font-size:22px;font-variant-numeric:tabular-nums}.mirror-grid{display:grid;gap:18px}.mirror-stage{text-align:center;border:1px dashed var(--line);border-radius:14px;padding:26px}.mirror-stage svg{width:140px}.mirror-stage p{font-size:12px;color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:14px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}details{margin-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}summary{cursor:pointer;min-height:48px;display:flex;align-items:center}#bandar-receipt-list{overflow-wrap:anywhere;padding-bottom:16px}footer{display:flex;justify-content:space-between;gap:12px;margin-top:24px;font-size:10px;color:var(--muted);letter-spacing:1px}
     @media(min-width:850px){.shell{padding:28px 36px 50px}.arena{grid-template-columns:minmax(0,1.2fr) minmax(340px,.85fr);gap:24px}.panel{padding:26px}.intro{padding-top:38px}.stats{grid-template-columns:1.4fr 1fr}.controls{align-self:start}.mirror-grid{grid-template-columns:1fr 1fr}.cast .portrait{float:left;margin:0 14px 0 0}.character{min-height:110px}.pacing{padding:18px 24px}}
+
+    /* ===== Welcome gate (Greedy-Mittens-style landing, Bandar theme) ===== */
+    .bandar-returning #bandar-welcome{display:none}
+    #bandar-welcome{position:fixed;inset:0;z-index:90;overflow-y:auto;background:radial-gradient(ellipse 90% 55% at 50% -10%,#2c4429 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 90% 110%,#233a22 0%,transparent 55%),var(--bg);transition:opacity .45s ease,transform .45s ease}
+    #bandar-welcome.leaving{opacity:0;transform:translateY(-24px);pointer-events:none}
+    .w-shell{max-width:1120px;margin:auto;padding:20px 18px 56px}
+    .w-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .w-skip{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:750;color:var(--muted)}
+    .w-skip:hover{color:var(--text);border-color:var(--accent)}
+    .w-hero{text-align:center;padding:44px 0 8px;position:relative}
+    .w-badge{display:inline-block;border:1px solid #ceef7855;background:#ceef7812;color:var(--accent);border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .w-hero h1{font-size:clamp(44px,9vw,92px);line-height:.98;letter-spacing:-3px;margin:20px 0 6px;font-weight:950}
+    .w-hero h1 .w-name{color:var(--accent);text-shadow:0 0 42px #ceef7840}
+    .w-hook{font-size:clamp(18px,3.4vw,27px);font-weight:800;letter-spacing:-.5px;margin:10px 0 4px}
+    .w-hook span{color:var(--accent)}
+    .w-sub{color:var(--muted);max-width:640px;margin:10px auto 0;font-size:15px}
+    .w-chart{max-width:860px;margin:26px auto 4px}
+    .w-chart svg{width:100%;height:auto;display:block;overflow:visible}
+    .w-line{stroke:var(--accent);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:w-draw 3.2s ease forwards}
+    .w-area{fill:#ceef7814;opacity:0;animation:w-fade 1.2s ease 1.6s forwards}
+    .w-dot{fill:var(--accent);animation:pulse 1.8s infinite}
+    .w-sealed{stroke:#71816b;stroke-width:2;stroke-dasharray:3 7;fill:none}
+    @keyframes w-draw{to{stroke-dashoffset:0}}@keyframes w-fade{to{opacity:1}}
+    @keyframes w-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    @keyframes w-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .w-cta{display:inline-block;margin-top:22px;border:0;border-radius:16px;background:var(--accent);color:var(--ink);font-size:clamp(17px,2.6vw,21px);font-weight:950;letter-spacing:.5px;padding:20px 44px;min-height:64px;box-shadow:0 6px 0 #7c9844,0 18px 44px #ceef7826;transition:transform .08s,box-shadow .08s}
+    .w-cta:hover{filter:brightness(1.05)}.w-cta:active{transform:translateY(5px);box-shadow:0 1px 0 #7c9844}
+    .w-cta-note{color:var(--muted);font-size:12px;margin-top:12px}
+    .w-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:860px;margin:34px auto 0}
+    .w-stat{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#1a2a1e,#121c15);padding:16px 10px;text-align:center}
+    .w-stat b{display:block;font-size:clamp(24px,4.5vw,36px);letter-spacing:-1px;color:var(--accent);font-variant-numeric:tabular-nums}
+    .w-stat span{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+    .w-ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:44px -18px 0;padding:10px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+    .w-ticker-track{display:flex;gap:44px;width:max-content;animation:w-ticker 26s linear infinite;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--muted);white-space:nowrap}
+    .w-ticker-track b{color:var(--accent)}
+    .w-section{padding:52px 0 0}
+    .w-section h2{font-size:clamp(28px,5vw,44px);letter-spacing:-1.5px;margin:8px 0 6px;font-weight:950}
+    .w-section h2 span{color:var(--accent)}
+    .w-lede{color:var(--muted);max-width:680px;margin:0 0 26px}
+    .w-beats{display:grid;gap:14px}
+    .w-beat{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,#1b2b1f,#121c15 70%);padding:24px;position:relative;overflow:hidden}
+    .w-beat::before{content:attr(data-n);position:absolute;right:14px;top:2px;font-size:74px;font-weight:950;color:#ceef7814;letter-spacing:-3px}
+    .w-beat h3{margin:0 0 8px;font-size:19px;letter-spacing:-.4px}
+    .w-beat p{color:var(--muted);margin:0;font-size:14px;max-width:92%}
+    .w-beat .w-ico{width:52px;height:52px;margin-bottom:14px;display:block}
+    .w-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .w-tool{border:1px solid var(--line);border-radius:16px;background:linear-gradient(165deg,#1b2b1f,#121c15 75%);padding:18px;transition:transform .15s,border-color .15s}
+    .w-tool:hover{transform:translateY(-3px);border-color:#ceef7866}
+    .w-tool .w-ico{width:40px;height:40px;display:block;margin-bottom:10px}
+    .w-tool h3{margin:0;font-size:15px}.w-tool p{color:var(--muted);font-size:12.5px;margin:5px 0 12px;min-height:34px}
+    .w-fee{display:inline-block;background:#ceef7818;border:1px solid #ceef7844;color:var(--accent);border-radius:999px;padding:3px 11px;font-size:11px;font-weight:850;font-variant-numeric:tabular-nums}
+    .w-season{display:grid;gap:14px}
+    .w-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,#1b2b1f,#121c15 70%);padding:24px}
+    .w-card h3{margin:0 0 8px;font-size:18px}.w-card p{color:var(--muted);font-size:14px;margin:0}
+    .w-slots{display:grid;gap:10px;margin-top:16px}
+    .w-slot{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px dashed #ceef7855;border-radius:14px;padding:14px 16px;background:#ceef7808}
+    .w-slot b{font-size:14px}.w-slot span{font-size:11px;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
+    .w-crowd{display:flex;justify-content:center;gap:6px;margin-top:30px}
+    .w-crowd svg{width:clamp(38px,7vw,58px);height:auto;animation:w-bob 2.4s ease-in-out infinite}
+    .w-crowd svg:nth-child(2n){animation-delay:.35s}.w-crowd svg:nth-child(3n){animation-delay:.7s}
+    .w-final{text-align:center;padding:56px 0 10px}
+    .w-final h2{font-size:clamp(30px,6vw,52px);letter-spacing:-2px;margin:0 0 6px;font-weight:950}
+    .w-final h2 span{color:var(--accent)}
+    .w-foot{text-align:center;color:var(--muted);font-size:11px;letter-spacing:1px;margin-top:40px}
+    @media(min-width:760px){.w-stats{grid-template-columns:repeat(4,1fr)}.w-beats{grid-template-columns:repeat(3,1fr)}.w-tools{grid-template-columns:repeat(3,1fr)}.w-season{grid-template-columns:1.15fr .85fr}.w-hero{padding-top:64px}}
   </style>
+<script>try{if(localStorage.getItem("bandar-welcomed")==="1"&&location.hash!=="#welcome")document.documentElement.classList.add("bandar-returning")}catch(e){}</script>
 </head>
 <body>
+
+  <div id="bandar-welcome" role="dialog" aria-modal="true" aria-labelledby="w-title">
+    <div class="w-shell">
+      <div class="w-top">
+        <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong data-game-name>BandarGame</strong><div class="eyebrow">Sealed market · Zama FHEVM</div></div></div>
+        <button class="w-skip" type="button" data-w-enter>Skip — straight to the room →</button>
+      </div>
+
+      <section class="w-hero">
+        <span class="w-badge">Season live · Ethereum Sepolia</span>
+        <h1 id="w-title">Welcome to<br><span class="w-name" data-game-name>BandarGame</span></h1>
+        <p class="w-hook">Play the crowd. <span>Beat the closing bell.</span></p>
+        <p class="w-sub">You are the bandar. A sealed tape of <strong>13 real closes</strong> is already locked on-chain. Over <strong>12 rounds</strong> you buy, sell and bend the crowd with encrypted moves nobody can read — then the tape opens and your final balance decides your rank.</p>
+        <div class="w-chart" aria-hidden="true">
+          <svg viewBox="0 0 860 210">
+            <g stroke="#304036" stroke-dasharray="3 6"><path d="M10 40H850M10 105H850M10 170H850"/></g>
+            <path class="w-area" d="M10 150 L110 138 L200 146 L290 118 L380 128 L470 92 L560 104 L640 66 L640 195 L10 195 Z"/>
+            <path class="w-line" d="M10 150 L110 138 L200 146 L290 118 L380 128 L470 92 L560 104 L640 66"/>
+            <path class="w-sealed" d="M640 66 L720 84 L790 52 L850 70"/>
+            <circle class="w-dot" cx="640" cy="66" r="7"/>
+            <text x="618" y="42" fill="#ceef78" font-size="13" font-weight="800">YOU ARE HERE</text>
+            <text x="712" y="120" fill="#a6b6a8" font-size="12" font-weight="700">SEALED →</text>
+          </svg>
+        </div>
+        <button class="w-cta" type="button" data-w-enter>ENTER THE ROOM →</button>
+        <p class="w-cta-note">Free demo on Sepolia testnet · mock funds · your moves stay encrypted</p>
+        <div class="w-stats">
+          <div class="w-stat"><b>13</b><span>Sealed closes</span></div>
+          <div class="w-stat"><b>12</b><span>Rounds</span></div>
+          <div class="w-stat"><b>200,000</b><span>Starting balance</span></div>
+          <div class="w-stat"><b>60</b><span>Actions / round</span></div>
+        </div>
+      </section>
+
+      <div class="w-ticker" aria-hidden="true"><div class="w-ticker-track">
+        <span>TAPE <b>SEALED</b></span><span>MOVES <b>ENCRYPTED</b></span><span>CROWD <b>REACTS</b></span><span>HEAT <b>RISES</b></span><span>CLOSE <b>REVEALS</b></span><span>RANK <b>MOVES</b></span>
+        <span>TAPE <b>SEALED</b></span><span>MOVES <b>ENCRYPTED</b></span><span>CROWD <b>REACTS</b></span><span>HEAT <b>RISES</b></span><span>CLOSE <b>REVEALS</b></span><span>RANK <b>MOVES</b></span>
+      </div></div>
+
+      <section class="w-section">
+        <div class="eyebrow">How it plays</div>
+        <h2>Three beats. <span>One bell.</span></h2>
+        <p class="w-lede">No chart-peeking, no copy-trading the whale next to you. The ending is committed before you move — everything after that is nerve.</p>
+        <div class="w-beats">
+          <article class="w-beat" data-n="01">
+            <svg class="w-ico" viewBox="0 0 110 100" aria-hidden="true"><rect x="5" y="15" width="100" height="71" rx="14" fill="#29392b" stroke="#71816b"/><rect x="14" y="25" width="82" height="34" rx="8" fill="#0b110e"/><circle cx="32" cy="42" r="11" fill="#a6b6a8"/><circle cx="78" cy="42" r="11" fill="#a6b6a8"/><path d="M52 13H64V89H52Z" fill="#ceef78"/><circle cx="58" cy="49" r="13" fill="#ceef78" stroke="#172014"/><path d="M53 48V44A5 5 0 0 1 63 44V48M52 48H64V56H52Z" fill="none" stroke="#172014" stroke-width="2"/></svg>
+            <h3>The tape is sealed</h3>
+            <p>13 real market closes are committed on-chain before round 1. Nobody — not even us — can change the ending. Each round, one close reveals.</p>
+          </article>
+          <article class="w-beat" data-n="02">
+            <svg class="w-ico" viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="34" width="52" height="38" rx="9" fill="#29392b" stroke="#ceef78" stroke-width="2.5"/><path d="M26 34V24a14 14 0 0 1 28 0v10" fill="none" stroke="#ceef78" stroke-width="5"/><circle cx="40" cy="50" r="6" fill="#ceef78"/><path d="M40 54v8" stroke="#ceef78" stroke-width="5" stroke-linecap="round"/></svg>
+            <h3>Your moves are encrypted</h3>
+            <p>Buy, sell, hold — repeat as often as you like each round. Every action is encrypted with Zama FHEVM, so the crowd feels your pressure without ever seeing your hand.</p>
+          </article>
+          <article class="w-beat" data-n="03">
+            <svg class="w-ico" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 66V44M28 66V30M44 66V50M60 66V18" stroke="#ceef78" stroke-width="7" stroke-linecap="round"/><path d="M8 26L34 14l14 8L68 6" fill="none" stroke="#f2f4e9" stroke-width="3.5" stroke-linecap="round"/><path d="M56 6h12v12" fill="none" stroke="#f2f4e9" stroke-width="3.5" stroke-linecap="round"/></svg>
+            <h3>The balance decides</h3>
+            <p>After round 12 the tape opens in the mirror. Finish above 200,000 and you climb the ladder in proportion to profit. Finish below and you drop. No points for losing.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="w-section">
+        <div class="eyebrow">The bandar's toolkit</div>
+        <h2>Bend the room. <span>Pay the fee.</span></h2>
+        <p class="w-lede">Manipulation is the game. Every tool costs balance and builds heat — push too hard and the crowd pushes back.</p>
+        <div class="w-tools">
+          <article class="w-tool"><svg class="w-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30v-8l24-11v22L8 30Z" fill="#ceef78"/><path d="M14 31v8a4 4 0 0 0 8 0v-6" fill="#839775"/><path d="M38 16q6 6 0 12" fill="none" stroke="#ceef78" stroke-width="3" stroke-linecap="round"/></svg><h3>KOL Rental</h3><p>Rent a voice. Borrowed conviction, real crowd flow.</p><span class="w-fee">Fee 800</span></article>
+          <article class="w-tool"><svg class="w-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l5.5 12.5L43 19l-10 9 2.8 13.5L24 34.5 12.2 41.5 15 28 5 19l13.5-1.5Z" fill="#f2d878"/></svg><h3>Promo Blast</h3><p>Paid reach. Put your story in the spotlight.</p><span class="w-fee">Fee 1,200</span></article>
+          <article class="w-tool"><svg class="w-ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="#9fd8a8"><circle cx="12" cy="16" r="6"/><circle cx="24" cy="11" r="6"/><circle cx="36" cy="16" r="6"/><circle cx="18" cy="28" r="6"/><circle cx="31" cy="28" r="6"/></g><path d="M6 44q4-10 12-10t12 10M18 44q4-10 13-10t11 10" fill="none" stroke="#9fd8a8" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Buzzer Army</h3><p>A loud crowd, on demand. Volume is a signal too.</p><span class="w-fee">Fee 600</span></article>
+          <article class="w-tool"><svg class="w-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v22H24l-9 8v-8H8Z" fill="#c9b8f2"/><path d="M15 19h18M15 26h11" stroke="#172014" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Rumor Wire</h3><p>Plant a story. Watch the room trade the whisper.</p><span class="w-fee">Fee 1,000</span></article>
+          <article class="w-tool"><svg class="w-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="#8fd0f2" stroke-width="5"/><path d="M29 29L42 42" stroke="#8fd0f2" stroke-width="6" stroke-linecap="round"/><path d="M14 22l4-5 4 4 5-7" fill="none" stroke="#8fd0f2" stroke-width="3" stroke-linecap="round"/></svg><h3>Research Desk</h3><p>Real signal in the noise — if you can read it.</p><span class="w-fee">Fee 900</span></article>
+          <article class="w-tool"><svg class="w-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V24M19 42V14M30 42V28M41 42V8" stroke="#f2a8c0" stroke-width="6" stroke-linecap="round"/></svg><h3>Market Theatre</h3><p>Stage a frenzy. Make the whole room watch your play.</p><span class="w-fee">Fee 1,600</span></article>
+        </div>
+      </section>
+
+      <section class="w-section">
+        <div class="eyebrow">Ranked season</div>
+        <h2>Every season <span>counts.</span></h2>
+        <p class="w-lede">A persistent ladder across seasons. Profit climbs, losses drop — the mirror at the end proves every standing on-chain.</p>
+        <div class="w-season">
+          <article class="w-card">
+            <h3>How ranking works</h3>
+            <p>Start each season at 200,000. Your final balance after 12 rounds is verified against the opened tape in the mirror phase — replay included. Season points equal your profit; the ladder moves by the signed result, so a losing season genuinely costs you places. Rounds run about 60 seconds, with long 300-second rounds at 4 and 9 for the big setups.</p>
+          </article>
+          <article class="w-card">
+            <h3>Sponsor rewards</h3>
+            <p>Reward slots for top ladder finishes are reserved in the season frame:</p>
+            <div class="w-slots">
+              <div class="w-slot"><b>Season champion</b><span>Slot open</span></div>
+              <div class="w-slot"><b>Top 3 finish</b><span>Slot open</span></div>
+              <div class="w-slot"><b>Biggest climb</b><span>Slot open</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="w-crowd" aria-hidden="true">
+          <svg viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#29392b"/><path d="M15 80V66Q15 52 40 52T65 66V80" fill="#839775"/><rect x="19" y="13" width="42" height="47" rx="20" fill="#d5debd"/><circle cx="31" cy="37" r="3" fill="#172014"/><circle cx="49" cy="37" r="3" fill="#172014"/><path d="M33 48Q40 54 47 48" fill="none" stroke="#172014" stroke-width="3" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#29392b"/><path d="M15 80V66Q15 52 40 52T65 66V80" fill="#ceef78"/><rect x="19" y="13" width="42" height="47" rx="20" fill="#b6c5a1"/><circle cx="31" cy="37" r="3" fill="#172014"/><circle cx="49" cy="37" r="3" fill="#172014"/><path d="M32 50Q40 44 48 50" fill="none" stroke="#172014" stroke-width="3" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#29392b"/><path d="M15 80V66Q15 52 40 52T65 66V80" fill="#53654e"/><rect x="19" y="13" width="42" height="47" rx="20" fill="#d5debd"/><circle cx="31" cy="37" r="3" fill="#172014"/><circle cx="49" cy="37" r="3" fill="#172014"/><circle cx="40" cy="49" r="4" fill="none" stroke="#172014" stroke-width="3"/></svg>
+          <svg viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#29392b"/><path d="M15 80V66Q15 52 40 52T65 66V80" fill="#839775"/><rect x="19" y="13" width="42" height="47" rx="20" fill="#b6c5a1"/><path d="M27 34l8 5M53 34l-8 5" stroke="#172014" stroke-width="3" stroke-linecap="round"/><path d="M33 50h14" stroke="#172014" stroke-width="3" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#29392b"/><path d="M15 80V66Q15 52 40 52T65 66V80" fill="#ceef78"/><rect x="19" y="13" width="42" height="47" rx="20" fill="#d5debd"/><circle cx="31" cy="37" r="3" fill="#172014"/><circle cx="49" cy="37" r="3" fill="#172014"/><path d="M31 47Q40 56 49 47" fill="none" stroke="#172014" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+      </section>
+
+      <section class="w-final">
+        <h2>The room is watching.<br><span>Take your seat.</span></h2>
+        <button class="w-cta" type="button" data-w-enter>ENTER THE ROOM →</button>
+        <p class="w-cta-note">Connect a Sepolia wallet inside · returning players skip this page automatically</p>
+      </section>
+      <p class="w-foot"><span data-game-name>BandarGame</span> · SEPOLIA DEMO · POWERED BY ZAMA FHEVM · MOCK FUNDS, REAL NERVE</p>
+    </div>
+  </div>
   <div class="shell">
     <header>
       <div class="topbar">
@@ -191,5 +369,26 @@
     <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
   <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js"></script>
+
+  <script>
+    (function(){
+      var GAME_NAME = "BandarGame"; /* final name undecided — change here only */
+      document.querySelectorAll("[data-game-name]").forEach(function(el){ el.textContent = GAME_NAME; });
+      var w = document.getElementById("bandar-welcome");
+      if(!w) return;
+      var returning = document.documentElement.classList.contains("bandar-returning");
+      if(!returning) document.body.style.overflow = "hidden";
+      function enter(){
+        try{ localStorage.setItem("bandar-welcomed","1"); }catch(e){}
+        w.classList.add("leaving");
+        document.body.style.overflow = "";
+        setTimeout(function(){ w.remove(); }, 500);
+        var btn = document.getElementById("bandar-wallet-btn");
+        if(btn) btn.focus({preventScroll:true});
+      }
+      w.querySelectorAll("[data-w-enter]").forEach(function(b){ b.addEventListener("click", enter); });
+      document.addEventListener("keydown", function(e){ if(e.key === "Escape" && document.body.contains(w)) enter(); });
+    })();
+  </script>
 </body>
 </html>
