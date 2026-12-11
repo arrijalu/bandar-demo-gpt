@@ -190,6 +190,93 @@
     @media(max-width:640px){.intro h1{font-size:30px}.act{font-size:21px;min-height:70px}
       .stats{grid-template-columns:1fr 1fr}.substats{grid-template-columns:repeat(3,1fr)}}
 
+    /* ===== Board/seat 3D depth (Jallu 2026-12-11 14:34): chunky physical
+       tiles, Kenney art props on stat panels, coin dial. CSS only. */
+    .pacing{background:linear-gradient(165deg,#2a7fa8,#17506a 55%,#0f3a52)!important;
+      border:3px solid #0a2c40!important;box-shadow:0 9px 0 #072233,0 22px 40px #0007!important}
+    .pacing .track{height:24px;border:3px solid #072233;border-radius:99px;
+      background:linear-gradient(180deg,#06202f,#0d3448);
+      box-shadow:inset 0 4px 8px #000c,inset 0 -2px 0 #ffffff22}
+    .pacing .track span{border-radius:99px;box-shadow:inset 0 3px 0 #ffffff88,inset 0 -4px 0 #0004}
+    .round-label{font-size:clamp(20px,3vw,30px);font-weight:950;color:#fff;
+      text-shadow:0 3px 0 #0007;letter-spacing:.5px}
+    /* board: felt table + chunky candy tiles with real side depth */
+    #bandar-board{background:
+      radial-gradient(circle at 18% 0%,#ffd16633,transparent 42%),
+      radial-gradient(circle,#ffffff14 1.6px,transparent 2.4px),
+      linear-gradient(170deg,#256b8f,#14425c 60%,#0e3249)!important;
+      background-size:auto,26px 26px,auto!important;
+      border:4px solid #0a2c40!important;border-radius:28px!important;
+      box-shadow:0 10px 0 #072233,0 26px 46px #0008!important;padding:18px 18px 12px!important}
+    .board-track{transform:rotateX(16deg);transform-style:preserve-3d;gap:8px!important;margin-top:44px!important}
+    .board-tile{min-height:74px!important;border-radius:16px!important;border:3px solid #072233!important;
+      padding:8px 3px 7px!important;color:#12303f;
+      box-shadow:0 8px 0 #072233,0 16px 22px #0008,inset 0 3px 0 #ffffffaa,inset 0 -8px 0 #0003!important;
+      transition:transform .25s,box-shadow .25s}
+    .board-tile:nth-child(2){background:linear-gradient(165deg,#ffe9a8,#ffb03c)}
+    .board-tile:nth-child(3){background:linear-gradient(165deg,#ffd9ec,#ff8fc7)}
+    .board-tile:nth-child(4){background:linear-gradient(165deg,#c8ecff,#5fb8e8)}
+    .board-tile:nth-child(5){background:linear-gradient(165deg,#d3c8ff,#9a7ff0)}
+    .board-tile:nth-child(6),.board-tile.long{background:linear-gradient(165deg,#fff3b0,#ffd166)!important}
+    .board-tile:nth-child(7){background:linear-gradient(165deg,#c9f5d8,#5fd68f)}
+    .board-tile:nth-child(8){background:linear-gradient(165deg,#ffd2c2,#ff8a66)}
+    .board-tile:nth-child(9){background:linear-gradient(165deg,#b8f1ff,#4dd8ff)}
+    .board-tile .tile-band{height:10px!important;border:2px solid #0003;
+      box-shadow:inset 0 2px 0 #ffffffcc,0 2px 0 #0003}
+    .board-tile .tile-r{font-size:13px!important;color:#12303f!important;
+      text-shadow:0 1px 0 #ffffff88}
+    .board-tile .tile-v{font-size:12px!important;color:#12303f}
+    .board-tile.long{outline:3px solid #ffe066;outline-offset:2px}
+    .board-tile.done{filter:saturate(.75) brightness(.92)}
+    .board-tile.now{transform:translateY(-10px) scale(1.06)!important;z-index:2;
+      box-shadow:0 16px 0 #072233,0 26px 34px #0009,0 0 0 3px #b6f34d,0 0 30px #b6f34daa,
+        inset 0 3px 0 #ffffffcc!important}
+    #bandar-token{width:52px!important;height:52px!important;margin-left:-26px!important;top:-40px!important}
+    .board-foot{color:#bfe3ef!important}
+    /* seat stats: gradient vault panels + Kenney snapshot props */
+    .stats .stat,.substats>div{position:relative;overflow:hidden;
+      border:3px solid #072233!important;border-radius:22px!important;
+      box-shadow:0 8px 0 #072233,0 18px 30px #0007,inset 0 3px 0 #ffffff55!important;
+      padding:16px 18px!important;min-height:104px}
+    .stats .stat.primary{background:linear-gradient(155deg,#ffe9a8,#ffb03c 70%)!important;color:#5a3806}
+    .stats .stat:not(.primary){background:linear-gradient(155deg,#c9f5d8,#5fd68f 75%)!important;color:#0d3a28}
+    .substats>div:nth-child(1){background:linear-gradient(155deg,#c8ecff,#5fb8e8 75%)!important;color:#0d3448}
+    .substats>div:nth-child(2){background:linear-gradient(155deg,#ffd2c2,#ff7a5e 75%)!important;color:#571f10}
+    .substats>div:nth-child(3){background:linear-gradient(155deg,#ffd9ec,#ff8fc7 75%)!important;color:#57163a}
+    .stat-art{position:absolute;right:-6px;bottom:-10px;width:138px;height:112px;object-fit:contain;
+      pointer-events:none;filter:drop-shadow(0 10px 12px #0007);transform:rotate(-4deg)}
+    .substats .stat-art{width:108px;height:90px;right:-8px;bottom:-12px}
+    .stats .stat-label,.substats .stat-label{color:inherit!important;opacity:.75;position:relative;z-index:1}
+    .stats .number,.substats .number{color:inherit!important;position:relative;z-index:1;
+      text-shadow:0 2px 0 #ffffff66;font-weight:950}
+    /* dial: chunky segmented track + big embossed coin thumb */
+    .controls{position:relative;overflow:hidden}
+    .controls-art{position:absolute;right:-10px;top:-6px;width:150px;height:118px;object-fit:contain;
+      pointer-events:none;filter:drop-shadow(0 12px 14px #0008);transform:rotate(5deg);opacity:.95}
+    .dial{height:64px!important}
+    .dial::-webkit-slider-runnable-track{height:34px!important;border:4px solid #062015!important;
+      background:
+        repeating-linear-gradient(90deg,transparent 0 34px,#00000033 34px 38px),
+        linear-gradient(90deg,#ff6b5e,#ffd166 50%,#b6f34d)!important;
+      box-shadow:inset 0 5px 9px #0009,inset 0 -3px 0 #ffffff55,0 5px 0 #062015!important}
+    .dial::-webkit-slider-thumb{width:62px!important;height:62px!important;margin-top:-18px!important;
+      border:5px solid #8a5a12!important;
+      background:radial-gradient(circle at 35% 28%,#fff8d6,#ffd166 52%,#e8a51c 82%,#b97e10)!important;
+      box-shadow:0 8px 0 #8a5a12,0 16px 26px #0009,inset 0 -6px 10px #8a5a1266,inset 0 4px 6px #ffffffcc!important}
+    .dial::-moz-range-track{height:34px!important;border:4px solid #062015!important;
+      background:repeating-linear-gradient(90deg,transparent 0 34px,#00000033 34px 38px),
+        linear-gradient(90deg,#ff6b5e,#ffd166 50%,#b6f34d)!important;
+      box-shadow:inset 0 5px 9px #0009,0 5px 0 #062015!important}
+    .dial::-moz-range-thumb{width:54px!important;height:54px!important;border:5px solid #8a5a12!important;
+      background:radial-gradient(circle at 35% 28%,#fff8d6,#ffd166 52%,#e8a51c 82%,#b97e10)!important;
+      box-shadow:0 8px 0 #8a5a12,0 16px 26px #0009!important}
+    .zones{margin-top:10px}.zones span{background:#00000030;border:2px solid #ffffff33;border-radius:99px;
+      padding:4px 0;margin:0 4px;box-shadow:0 3px 0 #062015}
+    .zones [data-selected="true"]{background:#ffd166;color:#5a3806!important;border-color:#8a5a12}
+    @media(max-width:640px){.stat-art{width:76px;height:64px}.controls-art{width:104px;height:84px}
+      .board-tile{min-height:60px!important}#bandar-token{width:40px!important;height:40px!important;
+      margin-left:-20px!important;top:-32px!important}}
+
     /* ===== Welcome lively (Jallu 2026-12-11 13:31): gradient party,
        deliberately NOT the game room. Room = bright teal board; welcome =
        sunset violet/magenta/orange with floating 3D cast + coins. */
@@ -552,13 +639,13 @@
           <section class="panel" aria-label="Market and portfolio">
             <div class="section-head"><h2>Your seat at the market</h2><span class="eyebrow">Encrypted actions</span></div>
             <div class="stats">
-              <div class="stat primary"><span class="stat-label">Cash balance</span><div class="number" id="bandar-cash">200,000</div></div>
-              <div class="stat"><span class="stat-label">Inventory / units</span><div class="number" id="bandar-inventory">0</div></div>
+              <div class="stat primary"><img class="stat-art" src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Cash balance</span><div class="number" id="bandar-cash">200,000</div></div>
+              <div class="stat"><img class="stat-art" src="assets3d/tool-3.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Inventory / units</span><div class="number" id="bandar-inventory">0</div></div>
             </div>
             <div class="substats">
-              <div><span class="stat-label">Mark / quote</span><div class="number" id="bandar-mark">100</div></div>
-              <div><span class="stat-label">Heat</span><div class="number" id="bandar-heat">—</div></div>
-              <div><span class="stat-label">Retail capacity · your exit</span><div class="number" id="bandar-crowd">—</div></div>
+              <div><img class="stat-art" src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Mark / quote</span><div class="number" id="bandar-mark">100</div></div>
+              <div><img class="stat-art" src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Heat</span><div class="number" id="bandar-heat">—</div></div>
+              <div><img class="stat-art" src="assets3d/tool-1.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Retail capacity · your exit</span><div class="number" id="bandar-crowd">—</div></div>
             </div>
             <div class="chart-wrap">
               <svg class="chart" id="bandar-chart" viewBox="0 0 520 200" role="img" aria-labelledby="bandar-chart-title bandar-chart-desc">
@@ -623,6 +710,7 @@
         </div>
 
         <section class="panel controls" aria-labelledby="bandar-controls-title">
+          <img class="controls-art" src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async">
           <h2 id="bandar-controls-title">Make your move.</h2>
           <p class="control-intro">Pick a direction. Stack your tools. Keep it private. Tools raise exit capacity — never the price.</p>
           <div class="dial-top"><label for="bandar-dial">Trade dial <output id="bandar-dial-value" for="bandar-dial">1000</output></label><output class="dial-side" id="bandar-dial-side" for="bandar-dial">HOLD</output></div>
