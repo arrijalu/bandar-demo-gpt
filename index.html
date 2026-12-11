@@ -81,7 +81,7 @@
     .w-foot{text-align:center;color:var(--muted);font-size:11px;letter-spacing:1px;margin-top:40px}
     @media(min-width:760px){.w-stats{grid-template-columns:repeat(4,1fr)}.w-beats{grid-template-columns:repeat(3,1fr)}.w-tools{grid-template-columns:repeat(3,1fr)}.w-season{grid-template-columns:1.15fr .85fr}.w-hero{padding-top:64px}}
   </style>
-<script>try{if(localStorage.getItem("bandar-welcomed")==="1"&&location.hash!=="#welcome")document.documentElement.classList.add("bandar-returning")}catch(e){}</script>
+<script>try{var bv=location.hash==="#room"?"room":location.hash==="#welcome"?"welcome":(localStorage.getItem("bandar-view")||(localStorage.getItem("bandar-welcomed")==="1"?"room":"welcome"));localStorage.setItem("bandar-view",bv);if(bv==="room"){document.documentElement.classList.add("bandar-returning");if(location.hash!=="#room")history.replaceState(null,"","#room")}else if(location.hash!=="#welcome")history.replaceState(null,"","#welcome")}catch(e){}</script>
 
   <style>
     /* ===== Board-game overhaul (Jallu 2026-12-11): 3D board first,
@@ -516,6 +516,7 @@
       <div class="topbar">
         <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong>BandarGame</strong><div class="eyebrow">Work B / sealed market</div></div></div>
         <div class="wallet" aria-label="Wallet">
+          <button class="button" id="bandar-back-welcome" type="button" title="Back to the welcome page">← Welcome</button>
           <span class="chip network" id="bandar-network">Sepolia</span>
           <span class="chip" id="bandar-wallet-address">Not connected</span>
           <button class="button" id="bandar-wallet-btn" type="button">Connect wallet ↗</button>
@@ -717,16 +718,37 @@
       if(!w) return;
       var returning = document.documentElement.classList.contains("bandar-returning");
       if(!returning) document.body.style.overflow = "hidden";
-      function enter(){
-        try{ localStorage.setItem("bandar-welcomed","1"); if(this&&this.dataset&&this.dataset.wMode)localStorage.setItem("bandar-mode",this.dataset.wMode); }catch(e){}
+      function setView(v){
+        try{ localStorage.setItem("bandar-view", v); if(v==="room") localStorage.setItem("bandar-welcomed","1"); }catch(e){}
+        if(location.hash !== "#"+v) history.pushState(null, "", "#"+v);
+      }
+      function showRoom(){
         w.classList.add("leaving");
         document.body.style.overflow = "";
-        setTimeout(function(){ w.remove(); }, 500);
+        setTimeout(function(){ if(w.classList.contains("leaving")) w.style.display = "none"; }, 500);
+      }
+      function showWelcome(){
+        document.documentElement.classList.remove("bandar-returning");
+        w.style.display = "block";
+        w.scrollTop = 0;
+        requestAnimationFrame(function(){ w.classList.remove("leaving"); });
+        document.body.style.overflow = "hidden";
+      }
+      function enter(){
+        try{ if(this&&this.dataset&&this.dataset.wMode)localStorage.setItem("bandar-mode",this.dataset.wMode); }catch(e){}
+        setView("room");
+        showRoom();
         var btn = document.getElementById("bandar-wallet-btn");
         if(btn) btn.focus({preventScroll:true});
       }
       w.querySelectorAll("[data-w-enter]").forEach(function(b){ b.addEventListener("click", enter); });
-      document.addEventListener("keydown", function(e){ if(e.key === "Escape" && document.body.contains(w)) enter(); });
+      var back = document.getElementById("bandar-back-welcome");
+      if(back) back.addEventListener("click", function(){ setView("welcome"); showWelcome(); });
+      window.addEventListener("hashchange", function(){
+        if(location.hash === "#welcome"){ try{localStorage.setItem("bandar-view","welcome")}catch(e){} showWelcome(); }
+        else if(location.hash === "#room"){ try{localStorage.setItem("bandar-view","room")}catch(e){} showRoom(); }
+      });
+      document.addEventListener("keydown", function(e){ if(e.key === "Escape" && w.style.display !== "none" && !w.classList.contains("leaving")) enter(); });
     })();
   </script>
 </body>
