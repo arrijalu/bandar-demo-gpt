@@ -179,7 +179,7 @@
         <span class="w-badge">Season live · Ethereum Sepolia</span>
         <h1 id="w-title">Welcome to<br><span class="w-name" data-game-name>BandarGame</span></h1>
         <p class="w-hook">Play the crowd. <span>Beat the closing bell.</span></p>
-        <p class="w-sub">You are the bandar. A sealed tape of <strong>13 real closes</strong> is already locked on-chain. Over <strong>12 rounds</strong> you buy, sell and bend the crowd with encrypted moves nobody can read — then the tape opens and your final balance decides your rank.</p>
+        <p class="w-sub">You are the bandar. A sealed tape of <strong>9 sealed closes</strong> is already locked on-chain. Over <strong>8 rounds</strong> you buy, sell and bend the crowd with encrypted moves nobody can read — then the tape opens and your final balance decides your rank.</p>
         <div class="w-chart" aria-hidden="true">
           <svg viewBox="0 0 860 210">
             <g stroke="#304036" stroke-dasharray="3 6"><path d="M10 40H850M10 105H850M10 170H850"/></g>
@@ -250,7 +250,7 @@
         <div class="w-season">
           <article class="w-card">
             <h3>How ranking works</h3>
-            <p>Start each season at 200,000. Your final balance after 12 rounds is verified against the opened tape in the mirror phase — replay included. Season points equal your profit; the ladder moves by the signed result, so a losing season genuinely costs you places. Rounds run about 60 seconds, with long 300-second rounds at 4 and 9 for the big setups.</p>
+            <p>Start each season at 200,000. Your final balance after 8 rounds is verified against the opened tape in the mirror phase — replay included. Season points equal your profit; the ladder moves by the signed result, so a losing season genuinely costs you places. Rounds run 2 minutes, with a 3-minute nerve round at round 5 for the big setup.</p>
           </article>
           <article class="w-card">
             <h3>Sponsor rewards</h3>
@@ -290,7 +290,7 @@
         </div>
       </div>
       <div class="intro">
-        <div class="eyebrow" id="bandar-season-line">12 rounds. Private moves. Real consequences.</div>
+        <div class="eyebrow" id="bandar-season-line">8 rounds. Private moves. Real consequences.</div>
         <h1>Play the crowd.<br><span>Beat the closing bell.</span></h1>
         <p class="rule">Start at <strong>200,000</strong>. Profit earns points + a climb. <strong>Finish below 200,000 and you drop.</strong></p>
       </div>
@@ -335,7 +335,7 @@
                 <text x="0" y="99" id="bandar-chart-mid-label">100</text>
                 <g id="bandar-chart-series"><path class="path" id="bandar-chart-path" d=""/><g id="bandar-chart-dots"></g></g>
                 <circle class="current" id="bandar-chart-current" cx="28" cy="95" r="5"/>
-                <text x="28" y="191">START</text><text x="460" y="191">R12</text>
+                <text x="28" y="191">START</text><text x="460" y="191">R8</text>
               </svg>
               <div class="chart-caption"><span>● Revealed closes only</span><span>No peeking at the tape.</span></div>
             </div>
@@ -381,7 +381,7 @@
               <g class="seal-closed"><path d="M52 13H64V89H52Z" fill="#ceef78"/><circle cx="58" cy="49" r="13" fill="#ceef78" stroke="#172014"/><path d="M53 48V44A5 5 0 0 1 63 44V48M52 48H64V56H52Z" fill="none" stroke="#172014" stroke-width="2"/></g>
               <g class="seal-open" stroke="#ceef78" stroke-width="3" fill="none"><path d="M57 15V30L66 25M57 86V66L49 72"/></g>
             </svg>
-            <div><div class="eyebrow">The Tape / 13 closes</div><h2>Sealed before the first move.</h2><p id="bandar-tape-line">“My ending is locked. Yours isn't.”</p><code class="hash" id="bandar-commitment" title="Season commitment hash">Commitment pending</code></div>
+            <div><div class="eyebrow">The Tape / 9 closes</div><h2>Sealed before the first move.</h2><p id="bandar-tape-line">“My ending is locked. Yours isn't.”</p><code class="hash" id="bandar-commitment" title="Season commitment hash">Commitment pending</code></div>
           </section>
         </div>
 
@@ -433,7 +433,7 @@
               <path class="seal-closed" d="M75 26H85V104H75Z" fill="#ceef78"/>
               <g class="seal-open" fill="none" stroke="#ceef78" stroke-width="4"><path d="M77 26V43L88 34M81 102V76L71 85"/><path d="M40 15L34 5M120 15L126 5M80 12V0"/></g>
             </svg>
-            <p id="bandar-mirror-line">13 closes. One committed story.</p>
+            <p id="bandar-mirror-line">9 closes. One committed story.</p>
             <code class="hash" id="bandar-mirror-commitment">—</code>
             <p id="bandar-commitment-status" role="status">Waiting for the tape to open.</p>
           </div>
@@ -451,7 +451,7 @@
     </main>
     <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=6ae85afd"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=ee4ecd6f"></script>
 
   <script>
     (function(){
