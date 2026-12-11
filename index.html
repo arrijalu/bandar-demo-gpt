@@ -589,6 +589,21 @@
       .ck-right .act{min-height:56px!important;padding:13px!important}
       #bandar-tool-summary{max-height:58px}
     }
+    /* Mirror finale: controls hidden, so the 3D room fills the right
+       column at full height with finale/mirror panels beneath it —
+       no empty teal void where ACT/tools were (Jallu 2026-12-12). */
+    #cockpit.mirror-mode .ck-right{overflow-y:auto;scrollbar-width:thin;
+      scrollbar-color:#2e86a8 transparent}
+    body .shell #cockpit.mirror-mode #bandar-room3d{
+      height:min(54dvh,580px)!important;min-height:340px!important;flex:none}
+    #cockpit.mirror-mode .end-section{margin:0!important;flex:none}
+    #cockpit.mirror-mode .end-section h2{font-size:24px}
+    #cockpit.mirror-mode .mirror-grid{grid-template-columns:1fr}
+    #cockpit.mirror-mode .mirror-stage{padding:14px}
+    #cockpit.mirror-mode .mirror-stage svg{width:96px}
+    @media(max-width:1023px){
+      body .shell #cockpit.mirror-mode #bandar-room3d{
+        height:320px!important;min-height:320px!important}}
     @media(max-width:1180px){#cockpit{grid-template-columns:250px minmax(0,1fr) 340px}}
     @media(max-width:1023px){
       .shell{padding:6px 8px 10px!important}
@@ -1342,7 +1357,7 @@
     </main>
     <footer><span>BE A WHALE</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=2d1fbc6d"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=37c24462"></script>
 
   <script>
     (function(){
