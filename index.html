@@ -731,7 +731,7 @@
       <section class="w-section w-modes-section" aria-label="Choose your mode">
         <div class="eyebrow">Choose your mode</div>
         <h2>How do you want <span>to bandar?</span></h2>
-        <p class="w-lede">Two live rooms plus a no-wallet demo, one sealed real tape each. Pick one — you can switch any time in the room. Leftover inventory settles at a haircut in both: anti-hoarding, so the bandar must exit into retail instead of warehousing shares.</p>
+        <p class="w-lede">Three live on-chain rooms (all need a Sepolia wallet) plus a no-wallet demo, one sealed real tape each. Honest timing: one ACT typically lands in ~10–20s (measured Sepolia block ~13s + your wallet tap; hiding the move is pre-computed while you decide, a cold proof can add ~25s). Pick one — you can switch any time in the room. Leftover inventory settles at a haircut in both: anti-hoarding, so the bandar must exit into retail instead of warehousing shares.</p>
         <div class="w-modes">
           <button class="w-mode" type="button" data-w-enter data-w-mode="ranked">
             <span class="w-live">● Live now · Season 11</span>
@@ -748,11 +748,11 @@
             <span class="w-mode-cta">ENTER LIQUIDATION →</span>
           </button>
           <button class="w-mode" type="button" data-w-enter data-w-mode="practice" title="On-chain practice — 30-second rounds, start any time">
-            <span class="w-live">● Live on-chain · 30s rounds · start any time</span>
+            <span class="w-live">● Live on-chain · 30s rounds · wallet required</span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
-            <p>Real Sepolia room, no ladder at stake: 8 rounds × 30 seconds, seals ~10s after you take your seat. The tape is drawn by the contract from 8 committed real-chart candidates — nobody, operator included, knows which one is live. Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
-            <span class="w-mode-cta">ENTER PRACTICE →</span>
+            <p><strong>Needs a Sepolia wallet</strong> (free test ETH for gas — faucets above; the 200,000 is mock). No wallet? Play the 🎮 demo instead — simulated, nothing on-chain. Real Sepolia room, no ladder at stake: 8 rounds × 30 seconds (round 5 too), seals ~10s after you take your seat. The tape is drawn by the contract from 8 committed real-chart candidates — nobody, operator included, knows which one is live. Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
+            <span class="w-mode-cta">ENTER PRACTICE (WALLET) →</span>
           </button>
         </div>
       </section>
@@ -867,11 +867,11 @@
     <p class="edu-banner" role="note">🎓 <strong>Education simulation.</strong> Be a Whale is a learning game played with play money on the Sepolia test network. No real money is at stake, there are no prizes or payouts, and nothing here is financial advice. Real markets are riskier and work differently.</p>
     <header>
       <div class="topbar">
-        <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong>Be a Whale</strong><div class="eyebrow">Work B / sealed market</div></div></div>
+        <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong>Be a Whale</strong><div class="eyebrow">Sealed market · Sepolia</div></div></div>
         <div class="wallet" aria-label="Wallet">
           <div class="mode-switch" role="group" aria-label="Game mode">
-            <button class="button mode-btn" id="bandar-mode-ranked" type="button" data-mode="ranked">Ranked · S10</button>
-            <button class="button mode-btn" id="bandar-mode-liquidation" type="button" data-mode="liquidation">Liquidation · S9</button>
+            <button class="button mode-btn" id="bandar-mode-ranked" type="button" data-mode="ranked">Ranked · S11</button>
+            <button class="button mode-btn" id="bandar-mode-liquidation" type="button" data-mode="liquidation">Liquidation · S12</button>
             <button class="button mode-btn" id="bandar-mode-practice" type="button" data-mode="practice">Practice · 30s</button>
           </div>
           <button class="button" type="button" data-demo-open title="Simulated game, no wallet">🎮 Demo</button>
@@ -898,7 +898,7 @@
         <div class="track" role="progressbar" id="bandar-countdown-track" aria-label="Round time remaining" aria-valuemin="0" aria-valuemax="120" aria-valuenow="120"><span id="bandar-countdown-bar"></span></div>
         <div class="seconds"><span id="bandar-countdown">120</span><span class="fine"> s</span></div>
       </div>
-      <div class="between actions"><span>Round 5: <strong>NERVE · 180s</strong></span><span>Actions used <strong id="bandar-actions-left">0 / 60</strong></span></div>
+      <div class="between actions"><span id="bandar-nerve-note">Round 5: <strong>NERVE · 180s</strong></span><span>Actions used <strong id="bandar-actions-left">0 / 60</strong></span></div>
     </section>
 
 
@@ -1028,7 +1028,7 @@
       <section class="panel end-section" id="bandar-rivals" aria-labelledby="bandar-rivals-title">
         <div class="eyebrow">Shared crowd / public chain data</div>
         <h2 id="bandar-rivals-title">Rivals in the room.</h2>
-        <p class="fine" id="bandar-rivals-sub">Reading the roster from Sepolia… Capacity buckets publish after each round closes (bucket = retail capacity ÷ 100, capped at 9). Crowd penalties stay encrypted — only their owner can read them.</p>
+        <p class="fine" id="bandar-rivals-sub">Reading the roster from Sepolia… Capacity buckets publish after each round closes (bucket = retail capacity ÷ 100, capacity capped at 700). Crowd penalties stay encrypted — only their owner can read them.</p>
         <div class="rv-grid" id="bandar-rivals-grid" aria-live="polite">
           <p class="fine">Loading rival cards…</p>
         </div>
@@ -1089,9 +1089,9 @@
 
       <details id="bandar-receipts"><summary>↗ Receipts / onchain trail</summary><div id="bandar-receipt-list">No receipts yet. Your confirmed moves will appear here.</div></details>
     </main>
-    <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
+    <footer><span>BE A WHALE</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=e270e058"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=961322e8"></script>
 
   <script>
     (function(){
