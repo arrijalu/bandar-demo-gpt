@@ -753,6 +753,7 @@
         </ol>
         <button class="w-cta" type="button" data-w-enter data-w-mode="practice">★ START PRACTICE — JUDGE ROUTE →</button>
         <p id="bandar-judge-live" role="status">Reading live phase + joinability from Sepolia (no wallet needed)…</p>
+        <button class="w-skip" type="button" id="bandar-judge-refresh">↻ Refresh live status</button>
       </section>
       <section class="w-section w-modes-section" aria-label="Choose your mode">
         <div class="eyebrow">Choose your mode</div>
@@ -780,7 +781,7 @@
             <p>Monopoly rules: not PnL, bankruptcy. Every round your book is marked at 95% of inventory value (5% haircut) — fall under 100,000 and you are liquidated out. Rival tool pressure congests your exit at full strength. Liquidation points use survival, survivor bonus and capped profit share. Last bandar standing takes the room.</p>
             <span class="w-mode-cta" data-live-cta="liquidation">ENTER LIQUIDATION →</span>
           </button>
-          <button class="w-mode" type="button" data-w-enter data-w-mode="practice" title="On-chain practice — 30-second rounds, start any time">
+          <button class="w-mode" type="button" data-w-enter data-w-mode="practice" title="On-chain practice — 30-second rounds, join while the room is in SETUP; rooms rotate after each mirror">
             <span class="w-live">★ Judge route · 30s rounds · wallet required · <span class="w-live-status" data-live-status="practice">checking Sepolia…</span></span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
@@ -792,7 +793,7 @@
 
         <div class="w-stats">
           <div class="w-stat"><b>9</b><span>Sealed closes</span></div>
-          <div class="w-stat"><b>8 × 2m</b><span>Rounds</span></div>
+          <div class="w-stat"><b>8 rounds</b><span>Ranked 2m · Practice 30s</span></div>
           <div class="w-stat"><b>200,000</b><span>Starting balance</span></div>
           <div class="w-stat"><b>60</b><span>Actions / round cap</span></div>
         </div>
@@ -867,17 +868,12 @@
           <article class="w-card">
             <img class="w-card-art" src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>How ranking works</h3>
-            <p>Start each season at 200,000. Your final balance after 8 rounds is verified against the opened tape in the mirror phase — replay included. Ranked points use nonnegative profit, while ladder movement uses signed results, so a losing season genuinely costs you places. Liquidation points use survival, survivor bonus and capped profit share. Unsold inventory settles below the close at 95% in both live rooms — ranked season 11 and liquidation season 12; sells execute at 102% of close (retail distribution premium) — the haircut is anti-hoarding: buy capacity dwarfs sell capacity, so warehousing must not score like cash. Distribute into retail or pay the discount. The tape itself is real historical daily stock closes, scaled to 100 with returns x2 clamped +-4% per round, with ticker and period revealed at the mirror. Balances are mock — not investment. Rounds run 2 minutes, with a 3-minute nerve round at round 5 for the big setup.</p>
+            <p>Start each season at 200,000. Your final balance after 8 rounds is verified against the opened tape in the mirror phase — replay included. Ranked points use nonnegative profit, while ladder movement uses signed results, so a losing season genuinely costs you places. Liquidation points use survival, survivor bonus and capped profit share. Unsold inventory settles below the close at 95% in every live room — ranked season 11, liquidation season 12, pool ranked season 13 and practice; sells execute at 102% of close (retail distribution premium) — the haircut is anti-hoarding: buy capacity dwarfs sell capacity, so warehousing must not score like cash. Distribute into retail or pay the discount. The tape itself is real historical daily stock closes, scaled to 100 with returns x2 clamped +-4% per round, with ticker and period revealed at the mirror. Balances are mock — not investment. Rounds run 2 minutes, with a 3-minute nerve round at round 5 for the big setup.</p>
           </article>
           <article class="w-card">
             <img class="w-card-art" src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async">
-            <h3>Sponsor rewards</h3>
-            <p>Reward slots for top ladder finishes are reserved in the season frame:</p>
-            <div class="w-slots">
-              <div class="w-slot"><span class="w-slot-main"><img src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async"><b>Season champion</b></span><span>Slot open</span></div>
-              <div class="w-slot"><span class="w-slot-main"><img src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async"><b>Top 3 finish</b></span><span>Slot open</span></div>
-              <div class="w-slot"><span class="w-slot-main"><img src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async"><b>Biggest climb</b></span><span>Slot open</span></div>
-            </div>
+            <h3>No prizes — on purpose</h3>
+            <p>There are no sponsor rewards, payouts or prize slots: balances are mock, the bankroll is play money, and the ladder is the whole stake. What you win is a verified standing — your final balance checked against the opened tape in the mirror, readable by anyone on Sepolia. That proof, not a payout, is the product.</p>
           </article>
         </div>
         <svg class="w-trophy" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".55" stop-color="#ffd166"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs><path d="M28 14h64v18c0 22-13 36-32 36S28 54 28 32Z" fill="url(#wg)" stroke="#8a3a12" stroke-width="4"/><path d="M28 22H12c0 20 10 30 24 32M92 22h16c0 20-10 30-24 32" fill="none" stroke="#f59f00" stroke-width="9" stroke-linecap="round"/><path d="M60 68v16M42 104h36M50 84h20l4 20H46Z" fill="url(#wg)" stroke="#8a3a12" stroke-width="4" stroke-linejoin="round"/><path d="m60 26 4.5 9 10 1.4-7.2 7 1.7 9.9L60 48.7l-9 4.6 1.7-9.9-7.2-7 10-1.4Z" fill="#fff8e6"/></svg>
@@ -1041,7 +1037,14 @@
           <div class="dial-top"><label for="bandar-dial">Trade dial <output id="bandar-dial-value" for="bandar-dial">1000</output></label><output class="dial-side" id="bandar-dial-side" for="bandar-dial">HOLD</output></div>
           <input class="dial" id="bandar-dial" type="range" min="0" max="2000" step="25" value="1000" aria-describedby="bandar-dial-help">
           <div class="zones" id="bandar-dial-zones"><span data-side="sell" data-selected="false">SELL</span><span data-side="hold" data-selected="true">HOLD</span><span data-side="buy" data-selected="false">BUY</span></div>
-          <p class="dial-hint" id="bandar-dial-help">0 = full sell · 1000 = hold · 2000 = full buy. Sells fill up to your retail capacity; buys are limited by cash and float, never by capacity.</p>
+          <p class="dial-hint" id="bandar-dial-help">0 = full sell · 1000 = hold · 2000 = full buy. Sells fill up to your retail capacity; buys are limited by cash and float, never by capacity. Keys: H = hold, 1–6 toggle tools.</p>
+          <div role="group" aria-label="Trade size presets" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px">
+            <button class="button" type="button" data-dial-preset="0">Sell max</button>
+            <button class="button" type="button" data-dial-preset="500">Sell 500</button>
+            <button class="button" type="button" data-dial-preset="1000">Hold</button>
+            <button class="button" type="button" data-dial-preset="1500">Buy 500</button>
+            <button class="button" type="button" data-dial-preset="2000">Buy max</button>
+          </div>
           <span class="tools-label" id="bandar-tools-label">Stack your tools <span class="fine">/ tap to add — one ACT fires them all</span></span>
           <div class="tools" id="bandar-tools" role="group" aria-labelledby="bandar-tools-label">
             <button class="tool" type="button" id="bandar-tool-0" data-tool="0" aria-pressed="true"><img class="tool-art" src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async"><strong>00 / No tool</strong><small>Just the trade. Sells fill up to retail capacity; buys aren't capacity-limited.</small><span class="fee" id="bandar-tool-fee-0">Fee: 0</span></button>
@@ -1147,7 +1150,7 @@
     </main>
     <footer><span>BE A WHALE</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=5900f389"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=612ace7d"></script>
 
   <script>
     (function(){
