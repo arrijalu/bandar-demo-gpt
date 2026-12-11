@@ -543,6 +543,44 @@
       .bandar-draw-btn{min-height:28px!important;padding:3px 10px!important;font-size:11px!important}
       #bandar-board .board-tile{min-height:40px!important}
     }
+
+    /* Mobile compact (Claude UX review 2026-12-11): one-row header,
+       small 3D PiP, Make-your-move reachable without a long scroll. */
+    @media(max-width:640px){
+      .topbar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;
+        padding-bottom:4px!important;gap:6px}
+      .topbar::-webkit-scrollbar{display:none}
+      .brand strong{font-size:13px!important;white-space:nowrap}
+      .brand-icon{width:26px!important;height:26px!important;font-size:13px!important}
+      .topbar .button{min-height:30px!important;padding:3px 9px!important;
+        font-size:11.5px!important;white-space:nowrap}
+      .wallet{flex-wrap:nowrap!important;gap:6px}
+      .pacing{padding:5px 10px!important}
+      .pacing .seconds{font-size:22px!important}
+      #bandar-board{padding:5px 8px 3px!important;margin-bottom:6px!important}
+      #bandar-board .board-tile{min-height:30px!important}
+      body .shell #bandar-room3d{height:118px!important}
+      .ck-center .chart{height:158px!important}
+      .ck-pos .stat,.ck-pos .substats>div{min-height:46px!important;padding:6px 9px!important}
+      .ck-pos .number{font-size:16px!important}
+      .ck-right .controls{padding:10px 12px!important}
+      .ck-right .tool-art{height:34px!important}
+      #cockpit{display:flex!important;flex-direction:column}
+      .ck-center,.ck-right,.ck-left{display:contents!important}
+      .ck-center .chart-wrap{order:1}
+      .ck-right .controls{order:2}
+      .ck-center .moment{order:3}
+      .ck-pos{order:4}
+      #bandar-equity{order:5}
+      #bandar-ledger{order:6}
+      body .shell #bandar-room3d{order:7}
+      .ck-left #bandar-rivals,.ck-left #bandar-liquidation{order:8}
+      .ck-left .tape-card{order:9}
+      .ck-left .cast{order:10}
+      #bandar-event-card{left:10px!important;right:10px!important;bottom:auto!important;
+        top:58px!important;width:auto!important;padding:10px 14px!important}
+      #bandar-event-card h3{font-size:16px!important}
+    }
   </style>
 </head>
 <body>
@@ -578,7 +616,14 @@
           </svg>
         </div>
         <button class="w-cta" type="button" data-w-enter>ENTER THE ROOM →</button>
-        <p class="w-cta-note">Free demo on Sepolia testnet · mock funds · your moves stay encrypted</p>
+        <button class="w-cta" type="button" data-demo-open
+          style="background:#fff;color:#0d2f42;box-shadow:0 6px 0 #0d2f42;margin-left:10px">🎮 PLAY DEMO — NO WALLET</button>
+        <p class="w-cta-note">Demo = simulated, no wallet, nothing on-chain. Ranked = Sepolia testnet · mock funds · encrypted moves.<br>
+        New to Sepolia? You only need a little test ETH for gas (the 200,000 is mock):
+        <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener noreferrer">sepoliafaucet.com</a> ·
+        <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google Cloud faucet</a> ·
+        <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener noreferrer">Alchemy faucet</a>
+        — paste your wallet address, claim, wait ~1 minute, then connect.</p>
       <section class="w-section w-modes-section" aria-label="Choose your mode">
         <div class="eyebrow">Choose your mode</div>
         <h2>How do you want <span>to bandar?</span></h2>
@@ -599,7 +644,7 @@
             <span class="w-mode-cta">ENTER LIQUIDATION →</span>
           </button>
           <button class="w-mode w-mode-disabled" type="button" data-w-mode="practice" disabled aria-disabled="true" title="Practice demo is not live yet">
-            <span class="w-live w-soon">Season posting soon</span>
+            <span class="w-live">● Play now · no wallet</span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
             <p>Solo against the crowd, no ladder at stake. Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
@@ -723,6 +768,7 @@
             <button class="button mode-btn" id="bandar-mode-ranked" type="button" data-mode="ranked">Ranked · S10</button>
             <button class="button mode-btn" id="bandar-mode-liquidation" type="button" data-mode="liquidation">Liquidation · S9</button>
           </div>
+          <button class="button" type="button" data-demo-open title="Simulated game, no wallet">🎮 Demo</button>
           <button class="button" id="bandar-back-welcome" type="button" title="Back to the welcome page">← Welcome</button>
           <span class="chip network" id="bandar-network">Sepolia</span>
           <span class="chip" id="bandar-wallet-address">Not connected</span>
@@ -846,6 +892,11 @@
           <button class="act" type="button" id="bandar-enter-btn" hidden>TAKE YOUR SEAT — ENTER SEASON →</button>
           <button class="act" type="button" id="bandar-act-btn" aria-describedby="bandar-state-note">ACT →</button>
           <p class="state-note" id="bandar-state-note" role="status">Connect your wallet to submit an encrypted move.</p>
+          <p class="state-note">No Sepolia ETH for gas? Get free test ETH:
+            <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener noreferrer">sepoliafaucet.com</a> ·
+            <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google faucet</a> ·
+            <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener noreferrer">Alchemy faucet</a>
+            — or <button type="button" data-demo-open style="background:none;border:0;color:inherit;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer;padding:0">play the demo, no wallet</button>.</p>
           <p class="fine" style="text-align:center;margin:10px 0 0">Your move is encrypted on Zama FHEVM. Tools raise retail capacity (exit liquidity) — they never move the on-chain price.</p>
         </section>
       </div>
@@ -933,7 +984,7 @@
     </main>
     <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=5112a32a"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=409d322b"></script>
 
   <script>
     (function(){
