@@ -189,6 +189,136 @@
     @media(prefers-reduced-motion:reduce){.act{animation:none}.tool-art,.w-art{transition:none}}
     @media(max-width:640px){.intro h1{font-size:30px}.act{font-size:21px;min-height:70px}
       .stats{grid-template-columns:1fr 1fr}.substats{grid-template-columns:repeat(3,1fr)}}
+
+    /* ===== Welcome lively (Jallu 2026-12-11 13:31): gradient party,
+       deliberately NOT the game room. Room = bright teal board; welcome =
+       sunset violet/magenta/orange with floating 3D cast + coins. */
+    #bandar-welcome{background:
+      radial-gradient(circle at 12% 18%,#ffd16655 0 90px,transparent 180px),
+      radial-gradient(circle at 88% 12%,#ff6ec755 0 110px,transparent 220px),
+      radial-gradient(circle at 82% 78%,#4dd8ff44 0 120px,transparent 240px),
+      radial-gradient(circle at 8% 86%,#b6f34d33 0 100px,transparent 210px),
+      linear-gradient(160deg,#2b1055 0,#5b1e7a 30%,#a4136e 58%,#e8590c 88%,#f59f00 115%);
+      background-size:100% 100%,100% 100%,100% 100%,100% 100%,220% 220%;
+      animation:w-sky 18s ease-in-out infinite alternate}
+    @keyframes w-sky{from{background-position:0 0,0 0,0 0,0 0,0% 0%}to{background-position:0 0,0 0,0 0,0 0,100% 60%}}
+    #bandar-welcome::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+      background-image:
+        radial-gradient(circle,#ffd166 2.2px,transparent 3px),
+        radial-gradient(circle,#ff9ecb 1.8px,transparent 2.6px),
+        radial-gradient(circle,#7cc4ff 1.6px,transparent 2.4px),
+        radial-gradient(circle,#b6f34d 1.8px,transparent 2.6px);
+      background-size:180px 180px,240px 240px,300px 300px,210px 210px;
+      background-position:20px 30px,90px 120px,150px 60px,60px 170px;
+      animation:w-confetti 26s linear infinite}
+    @keyframes w-confetti{to{background-position:20px 210px,90px 360px,150px 360px,60px 380px}}
+    .w-shell{position:relative;z-index:1}
+    #bandar-welcome .brand strong{color:#fff;text-shadow:0 2px 0 #0005}
+    #bandar-welcome .eyebrow{color:#ffd9ec}
+    .w-skip{background:#ffffff22;border:2px solid #ffffff66;color:#fff;backdrop-filter:blur(4px)}
+    .w-badge{background:linear-gradient(90deg,#ffd166,#ff8a66);border:0;color:#5a1e06;
+      box-shadow:0 4px 0 #8a3a12,0 12px 26px #0006}
+    .w-hero h1{color:#fff;text-shadow:0 4px 0 #0004,0 14px 44px #0007}
+    .w-hero h1 .w-name{background:linear-gradient(92deg,#ffe066,#b6f34d 45%,#4dd8ff);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 4px 0 #0005)}
+    .w-hook{color:#fff}.w-hook span{color:#ffe066}
+    .w-sub{color:#ffe9f4}.w-sub strong{color:#ffe066}
+    /* floating 3D cast strip */
+    .w-cast{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,2vw,18px);
+      margin:8px auto 2px;max-width:900px}
+    .w-cast figure{margin:0;text-align:center;animation:w-bob 2.6s ease-in-out infinite}
+    .w-cast figure:nth-child(2n){animation-delay:.4s}.w-cast figure:nth-child(3n){animation-delay:.8s}
+    .w-cast img{width:clamp(64px,13vw,132px);height:auto;object-fit:contain;
+      filter:drop-shadow(0 16px 18px #0008)}
+    .w-cast figcaption{display:inline-block;margin-top:-6px;background:#1b0b33cc;color:#ffd9ec;
+      border:1.5px solid #ffffff55;border-radius:999px;padding:2px 10px;
+      font-size:10.5px;font-weight:850;letter-spacing:.6px}
+    .w-cast .w-hero-bandar img{width:clamp(96px,19vw,196px)}
+    .w-cast .w-hero-bandar figcaption{background:linear-gradient(90deg,#ffd166,#ff8a66);
+      color:#5a1e06;border-color:#fff3}
+    .w-chart{background:#1b0b3380;border:2px solid #ffffff33;border-radius:24px;
+      padding:14px 18px 6px;backdrop-filter:blur(5px);box-shadow:0 18px 40px #0007}
+    .w-cta{background:linear-gradient(180deg,#ffe066,#ff9d3c 60%,#f76707);color:#5a2406;
+      border:3px solid #8a3a12;box-shadow:0 7px 0 #8a3a12,0 22px 48px #0008}
+    .w-cta:active{box-shadow:0 2px 0 #8a3a12}
+    .w-cta-note{color:#ffd9ec}
+    .w-stat{border:3px solid #1b0b33;box-shadow:0 6px 0 #1b0b33,0 16px 30px #0006}
+    .w-stat:nth-child(1){background:linear-gradient(160deg,#ffd166,#ff9d3c)}
+    .w-stat:nth-child(2){background:linear-gradient(160deg,#ff9ecb,#f06595)}
+    .w-stat:nth-child(3){background:linear-gradient(160deg,#7cc4ff,#4dabf7)}
+    .w-stat:nth-child(4){background:linear-gradient(160deg,#b6f34d,#69db7c)}
+    .w-stat b{color:#2b1055}.w-stat span{color:#3d1e5a}
+    .w-ticker{border-color:#ffffff44;background:#1b0b3355}
+    .w-ticker-track{color:#ffd9ec}.w-ticker-track b{color:#ffe066}
+    #bandar-welcome .w-section h2{color:#fff;text-shadow:0 3px 0 #0004}
+    #bandar-welcome .w-section h2 span{color:#ffe066}
+    .w-lede{color:#ffe9f4}.w-lede strong{color:#ffe066}
+    .w-beat,.w-tool,.w-card{border:3px solid #1b0b33;color:#2b1055;
+      box-shadow:0 7px 0 #1b0b33,0 18px 34px #0006}
+    .w-beat p,.w-tool p,.w-card p{color:#4a2a6a}
+    .w-beat:nth-child(1){background:linear-gradient(165deg,#fff3bf,#ffd166)}
+    .w-beat:nth-child(2){background:linear-gradient(165deg,#ffd9ec,#ff9ecb)}
+    .w-beat:nth-child(3){background:linear-gradient(165deg,#d3f9d8,#8ce99a)}
+    .w-beat::before{color:#2b10551c}
+    .w-tool:nth-child(1){background:linear-gradient(165deg,#ffd9ec,#ff9ecb)}
+    .w-tool:nth-child(2){background:linear-gradient(165deg,#ffe3b3,#ffb03c)}
+    .w-tool:nth-child(3){background:linear-gradient(165deg,#d3c8ff,#a68cff)}
+    .w-tool:nth-child(4){background:linear-gradient(165deg,#c8ecff,#7cc4ff)}
+    .w-tool:nth-child(5){background:linear-gradient(165deg,#c9f5d8,#7be0a3)}
+    .w-tool:nth-child(6){background:linear-gradient(165deg,#ffd2c2,#ff8a66)}
+    .w-tool:hover{border-color:#ffe066}
+    .w-fee{background:#2b1055;border-color:#2b1055;color:#ffe066}
+    .w-season .w-card:nth-child(1){background:linear-gradient(165deg,#e7f5ff,#a5d8ff)}
+    .w-season .w-card:nth-child(2){background:linear-gradient(165deg,#fff3bf,#ffe066)}
+    .w-slot{border-color:#2b105566;background:#ffffff55}
+    .w-slot span{color:#a4136e}
+    .w-lb-card{background:#1b0b33b3;border:3px solid #ffd166;border-radius:24px;
+      padding:8px 18px 14px;box-shadow:0 8px 0 #8a3a12,0 20px 40px #0007;backdrop-filter:blur(5px)}
+    .w-lb th{color:#ffd9ec}.w-lb td{color:#fff;border-bottom-color:#ffffff2b}
+    .w-lb-note{color:#ffd9ec}
+    .w-final h2{color:#fff;text-shadow:0 3px 0 #0004}.w-final h2 span{color:#ffe066}
+    .w-foot{color:#ffd9ec}
+
+    /* season podium 3D art (replaces flat face icons) */
+    .w-podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:36px auto 6px;max-width:760px}
+    .w-step{text-align:center;flex:1}
+    .w-step img{width:clamp(84px,15vw,150px);height:auto;filter:drop-shadow(0 14px 16px #0008);animation:w-bob 2.8s ease-in-out infinite}
+    .w-step:nth-child(2) img{width:clamp(120px,21vw,210px)}
+    .w-step:nth-child(1) img{animation-delay:.4s}.w-step:nth-child(3) img{animation-delay:.8s}
+    .w-block{border:3px solid #1b0b33;border-radius:16px 16px 0 0;box-shadow:0 7px 0 #1b0b33;
+      font-weight:950;color:#2b1055;padding:10px 4px 16px;margin-top:-8px}
+    .w-step:nth-child(1) .w-block{height:74px;background:linear-gradient(180deg,#e7f5ff,#74c0fc)}
+    .w-step:nth-child(2) .w-block{height:118px;background:linear-gradient(180deg,#ffe066,#f59f00)}
+    .w-step:nth-child(3) .w-block{height:56px;background:linear-gradient(180deg,#ffd8a8,#e8590c)}
+    .w-block b{display:block;font-size:26px;line-height:1}
+    .w-block span{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase}
+    .w-trophy{display:block;margin:0 auto -18px;width:clamp(74px,12vw,116px);
+      filter:drop-shadow(0 12px 18px #0009);animation:w-bob 2.2s ease-in-out infinite}
+    .w-card-art{display:block;width:100%;height:132px;object-fit:contain;margin-bottom:10px;
+      filter:drop-shadow(0 12px 14px #0006)}
+    .w-slot img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 6px 8px #0006)}
+    .w-slot .w-slot-main{display:flex;align-items:center;gap:12px}
+
+    /* mode selection */
+    .w-modes{display:grid;gap:14px}
+    @media(min-width:760px){.w-modes{grid-template-columns:repeat(3,1fr)}}
+    .w-mode{border:3px solid #1b0b33;border-radius:24px;padding:20px;text-align:left;color:#2b1055;
+      box-shadow:0 7px 0 #1b0b33,0 18px 34px #0006;transition:transform .15s;width:100%}
+    .w-mode:hover{transform:translateY(-4px) rotate(-.5deg)}
+    .w-mode:nth-child(1){background:linear-gradient(165deg,#d3f9d8,#69db7c)}
+    .w-mode:nth-child(2){background:linear-gradient(165deg,#ffd2c2,#ff6b5e)}
+    .w-mode:nth-child(3){background:linear-gradient(165deg,#c8ecff,#74c0fc)}
+    .w-mode img{width:100%;height:140px;object-fit:contain;filter:drop-shadow(0 12px 14px #0006)}
+    .w-mode h3{margin:8px 0 6px;font-size:21px;letter-spacing:-.4px}
+    .w-mode p{color:#4a2a6a;font-size:13.5px;margin:0 0 14px;min-height:62px}
+    .w-mode .w-mode-cta{display:inline-block;background:#2b1055;color:#ffe066;font-weight:950;
+      border-radius:999px;padding:9px 18px;font-size:13px;box-shadow:0 4px 0 #120722}
+    .w-mode .w-live{display:inline-block;background:#e8590c;color:#fff;font-size:10px;font-weight:950;
+      letter-spacing:1.4px;border-radius:999px;padding:3px 10px;text-transform:uppercase}
+    .w-mode .w-soon{background:#2b1055;color:#ffd9ec}
+    @media(prefers-reduced-motion:reduce){#bandar-welcome,#bandar-welcome::before,.w-cast figure,.w-step img,.w-trophy{animation:none}}
+    @media(max-width:640px){.w-cast figcaption{display:none}.w-cast .w-hero-bandar figcaption{display:inline-block}}
   </style>
 </head>
 <body>
@@ -205,6 +335,13 @@
         <h1 id="w-title">Welcome to<br><span class="w-name" data-game-name>BandarGame</span></h1>
         <p class="w-hook">Play the crowd. <span>Beat the closing bell.</span></p>
         <p class="w-sub">You are the bandar. A sealed tape of <strong>9 sealed closes</strong> is already locked on-chain. Over <strong>8 rounds</strong> you buy, sell and stack crowd tools with encrypted moves nobody can read — then the tape opens and your final balance decides your rank.</p>
+        <div class="w-cast" aria-hidden="true">
+          <figure><img src="assets3d/tool-3.webp" alt="" loading="eager" decoding="async"><figcaption>buzzer army</figcaption></figure>
+          <figure><img src="assets3d/tool-1.webp" alt="" loading="eager" decoding="async"><figcaption>KOL rental</figcaption></figure>
+          <figure class="w-hero-bandar"><img src="assets3d/tool-0.webp" alt="" loading="eager" decoding="async"><figcaption>YOU · THE BANDAR</figcaption></figure>
+          <figure><img src="assets3d/tool-6.webp" alt="" loading="eager" decoding="async"><figcaption>market theatre</figcaption></figure>
+          <figure><img src="assets3d/tool-2.webp" alt="" loading="eager" decoding="async"><figcaption>promo blast</figcaption></figure>
+        </div>
         <div class="w-chart" aria-hidden="true">
           <svg viewBox="0 0 860 210">
             <g stroke="#304036" stroke-dasharray="3 6"><path d="M10 40H850M10 105H850M10 170H850"/></g>
@@ -230,6 +367,36 @@
         <span>TAPE <b>SEALED</b></span><span>MOVES <b>ENCRYPTED</b></span><span>CROWD <b>REACTS</b></span><span>HEAT <b>RISES</b></span><span>CLOSE <b>REVEALS</b></span><span>RANK <b>MOVES</b></span>
         <span>TAPE <b>SEALED</b></span><span>MOVES <b>ENCRYPTED</b></span><span>CROWD <b>REACTS</b></span><span>HEAT <b>RISES</b></span><span>CLOSE <b>REVEALS</b></span><span>RANK <b>MOVES</b></span>
       </div></div>
+
+
+      <section class="w-section" aria-label="Choose your mode">
+        <div class="eyebrow">Choose your mode</div>
+        <h2>How do you want <span>to bandar?</span></h2>
+        <p class="w-lede">Same sealed tape, three ways to sit in the chair. Pick one — the room opens per mode.</p>
+        <div class="w-modes">
+          <button class="w-mode" type="button" data-w-enter data-w-mode="ranked">
+            <span class="w-live">● Live now</span>
+            <img src="assets3d/tool-3.webp" alt="" loading="lazy" decoding="async">
+            <h3>Ranked multiplayer</h3>
+            <p>Shared crowd, real rivals. Their tool pressure congests your exit, yours congests theirs. Final balance moves your ladder rank.</p>
+            <span class="w-mode-cta">ENTER RANKED →</span>
+          </button>
+          <button class="w-mode" type="button" data-w-enter data-w-mode="liquidation">
+            <span class="w-live w-soon">Season posting soon</span>
+            <img src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async">
+            <h3>Liquidation mode</h3>
+            <p>Monopoly rules: not PnL, bankruptcy. Squeeze rival bandars until their balance breaks — last bandar standing takes the room.</p>
+            <span class="w-mode-cta">ENTER THE ROOM →</span>
+          </button>
+          <button class="w-mode" type="button" data-w-enter data-w-mode="practice">
+            <span class="w-live w-soon">Season posting soon</span>
+            <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
+            <h3>Practice</h3>
+            <p>Solo against the crowd, no ladder at stake. Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
+            <span class="w-mode-cta">ENTER THE ROOM →</span>
+          </button>
+        </div>
+      </section>
 
       <section class="w-section" id="bandar-leaderboard" aria-label="Leaderboard">
         <div class="eyebrow">🏆 Leaderboard · on-chain ladder</div>
@@ -291,25 +458,26 @@
         <p class="w-lede">A persistent ladder across seasons. Profit climbs, losses drop — the mirror at the end proves every standing on-chain.</p>
         <div class="w-season">
           <article class="w-card">
+            <img class="w-card-art" src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>How ranking works</h3>
             <p>Start each season at 200,000. Your final balance after 8 rounds is verified against the opened tape in the mirror phase — replay included. Season points equal your profit; the ladder moves by the signed result, so a losing season genuinely costs you places. Rounds run 2 minutes, with a 3-minute nerve round at round 5 for the big setup.</p>
           </article>
           <article class="w-card">
+            <img class="w-card-art" src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async">
             <h3>Sponsor rewards</h3>
             <p>Reward slots for top ladder finishes are reserved in the season frame:</p>
             <div class="w-slots">
-              <div class="w-slot"><b>Season champion</b><span>Slot open</span></div>
-              <div class="w-slot"><b>Top 3 finish</b><span>Slot open</span></div>
-              <div class="w-slot"><b>Biggest climb</b><span>Slot open</span></div>
+              <div class="w-slot"><span class="w-slot-main"><img src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async"><b>Season champion</b></span><span>Slot open</span></div>
+              <div class="w-slot"><span class="w-slot-main"><img src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async"><b>Top 3 finish</b></span><span>Slot open</span></div>
+              <div class="w-slot"><span class="w-slot-main"><img src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async"><b>Biggest climb</b></span><span>Slot open</span></div>
             </div>
           </article>
         </div>
-        <div class="w-crowd" aria-hidden="true">
-          <svg viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#29392b"/><path d="M15 80V66Q15 52 40 52T65 66V80" fill="#839775"/><rect x="19" y="13" width="42" height="47" rx="20" fill="#d5debd"/><circle cx="31" cy="37" r="3" fill="#172014"/><circle cx="49" cy="37" r="3" fill="#172014"/><path d="M33 48Q40 54 47 48" fill="none" stroke="#172014" stroke-width="3" stroke-linecap="round"/></svg>
-          <svg viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#29392b"/><path d="M15 80V66Q15 52 40 52T65 66V80" fill="#ceef78"/><rect x="19" y="13" width="42" height="47" rx="20" fill="#b6c5a1"/><circle cx="31" cy="37" r="3" fill="#172014"/><circle cx="49" cy="37" r="3" fill="#172014"/><path d="M32 50Q40 44 48 50" fill="none" stroke="#172014" stroke-width="3" stroke-linecap="round"/></svg>
-          <svg viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#29392b"/><path d="M15 80V66Q15 52 40 52T65 66V80" fill="#53654e"/><rect x="19" y="13" width="42" height="47" rx="20" fill="#d5debd"/><circle cx="31" cy="37" r="3" fill="#172014"/><circle cx="49" cy="37" r="3" fill="#172014"/><circle cx="40" cy="49" r="4" fill="none" stroke="#172014" stroke-width="3"/></svg>
-          <svg viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#29392b"/><path d="M15 80V66Q15 52 40 52T65 66V80" fill="#839775"/><rect x="19" y="13" width="42" height="47" rx="20" fill="#b6c5a1"/><path d="M27 34l8 5M53 34l-8 5" stroke="#172014" stroke-width="3" stroke-linecap="round"/><path d="M33 50h14" stroke="#172014" stroke-width="3" stroke-linecap="round"/></svg>
-          <svg viewBox="0 0 80 80"><rect width="80" height="80" rx="22" fill="#29392b"/><path d="M15 80V66Q15 52 40 52T65 66V80" fill="#ceef78"/><rect x="19" y="13" width="42" height="47" rx="20" fill="#d5debd"/><circle cx="31" cy="37" r="3" fill="#172014"/><circle cx="49" cy="37" r="3" fill="#172014"/><path d="M31 47Q40 56 49 47" fill="none" stroke="#172014" stroke-width="3" stroke-linecap="round"/></svg>
+        <svg class="w-trophy" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".55" stop-color="#ffd166"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs><path d="M28 14h64v18c0 22-13 36-32 36S28 54 28 32Z" fill="url(#wg)" stroke="#8a3a12" stroke-width="4"/><path d="M28 22H12c0 20 10 30 24 32M92 22h16c0 20-10 30-24 32" fill="none" stroke="#f59f00" stroke-width="9" stroke-linecap="round"/><path d="M60 68v16M42 104h36M50 84h20l4 20H46Z" fill="url(#wg)" stroke="#8a3a12" stroke-width="4" stroke-linejoin="round"/><path d="m60 26 4.5 9 10 1.4-7.2 7 1.7 9.9L60 48.7l-9 4.6 1.7-9.9-7.2-7 10-1.4Z" fill="#fff8e6"/></svg>
+        <div class="w-podium" aria-hidden="true">
+          <div class="w-step"><img src="assets3d/tool-1.webp" alt="" loading="lazy" decoding="async"><div class="w-block"><b>2</b><span>runner-up</span></div></div>
+          <div class="w-step"><img src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async"><div class="w-block"><b>1</b><span>season champion</span></div></div>
+          <div class="w-step"><img src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async"><div class="w-block"><b>3</b><span>top three</span></div></div>
         </div>
       </section>
 
@@ -528,7 +696,7 @@
       var returning = document.documentElement.classList.contains("bandar-returning");
       if(!returning) document.body.style.overflow = "hidden";
       function enter(){
-        try{ localStorage.setItem("bandar-welcomed","1"); }catch(e){}
+        try{ localStorage.setItem("bandar-welcomed","1"); if(this&&this.dataset&&this.dataset.wMode)localStorage.setItem("bandar-mode",this.dataset.wMode); }catch(e){}
         w.classList.add("leaving");
         document.body.style.overflow = "";
         setTimeout(function(){ w.remove(); }, 500);
