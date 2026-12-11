@@ -658,12 +658,39 @@
         top:58px!important;width:auto!important;padding:10px 14px!important}
       #bandar-event-card h3{font-size:16px!important}
     }
+
+    /* Education-simulation disclaimer + tutorial (Task C) */
+    .edu-banner{border:2px solid #ffd166;background:#2b1055e6;color:#fff3bf;border-radius:14px;
+      padding:9px 14px;font-size:12.5px;line-height:1.45;margin:0 0 12px;box-shadow:0 4px 0 #120722}
+    .edu-banner strong{color:#ffe066}
+    .shell>.edu-banner{background:#0d2f42e6;margin-bottom:8px}
+    #bandar-tutorial{position:fixed;inset:0;z-index:120;background:#120722b8;display:flex;
+      align-items:flex-end;justify-content:center;padding:14px}
+    .tut-card{background:linear-gradient(170deg,#fff8e6,#ffe9a8);color:#2b1055;border:3px solid #1b0b33;
+      border-radius:24px;box-shadow:0 8px 0 #1b0b33,0 26px 60px #000a;max-width:560px;width:100%;
+      padding:20px 22px 16px}
+    .tut-card .tut-step{font-size:11px;font-weight:950;letter-spacing:1.6px;text-transform:uppercase;color:#a4136e}
+    .tut-card h2{margin:4px 0 8px;font-size:24px;letter-spacing:-.5px}
+    .tut-card p{margin:0 0 10px;font-size:15px;line-height:1.55;color:#3d1e5a}
+    .tut-clock{font-weight:800;color:#b3540a!important;font-size:13px!important}
+    .tut-dots{display:flex;gap:6px;margin:12px 0}
+    .tut-dots span{width:26px;height:8px;border-radius:99px;background:#2b105533}
+    .tut-dots span.on{background:#e8590c}
+    .tut-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .tut-btn{border:3px solid #1b0b33;border-radius:999px;padding:10px 20px;font-weight:950;
+      background:#fff;color:#2b1055;box-shadow:0 4px 0 #1b0b33;min-height:44px}
+    .tut-btn.primary{background:linear-gradient(180deg,#b6f34d,#69db7c);margin-left:auto}
+    .tut-skip{background:none;border:0;color:#6a4a8a;font-weight:800;text-decoration:underline;min-height:44px}
+    .tut-spotlight{outline:4px solid #ffe066!important;outline-offset:3px;
+      box-shadow:0 0 0 6px #e8590c,0 0 34px #ffe066!important;position:relative;z-index:121}
+    @media(min-width:760px){#bandar-tutorial{align-items:center}}
   </style>
 </head>
 <body>
 
   <div id="bandar-welcome" role="dialog" aria-modal="true" aria-labelledby="w-title">
     <div class="w-shell">
+      <p class="edu-banner" role="note">🎓 <strong>Education simulation.</strong> Be a Whale is a learning game played with play money on the Sepolia test network. No real money is at stake, there are no prizes or payouts, and nothing here is financial advice. Real markets are riskier and work differently.</p>
       <div class="w-top">
         <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong data-game-name>Be a Whale</strong><div class="eyebrow">Sealed market · Zama FHEVM</div></div></div>
         <button class="w-skip" type="button" data-w-enter>Skip — straight to the room →</button>
@@ -720,12 +747,12 @@
             <p>Monopoly rules: not PnL, bankruptcy. Every round your book is marked at 95% of inventory value (5% haircut) — fall under 100,000 and you are liquidated out. Rival tool pressure congests your exit at full strength. Last bandar standing takes the room.</p>
             <span class="w-mode-cta">ENTER LIQUIDATION →</span>
           </button>
-          <button class="w-mode" type="button" data-demo-open title="Play the simulated demo — no wallet needed">
-            <span class="w-live">● Play demo · no wallet</span>
+          <button class="w-mode" type="button" data-w-enter data-w-mode="practice" title="On-chain practice — 30-second rounds, start any time">
+            <span class="w-live">● Live on-chain · 30s rounds · start any time</span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
-            <p>Solo against the crowd, no ladder at stake. Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
-            <span class="w-mode-cta">PLAY DEMO →</span>
+            <p>Real Sepolia room, no ladder at stake: 8 rounds × 30 seconds, seals ~10s after you take your seat. The tape is drawn by the contract from 8 committed real-chart candidates — nobody, operator included, knows which one is live. Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
+            <span class="w-mode-cta">ENTER PRACTICE →</span>
           </button>
         </div>
       </section>
@@ -837,6 +864,7 @@
     </div>
   </div>
   <div class="shell">
+    <p class="edu-banner" role="note">🎓 <strong>Education simulation.</strong> Be a Whale is a learning game played with play money on the Sepolia test network. No real money is at stake, there are no prizes or payouts, and nothing here is financial advice. Real markets are riskier and work differently.</p>
     <header>
       <div class="topbar">
         <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong>Be a Whale</strong><div class="eyebrow">Work B / sealed market</div></div></div>
@@ -844,8 +872,10 @@
           <div class="mode-switch" role="group" aria-label="Game mode">
             <button class="button mode-btn" id="bandar-mode-ranked" type="button" data-mode="ranked">Ranked · S10</button>
             <button class="button mode-btn" id="bandar-mode-liquidation" type="button" data-mode="liquidation">Liquidation · S9</button>
+            <button class="button mode-btn" id="bandar-mode-practice" type="button" data-mode="practice">Practice · 30s</button>
           </div>
           <button class="button" type="button" data-demo-open title="Simulated game, no wallet">🎮 Demo</button>
+          <button class="button" id="bandar-howto" type="button" title="Plain-language guide to your first round">? How to play</button>
           <button class="button" id="bandar-back-welcome" type="button" title="Back to the welcome page">← Welcome</button>
           <span class="chip network" id="bandar-network">Sepolia</span>
           <span class="chip" id="bandar-wallet-address">Not connected</span>
@@ -1061,7 +1091,7 @@
     </main>
     <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=ad36f581"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=e270e058"></script>
 
   <script>
     (function(){
