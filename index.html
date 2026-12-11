@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#3d9db8">
-  <title>BandarGame — Work B</title>
+  <title>Be a Whale — You've always been retail. Now be the whale.</title>
   <style>
     :root{color-scheme:dark;--bg:#0b110e;--panel:#131d17;--raised:#1b281f;--line:#304036;--text:#f2f4e9;--muted:#a6b6a8;--accent:#ceef78;--ink:#172014;--radius:20px}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0 0,#26352355,transparent 55%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
@@ -347,19 +347,19 @@
   <div id="bandar-welcome" role="dialog" aria-modal="true" aria-labelledby="w-title">
     <div class="w-shell">
       <div class="w-top">
-        <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong data-game-name>BandarGame</strong><div class="eyebrow">Sealed market · Zama FHEVM</div></div></div>
+        <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong data-game-name>Be a Whale</strong><div class="eyebrow">Sealed market · Zama FHEVM</div></div></div>
         <button class="w-skip" type="button" data-w-enter>Skip — straight to the room →</button>
       </div>
 
       <section class="w-hero">
         <span class="w-badge">Season live · Ethereum Sepolia</span>
-        <h1 id="w-title">Welcome to<br><span class="w-name" data-game-name>BandarGame</span></h1>
-        <p class="w-hook">Play the crowd. <span>Beat the closing bell.</span></p>
-        <p class="w-sub">You are the bandar. A sealed tape of <strong>9 real historical stock closes</strong> (a real chart period, scaled to 100) is already locked on-chain — ticker and period stay sealed until the mirror. Over <strong>8 rounds</strong> you buy, sell and stack crowd tools with encrypted moves nobody can read — then the tape opens and your final balance decides your rank.</p>
+        <h1 id="w-title">Welcome to<br><span class="w-name" data-game-name>Be a Whale</span></h1>
+        <p class="w-hook">You've always been retail. <span>Now be the whale.</span></p>
+        <p class="w-sub">Most web3 players are retail, and retail always assumes the bandar has it easy — deep pockets, spray the money, move the crowd. Fate flips here: <strong>you</strong> are the whale, the bandar. A sealed tape of <strong>9 real historical stock closes</strong> (a real chart period, scaled to 100) is already locked on-chain — ticker and period stay sealed until the mirror. Over <strong>8 rounds</strong> you buy, sell and stack crowd tools with encrypted moves nobody can read — then the tape opens and your final balance decides your rank. This is the test of that assumption: can your skill carry the seat you always envied — or do you get sidelined and learn that being the bandar is hard too?</p>
         <div class="w-cast" aria-hidden="true">
           <figure><img src="assets3d/tool-3.webp" alt="" loading="eager" decoding="async"><figcaption>buzzer army</figcaption></figure>
           <figure><img src="assets3d/tool-1.webp" alt="" loading="eager" decoding="async"><figcaption>KOL rental</figcaption></figure>
-          <figure class="w-hero-bandar"><img src="assets3d/tool-0.webp" alt="" loading="eager" decoding="async"><figcaption>YOU · THE BANDAR</figcaption></figure>
+          <figure class="w-hero-bandar"><img src="assets3d/tool-0.webp" alt="" loading="eager" decoding="async"><figcaption>YOU · THE WHALE</figcaption></figure>
           <figure><img src="assets3d/tool-6.webp" alt="" loading="eager" decoding="async"><figcaption>market theatre</figcaption></figure>
           <figure><img src="assets3d/tool-2.webp" alt="" loading="eager" decoding="async"><figcaption>promo blast</figcaption></figure>
         </div>
@@ -508,13 +508,13 @@
         <button class="w-cta" type="button" data-w-enter>ENTER THE ROOM →</button>
         <p class="w-cta-note">Connect a Sepolia wallet inside · returning players skip this page automatically</p>
       </section>
-      <p class="w-foot"><span data-game-name>BandarGame</span> · SEPOLIA DEMO · POWERED BY ZAMA FHEVM · MOCK FUNDS, REAL NERVE</p>
+      <p class="w-foot"><span data-game-name>Be a Whale</span> · SEPOLIA DEMO · POWERED BY ZAMA FHEVM · MOCK FUNDS, REAL NERVE</p>
     </div>
   </div>
   <div class="shell">
     <header>
       <div class="topbar">
-        <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong>BandarGame</strong><div class="eyebrow">Work B / sealed market</div></div></div>
+        <div class="brand"><span class="brand-icon" aria-hidden="true">B.</span><div><strong>Be a Whale</strong><div class="eyebrow">Work B / sealed market</div></div></div>
         <div class="wallet" aria-label="Wallet">
           <div class="mode-switch" role="group" aria-label="Game mode">
             <button class="button mode-btn" id="bandar-mode-ranked" type="button" data-mode="ranked">Ranked · S4</button>
@@ -733,7 +733,7 @@
 
   <script>
     (function(){
-      var GAME_NAME = "BandarGame"; /* final name undecided — change here only */
+      var GAME_NAME = "Be a Whale"; /* final name (Jallu, 11 Dec) — change here only */
       document.querySelectorAll("[data-game-name]").forEach(function(el){ el.textContent = GAME_NAME; });
       var w = document.getElementById("bandar-welcome");
       if(!w) return;
