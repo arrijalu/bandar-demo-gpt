@@ -206,6 +206,23 @@
         <span>TAPE <b>SEALED</b></span><span>MOVES <b>ENCRYPTED</b></span><span>CROWD <b>REACTS</b></span><span>HEAT <b>RISES</b></span><span>CLOSE <b>REVEALS</b></span><span>RANK <b>MOVES</b></span>
       </div></div>
 
+      <section class="w-section" id="bandar-leaderboard" aria-label="Leaderboard">
+        <div class="eyebrow">🏆 Leaderboard · on-chain ladder</div>
+        <h2>Who runs <span>the room?</span></h2>
+        <p class="w-lede" id="bandar-lb-sub">Reading the ladder from chain…</p>
+        <div class="w-lb-card">
+          <table class="w-lb" aria-label="Ranked ladder standings">
+            <thead><tr><th scope="col">#</th><th scope="col">Bandar</th>
+              <th scope="col">Ladder</th><th scope="col">Season final</th>
+              <th scope="col">Points</th></tr></thead>
+            <tbody id="bandar-lb-body">
+              <tr><td colspan="5">Loading standings from Sepolia…</td></tr>
+            </tbody>
+          </table>
+          <p class="w-lb-note" id="bandar-lb-note"></p>
+        </div>
+      </section>
+
       <section class="w-section">
         <div class="eyebrow">How it plays</div>
         <h2>Three beats. <span>One bell.</span></h2>
@@ -472,6 +489,117 @@
       w.querySelectorAll("[data-w-enter]").forEach(function(b){ b.addEventListener("click", enter); });
       document.addEventListener("keydown", function(e){ if(e.key === "Escape" && document.body.contains(w)) enter(); });
     })();
+  </script>
+
+  <script>
+  // Front-page leaderboard (Jallu 2026-12-11): ranked ladder standings
+  // read straight from chain via public RPC, no wallet needed. Final
+  // balance/points only when standing.finalized, else "pending".
+  // NOTE: standalone copy for the live index; the source build carries
+  // the same board in src/app.js (refreshLeaderboard) and supersedes
+  // this script on the next full frontend push.
+  (function () {
+    var CONTRACT = "0x933065604635679Fc770427ff9592C847Eb246FF";
+    var RPC = "https://ethereum-sepolia-rpc.publicnode.com";
+    var css = document.createElement("style");
+    css.textContent = ".w-lb-card{border:3px solid #ffd166;border-radius:26px;overflow:hidden;background:linear-gradient(170deg,#1f6484,#0e3446);box-shadow:0 10px 0 #8a5a12,0 26px 50px #0007;padding:8px 18px 14px}"
+      + ".w-lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}"
+      + ".w-lb th{color:#ffe9a8;font-size:10px;font-weight:950;letter-spacing:1.6px;text-align:left;padding:14px 8px 8px;border-bottom:2px solid #2e86a8}"
+      + ".w-lb td{padding:13px 8px;border-bottom:1px solid #2e86a855;color:#fff8e6;font-size:15px;font-weight:750}"
+      + ".w-lb tr:last-child td{border-bottom:0}"
+      + ".w-lb .lb-rank{font-size:20px;font-weight:950;color:#ffe066;width:52px}"
+      + ".w-lb .lb-you td{background:#b6f34d26;color:#eaffc4}"
+      + ".w-lb .lb-you .lb-addr{color:#b6f34d;font-weight:950}"
+      + ".w-lb .lb-pending{color:#bfe3ef;font-weight:650;font-size:13px}"
+      + ".w-lb-note{color:#bfe3ef;font-size:12.5px;margin:10px 2px 2px}"
+      + "@media(max-width:560px){.w-lb td{font-size:13px;padding:11px 5px}.w-lb th{padding:12px 5px 7px}.w-lb .lb-rank{font-size:17px;width:38px}}";
+    document.head.appendChild(css);
+    function call(data) {
+      return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call",
+          params: [{ to: CONTRACT, data: data }, "latest"] }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j.error) throw new Error(j.error.message); return j.result; });
+    }
+    function word(hex, i) { return hex.slice(2 + i * 64, 2 + (i + 1) * 64); }
+    function uint(hex, i) { return Number(BigInt("0x" + word(hex, i))); }
+    function int(hex, i) {
+      var v = BigInt("0x" + word(hex, i));
+      if (v >= (1n << 255n)) v -= (1n << 256n);
+      return Number(v);
+    }
+    function addrArg(a) { return a.toLowerCase().replace("0x", "").padStart(64, "0"); }
+    function fmt(n) { return Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+    function signed(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(Math.round(n))); }
+    function short(a) { return a.slice(0, 6) + "…" + a.slice(-4); }
+    function myAddress() {
+      try { var w = JSON.parse(localStorage.getItem("bandar-wallet") || "null");
+        return w && w.address ? w.address : null; } catch (e) { return null; }
+    }
+    function refresh() {
+      var body = document.getElementById("bandar-lb-body");
+      if (!body) return;
+      Promise.all([call("0x1e7b6938"), call("0xb1a532de").catch(function () { return null; })])
+      .then(function (res) {
+        var hex = res[0], info = res[1];
+        var len = uint(hex, 1), players = [];
+        for (var i = 0; i < len; i++)
+          players.push("0x" + word(hex, 2 + i).slice(24));
+        return Promise.all(players.map(function (who) {
+          return Promise.all([
+            call("0x7bd75811" + addrArg(who)).catch(function () { return null; }),
+            call("0x2254f925" + addrArg(who)).catch(function () { return null; })
+          ]).then(function (r) {
+            return { who: who,
+              ladder: r[0] ? int(r[0], 0) : null,
+              fin: r[1] ? uint(r[1], 0) === 1 : false,
+              value: r[1] ? uint(r[1], 1) : 0,
+              points: r[1] ? uint(r[1], 3) : 0 };
+          });
+        })).then(function (rows) { return { rows: rows, info: info }; });
+      }).then(function (d) {
+        var rows = d.rows, me = myAddress();
+        rows.sort(function (a, b) {
+          return (b.ladder == null ? -Infinity : b.ladder) - (a.ladder == null ? -Infinity : a.ladder)
+            || b.points - a.points || b.value - a.value;
+        });
+        var medals = ["🥇", "🥈", "🥉"];
+        function isYou(w) { return me && w.toLowerCase() === me.toLowerCase(); }
+        function rowHtml(r, rank) {
+          return "<tr" + (isYou(r.who) ? ' class="lb-you"' : "") + ">"
+            + '<td class="lb-rank">' + (rank ? (medals[rank - 1] || "#" + rank) : "—") + "</td>"
+            + '<td class="lb-addr">' + short(r.who) + (isYou(r.who) ? " (you)" : "") + "</td>"
+            + "<td>" + (r.ladder === null ? "—" : signed(r.ladder)) + "</td>"
+            + "<td>" + (r.fin ? fmt(r.value) : '<span class="lb-pending">pending</span>') + "</td>"
+            + "<td>" + (r.fin ? fmt(r.points) : '<span class="lb-pending">—</span>') + "</td></tr>";
+        }
+        var html = rows.map(function (r, i) { return rowHtml(r, i + 1); }).join("");
+        if (!rows.length)
+          html = '<tr><td colspan="5">No entrants on this season\'s roster yet — the first bandar to enter takes the top seat.</td></tr>';
+        var finish = function () {
+          body.innerHTML = html;
+          var sub = document.getElementById("bandar-lb-sub");
+          var note = document.getElementById("bandar-lb-note");
+          if (sub && d.info) {
+            var phases = ["setup", "opening", "live", "locked", "mirror — tape open"];
+            sub.textContent = "Season " + uint(d.info, 0) + " · " + (phases[uint(d.info, 3)] || "live")
+              + " · " + rows.length + " entrant" + (rows.length === 1 ? "" : "s")
+              + " on the roster. The ladder is persistent across seasons — profit climbs, losses drop.";
+          }
+          if (note) note.textContent = rows.some(function (r) { return !r.fin; })
+            ? "⏳ Season final balances and points appear here once on-chain finalization lands; ladder scores above are read live from the contract."
+            : "✅ Standings finalized on-chain. Ladder scores read live from the contract.";
+        };
+        if (me && !rows.some(function (r) { return isYou(r.who); })) {
+          call("0x7bd75811" + addrArg(me)).then(function (r) {
+            html += rowHtml({ who: me, ladder: int(r, 0), fin: false, value: 0, points: 0 }, 0);
+          }).catch(function () {}).then(finish);
+        } else finish();
+      }).catch(function () { /* keep last good board */ });
+    }
+    refresh();
+    setInterval(refresh, 20000);
+  })();
   </script>
 </body>
 </html>
