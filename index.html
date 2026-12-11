@@ -56,7 +56,7 @@
     .w-lede{color:var(--muted);max-width:680px;margin:0 0 26px}
     .w-beats{display:grid;gap:14px}
     .w-beat{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(165deg,#1b2b1f,#121c15 70%);padding:24px;position:relative;overflow:hidden}
-    .w-beat::before{content:attr(data-n);position:absolute;right:14px;top:2px;font-size:74px;font-weight:950;color:#ceef7814;letter-spacing:-3px}
+    .w-beat::before{content:none}
     .w-beat h3{margin:0 0 8px;font-size:19px;letter-spacing:-.4px}
     .w-beat p{color:var(--muted);margin:0;font-size:14px;max-width:92%}
     .w-beat .w-ico{width:52px;height:52px;margin-bottom:14px;display:block}
@@ -549,6 +549,10 @@
       .ck-right .dial-side{font-size:16px!important;white-space:nowrap}
       #bandar-tool-summary{max-height:48px;overflow-y:auto;scrollbar-width:thin}
       .ck-right .act{position:static;flex:none}
+      .ck-right .controls{overflow:hidden}
+      .ck-right .tools{min-height:0}
+      .ck-right .dial-top{flex-wrap:wrap;gap:2px 8px}
+      .ck-right .dial-side{white-space:normal!important;text-align:right;flex:1 1 100%;font-size:13px!important;line-height:1.35}
       /* PiP labels: at 292px the two bottom tags + credit collided.
          Keep one bottom-left tag, credit top-right, picker compact. */
       .ck-left #bandar-room3d .room3d-tag.r{display:none!important}
@@ -700,7 +704,7 @@
       <section class="w-section w-modes-section" aria-label="Choose your mode">
         <div class="eyebrow">Choose your mode</div>
         <h2>How do you want <span>to bandar?</span></h2>
-        <p class="w-lede">Two live rooms, one sealed real tape each. Pick one — you can switch any time in the room. Leftover inventory settles at a haircut in both: anti-hoarding, so the bandar must exit into retail instead of warehousing shares.</p>
+        <p class="w-lede">Two live rooms plus a no-wallet demo, one sealed real tape each. Pick one — you can switch any time in the room. Leftover inventory settles at a haircut in both: anti-hoarding, so the bandar must exit into retail instead of warehousing shares.</p>
         <div class="w-modes">
           <button class="w-mode" type="button" data-w-enter data-w-mode="ranked">
             <span class="w-live">● Live now · Season 10</span>
@@ -716,12 +720,12 @@
             <p>Monopoly rules: not PnL, bankruptcy. Every round your book is marked at 75% of inventory value (25% haircut) — fall under 100,000 and you are liquidated out. Rival tool pressure congests your exit at full strength. Last bandar standing takes the room.</p>
             <span class="w-mode-cta">ENTER LIQUIDATION →</span>
           </button>
-          <button class="w-mode w-mode-disabled" type="button" data-w-mode="practice" disabled aria-disabled="true" title="Practice demo is not live yet">
-            <span class="w-live">● Play now · no wallet</span>
+          <button class="w-mode" type="button" data-demo-open title="Play the simulated demo — no wallet needed">
+            <span class="w-live">● Play demo · no wallet</span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
             <p>Solo against the crowd, no ladder at stake. Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
-            <span class="w-mode-cta">COMING SOON</span>
+            <span class="w-mode-cta">PLAY DEMO →</span>
           </button>
         </div>
       </section>
@@ -763,17 +767,17 @@
         <h2>Three beats. <span>One bell.</span></h2>
         <p class="w-lede">No chart-peeking, no copy-trading the whale next to you. The ending is committed before you move — everything after that is nerve.</p>
         <div class="w-beats">
-          <article class="w-beat" data-n="01">
+          <article class="w-beat">
             <img class="w-art" src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async">
             <h3>The tape is sealed</h3>
             <p>9 sealed closes are committed on-chain before round 1. Nobody — not even us — can change the ending. Each round, one close reveals.</p>
           </article>
-          <article class="w-beat" data-n="02">
+          <article class="w-beat">
             <img class="w-art" src="assets3d/tool-4.webp" alt="" loading="lazy" decoding="async">
             <h3>Your moves are encrypted</h3>
             <p>Buy, sell, hold — repeat as often as you like each round. every action is encrypted with Zama FHEVM. Rivals see your action count, never your hand — but their tool pressure congests your exit, and yours congests theirs.</p>
           </article>
-          <article class="w-beat" data-n="03">
+          <article class="w-beat">
             <img class="w-art" src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async">
             <h3>The balance decides</h3>
             <p>After round 8 the tape opens in the mirror. Finish above 200,000 and you climb the ladder in proportion to profit. Finish below and you drop. No points for losing.</p>
@@ -981,7 +985,7 @@
         <div id="bandar-liquidation-body" aria-live="polite"></div>
         <style>
           .mode-switch{display:flex;gap:6px}
-          .mode-btn[aria-pressed="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+          .mode-btn[aria-pressed="true"],.mode-btn.mode-active{background:var(--accent)!important;color:var(--ink)!important;border-color:var(--accent)!important}.mode-btn[aria-pressed="false"]{opacity:.75}
           .liq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
           .liq-cell{border:3px solid #0d3a28;border-radius:18px;padding:14px;background:linear-gradient(160deg,#fff8e6,#ffe9a8);color:#17301a;box-shadow:0 5px 0 #082a1c}
           .liq-cell .lbl{font-size:10px;font-weight:950;letter-spacing:1.6px;color:#8a5a12}
@@ -1057,7 +1061,7 @@
     </main>
     <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=409d322b"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=60841f7b"></script>
 
   <script>
     (function(){
