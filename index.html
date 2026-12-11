@@ -389,7 +389,7 @@
 
     /* mode selection */
     .w-modes{display:grid;gap:14px}
-    @media(min-width:760px){.w-modes{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:760px){.w-modes{grid-template-columns:repeat(2,1fr)}}@media(min-width:1180px){.w-modes{grid-template-columns:repeat(4,1fr)}}
     .w-mode{border:3px solid #1b0b33;border-radius:24px;padding:20px;text-align:left;color:#2b1055;
       box-shadow:0 7px 0 #1b0b33,0 18px 34px #0006;transition:transform .15s;width:100%}
     .w-mode-disabled{opacity:.55;cursor:not-allowed;filter:saturate(.6)}
@@ -757,7 +757,7 @@
       <section class="w-section w-modes-section" aria-label="Choose your mode">
         <div class="eyebrow">Choose your mode</div>
         <h2>How do you want <span>to bandar?</span></h2>
-        <p class="w-lede">Three live on-chain rooms (all need a Sepolia wallet) plus a no-wallet demo, one sealed real tape each. Honest timing: precomputation can remove the foreground encryption wait; end-to-end browser ACT latency is not yet measured — 10–20 seconds is an estimate (Sepolia block ~13s + your wallet tap; a cold proof can add ~25s). Up to 60 actions are allowed per round; practical throughput is lower and depends on encryption, wallet approvals and inclusion. Pick one — you can switch any time in the room. Leftover inventory settles at a haircut in both: anti-hoarding, so the bandar must exit into retail instead of warehousing shares.</p>
+        <p class="w-lede">Four live on-chain rooms (all need a Sepolia wallet) plus a no-wallet demo, one sealed real tape each. Honest timing: precomputation can remove the foreground encryption wait; end-to-end browser ACT latency is not yet measured — 10–20 seconds is an estimate (Sepolia block ~13s + your wallet tap; a cold proof can add ~25s). Up to 60 actions are allowed per round; practical throughput is lower and depends on encryption, wallet approvals and inclusion. Pick one — you can switch any time in the room. Leftover inventory settles at a haircut in both: anti-hoarding, so the bandar must exit into retail instead of warehousing shares.</p>
         <div class="w-modes">
           <button class="w-mode" type="button" data-w-enter data-w-mode="ranked">
             <span class="w-live">● Season 11 · <span class="w-live-status" data-live-status="ranked">checking Sepolia…</span></span>
@@ -765,6 +765,13 @@
             <h3>Ranked multiplayer</h3>
             <p>Shared crowd, real rivals. Their tool pressure congests your exit, yours congests theirs. Ranked points use nonnegative profit, while ladder movement uses signed results. Season 11 settles leftover inventory at 95% (5% anti-hoarding haircut); sells execute at a 2% retail distribution premium.</p>
             <span class="w-mode-cta" data-live-cta="ranked">ENTER RANKED →</span>
+          </button>
+          <button class="w-mode" type="button" data-w-enter data-w-mode="poolRanked">
+            <span class="w-live">● Season 13 · Pool Ranked · <span class="w-live-status" data-live-status="poolRanked">checking Sepolia…</span></span>
+            <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
+            <h3>Pool Ranked — fairness draw</h3>
+            <p>Same ranked economy as Season 11 (sells at 102%, leftover inventory settles at 95%), but the tape was <strong>drawn on-chain by encrypted FHE randomness</strong> from 8 committed real-history candidate tapes — the operator did not pick it and is banned from entering. Honest limit: the operator knows the 8 candidates and could infer the pick as closes reveal; with no seat, that knowledge cannot be traded in-room. Capacity draws and signal jitter were also generated on-chain.</p>
+            <span class="w-mode-cta" data-live-cta="poolRanked">ENTER POOL RANKED →</span>
           </button>
           <button class="w-mode" type="button" data-w-enter data-w-mode="liquidation">
             <span class="w-live">● Season 12 · <span class="w-live-status" data-live-status="liquidation">checking Sepolia…</span></span>
@@ -777,7 +784,7 @@
             <span class="w-live">★ Judge route · 30s rounds · wallet required · <span class="w-live-status" data-live-status="practice">checking Sepolia…</span></span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
-            <p><strong>Needs a Sepolia wallet</strong> (free test ETH for gas — faucets above; the 200,000 is mock). No wallet? Play the 🎮 demo instead — simulated, nothing on-chain. Real Sepolia room, no ladder at stake: 8 rounds × 30 seconds (round 5 too), seals ~10s after you take your seat. Practice uses an encrypted on-chain draw from eight committed candidates known to the operator — which one is live is drawn on-chain, not picked in the open. (The source pool contains five historical periods; practice draws among eight committed candidate tapes.) Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
+            <p><strong>Needs a Sepolia wallet</strong> (free test ETH for gas — faucets above; the 200,000 is mock). No wallet? Play the 🎮 demo instead — simulated, nothing on-chain. Real Sepolia room, no ladder at stake: 8 rounds × 30 seconds (round 5 too), seals ~10s after you take your seat. Practice uses an encrypted on-chain draw from eight committed candidates known to the operator — which one is live is drawn on-chain, not picked in the open. Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
             <span class="w-mode-cta" data-live-cta="practice">★ START PRACTICE (WALLET) →</span>
           </button>
         </div>
@@ -895,7 +902,7 @@
         <div class="eyebrow">🔎 Trust &amp; tests — on the record</div>
         <h2>What you still have to <span>trust, exactly.</span></h2>
         <div class="w-judge w-trust" style="margin:0;max-width:none">
-          <p><strong>Tape knowledge, by deployment.</strong> S11/S12 use operator-known tapes committed before play. Practice uses an encrypted on-chain draw from eight committed candidates known to the operator. The source pool contains five historical periods; practice draws among eight committed candidate tapes. The committed tape cannot be replaced without failing verification — but commitment is integrity, not secrecy from the operator.</p>
+          <p><strong>Tape knowledge, by deployment.</strong> S11/S12 use operator-known tapes committed before play. Season 13 Pool Ranked and Practice use an encrypted on-chain draw from eight committed candidates known to the operator — the operator did not pick the live tape and cannot enter those rooms, but knows the candidate set and could infer the pick as closes reveal. The committed tape cannot be replaced without failing verification — but commitment is integrity, not secrecy from the operator.</p>
           <p><strong>Steward power.</strong> The steward can delay reveals or stall progression (it drives round closes and disclosures); it cannot substitute closes, read encrypted books, or play for rewards. This is FHE-backed confidential gameplay with verifiable tape integrity, operator-known candidate tapes and steward-controlled progression — not “fully decentralized”, “trustless”, or “fair randomness”.</p>
           <p><strong>Privacy scope.</strong> Action payloads and books are encrypted; wallet addresses, action counts and explicitly published results remain public. Book state is stored on-chain as ciphertext; authorized users decrypt their own book, and specified results are publicly revealed.</p>
           <p><strong>Tests.</strong> The audited source tree reports 55 passing, 13 pending, 0 failing; the public package reports 52 passing, 13 pending, 0 failing, excluding three pool tests (<code>Bandar.pool.spec.ts</code>) not in the public package. The 13 pending are documented skips, none failing: 6 security-spec cases the fixture cannot construct (unregistered-wallet action, double round completion, mirror by non-publisher, mismatched-close reveal, consumed-disclosure reuse, standing for another wallet), 3 season-spec gaps (no season-status/standing reader or documented idempotency in the fixture API), 2 lifecycle gaps (opening-disclosure helpers and duplicate-completion rule not exposed), and 2 scope placeholders (practice in the main ABI — practice shipped as a separate season — and counterfactual front-run replay, designed not built).</p>
@@ -919,6 +926,7 @@
         <div class="wallet" aria-label="Wallet">
           <div class="mode-switch" role="group" aria-label="Game mode">
             <button class="button mode-btn" id="bandar-mode-ranked" type="button" data-mode="ranked">Ranked · S11</button>
+            <button class="button mode-btn" id="bandar-mode-poolRanked" type="button" data-mode="poolRanked">Pool Ranked · S13</button>
             <button class="button mode-btn" id="bandar-mode-liquidation" type="button" data-mode="liquidation">Liquidation · S12</button>
             <button class="button mode-btn" id="bandar-mode-practice" type="button" data-mode="practice">Practice · 30s</button>
           </div>
@@ -1139,7 +1147,7 @@
     </main>
     <footer><span>BE A WHALE</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=9d63e8f2"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=5900f389"></script>
 
   <script>
     (function(){
