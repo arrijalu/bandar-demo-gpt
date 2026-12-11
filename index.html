@@ -684,6 +684,18 @@
     .tut-spotlight{outline:4px solid #ffe066!important;outline-offset:3px;
       box-shadow:0 0 0 6px #e8590c,0 0 34px #ffe066!important;position:relative;z-index:121}
     @media(min-width:760px){#bandar-tutorial{align-items:center}}
+    .w-judge{max-width:860px;margin:26px auto 0;text-align:left;border:3px solid #1b0b33;border-radius:22px;background:#fff8e6;color:#2b1055;padding:20px 22px;box-shadow:0 8px 0 #1b0b33}
+    .w-judge h2{margin:4px 0 8px;font-size:24px;letter-spacing:-.5px}
+    .w-judge p,.w-judge li{font-size:14px;line-height:1.55;color:#4a2a6a}
+    .w-judge ol{margin:8px 0;padding-left:20px}
+    .w-judge a{color:#0d5c46;font-weight:850}
+    .w-judge .w-cta{margin-top:10px}
+    .w-live-status{display:block;font-weight:900}
+    .w-trust p{margin:0 0 10px}
+    .w-trust code{overflow-wrap:anywhere}
+    #bandar-completed-body{font-size:14px;line-height:1.6;color:#4a2a6a;overflow-wrap:anywhere}
+    #bandar-completed-body table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    #bandar-completed-body td,#bandar-completed-body th{padding:7px 6px;border-bottom:1px solid #1b0b3322;text-align:left}
   </style>
 </head>
 <body>
@@ -700,7 +712,8 @@
         <span class="w-badge">Season live · Ethereum Sepolia</span>
         <h1 id="w-title">Welcome to<br><span class="w-name" data-game-name>Be a Whale</span></h1>
         <p class="w-hook">You've always been retail. <span>Now be the whale.</span></p>
-        <p class="w-sub">Retail always assumes the bandar has it easy — deep pockets, spray the money, move the crowd. Fate flips: <strong>you</strong> are the whale over 8 rounds against a sealed real tape, and your final balance decides whether your skill carries the seat you envied.</p>
+        <p class="w-sub" style="font-weight:850;color:#ffe066"><strong>Objective:</strong> Build a hidden position, buy exit capacity, and outlast rivals before the sealed historical tape ends.</p>
+        <p class="w-sub">Retail always assumes the bandar has it easy — deep pockets, spray the money, move the crowd. Fate flips: <strong>you</strong> are the whale over 8 rounds against a sealed real tape, and your result decides whether your skill carries the seat you envied.</p>
         <div class="w-cast" aria-hidden="true">
           <figure><img src="assets3d/tool-3.webp" alt="" loading="eager" decoding="async"><figcaption>buzzer army</figcaption></figure>
           <figure><img src="assets3d/tool-1.webp" alt="" loading="eager" decoding="async"><figcaption>KOL rental</figcaption></figure>
@@ -722,37 +735,50 @@
         <button class="w-cta" type="button" data-w-enter>ENTER THE ROOM →</button>
         <button class="w-cta" type="button" data-demo-open
           style="background:#fff;color:#0d2f42;box-shadow:0 6px 0 #0d2f42;margin-left:10px">🎮 PLAY DEMO — NO WALLET</button>
-        <p class="w-cta-note">Demo = simulated, no wallet, nothing on-chain. Ranked = Sepolia testnet · mock funds · encrypted moves.<br>
+        <p class="w-cta-note">Demo = simulated, no wallet, nothing on-chain. Ranked = Sepolia testnet · mock funds. Action payloads and books are encrypted; wallet addresses, action counts and explicitly published results remain public.<br>
+        <strong>Before you connect:</strong> network = Ethereum Sepolia; each ACT costs ~15.67M gas in test ETH only (the 200,000 bankroll is mock) — testnet pricing is not a production cost estimate (at 1 gwei that is ~0.0157 ETH).<br>
         New to Sepolia? You only need a little test ETH for gas (the 200,000 is mock):
         <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener noreferrer">sepoliafaucet.com</a> ·
         <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google Cloud faucet</a> ·
         <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener noreferrer">Alchemy faucet</a>
         — paste your wallet address, claim, wait ~1 minute, then connect.</p>
+      <section class="w-judge" id="bandar-judge-quickstart" aria-label="Judge quickstart">
+        <div class="eyebrow">⚖️ Judge quickstart — 5 minutes</div>
+        <h2>Start with Practice. Everything else can wait.</h2>
+        <ol>
+          <li><strong>Practice is the default judge route</strong> (8 rounds × 30s, no ladder at stake). Live phase + joinability for every mode is read from Sepolia below, before any wallet connection — if Ranked/Liquidation say “Roster locked”, practice (or the completed mirror) is your route in.</li>
+          <li><strong>Network &amp; gas first:</strong> Ethereum Sepolia, a little free test ETH for gas (~15.67M gas per ACT; bankroll is mock). Faucets: <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener noreferrer">sepoliafaucet.com</a> · <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google Cloud faucet</a> · <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener noreferrer">Alchemy faucet</a>.</li>
+          <li><strong>No wallet handy?</strong> Open the <a href="#bandar-completed">completed Season 4 mirror</a> below — standings, commitment and tape verification, read live from chain, no wallet needed. Or play the 🎮 demo (simulated).</li>
+          <li><strong>Capacity ≠ price:</strong> tools change retail exit capacity and heat — how much of your sell the crowd can absorb. They never change the sealed price; the revealed close sets execution (sells at 102% of close, leftover inventory settles at 95%).</li>
+        </ol>
+        <button class="w-cta" type="button" data-w-enter data-w-mode="practice">★ START PRACTICE — JUDGE ROUTE →</button>
+        <p id="bandar-judge-live" role="status">Reading live phase + joinability from Sepolia (no wallet needed)…</p>
+      </section>
       <section class="w-section w-modes-section" aria-label="Choose your mode">
         <div class="eyebrow">Choose your mode</div>
         <h2>How do you want <span>to bandar?</span></h2>
-        <p class="w-lede">Three live on-chain rooms (all need a Sepolia wallet) plus a no-wallet demo, one sealed real tape each. Honest timing: one ACT typically lands in ~10–20s (measured Sepolia block ~13s + your wallet tap; hiding the move is pre-computed while you decide, a cold proof can add ~25s). Pick one — you can switch any time in the room. Leftover inventory settles at a haircut in both: anti-hoarding, so the bandar must exit into retail instead of warehousing shares.</p>
+        <p class="w-lede">Three live on-chain rooms (all need a Sepolia wallet) plus a no-wallet demo, one sealed real tape each. Honest timing: precomputation can remove the foreground encryption wait; end-to-end browser ACT latency is not yet measured — 10–20 seconds is an estimate (Sepolia block ~13s + your wallet tap; a cold proof can add ~25s). Up to 60 actions are allowed per round; practical throughput is lower and depends on encryption, wallet approvals and inclusion. Pick one — you can switch any time in the room. Leftover inventory settles at a haircut in both: anti-hoarding, so the bandar must exit into retail instead of warehousing shares.</p>
         <div class="w-modes">
           <button class="w-mode" type="button" data-w-enter data-w-mode="ranked">
-            <span class="w-live">● Live now · Season 11</span>
+            <span class="w-live">● Season 11 · <span class="w-live-status" data-live-status="ranked">checking Sepolia…</span></span>
             <img src="assets3d/tool-3.webp" alt="" loading="lazy" decoding="async">
             <h3>Ranked multiplayer</h3>
-            <p>Shared crowd, real rivals. Their tool pressure congests your exit, yours congests theirs. Final balance moves your ladder rank. Season 11 settles leftover inventory at 95% (5% anti-hoarding haircut); sells execute at a 2% retail distribution premium.</p>
-            <span class="w-mode-cta">ENTER RANKED →</span>
+            <p>Shared crowd, real rivals. Their tool pressure congests your exit, yours congests theirs. Ranked points use nonnegative profit, while ladder movement uses signed results. Season 11 settles leftover inventory at 95% (5% anti-hoarding haircut); sells execute at a 2% retail distribution premium.</p>
+            <span class="w-mode-cta" data-live-cta="ranked">ENTER RANKED →</span>
           </button>
           <button class="w-mode" type="button" data-w-enter data-w-mode="liquidation">
-            <span class="w-live">● Live now · Season 12</span>
+            <span class="w-live">● Season 12 · <span class="w-live-status" data-live-status="liquidation">checking Sepolia…</span></span>
             <img src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async">
             <h3>Liquidation mode</h3>
-            <p>Monopoly rules: not PnL, bankruptcy. Every round your book is marked at 95% of inventory value (5% haircut) — fall under 100,000 and you are liquidated out. Rival tool pressure congests your exit at full strength. Last bandar standing takes the room.</p>
-            <span class="w-mode-cta">ENTER LIQUIDATION →</span>
+            <p>Monopoly rules: not PnL, bankruptcy. Every round your book is marked at 95% of inventory value (5% haircut) — fall under 100,000 and you are liquidated out. Rival tool pressure congests your exit at full strength. Liquidation points use survival, survivor bonus and capped profit share. Last bandar standing takes the room.</p>
+            <span class="w-mode-cta" data-live-cta="liquidation">ENTER LIQUIDATION →</span>
           </button>
           <button class="w-mode" type="button" data-w-enter data-w-mode="practice" title="On-chain practice — 30-second rounds, start any time">
-            <span class="w-live">● Live on-chain · 30s rounds · wallet required</span>
+            <span class="w-live">★ Judge route · 30s rounds · wallet required · <span class="w-live-status" data-live-status="practice">checking Sepolia…</span></span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
-            <p><strong>Needs a Sepolia wallet</strong> (free test ETH for gas — faucets above; the 200,000 is mock). No wallet? Play the 🎮 demo instead — simulated, nothing on-chain. Real Sepolia room, no ladder at stake: 8 rounds × 30 seconds (round 5 too), seals ~10s after you take your seat. The tape is drawn by the contract from 8 committed real-chart candidates — nobody, operator included, knows which one is live. Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
-            <span class="w-mode-cta">ENTER PRACTICE (WALLET) →</span>
+            <p><strong>Needs a Sepolia wallet</strong> (free test ETH for gas — faucets above; the 200,000 is mock). No wallet? Play the 🎮 demo instead — simulated, nothing on-chain. Real Sepolia room, no ladder at stake: 8 rounds × 30 seconds (round 5 too), seals ~10s after you take your seat. Practice uses an encrypted on-chain draw from eight committed candidates known to the operator — which one is live is drawn on-chain, not picked in the open. (The source pool contains five historical periods; practice draws among eight committed candidate tapes.) Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
+            <span class="w-mode-cta" data-live-cta="practice">★ START PRACTICE (WALLET) →</span>
           </button>
         </div>
       </section>
@@ -761,7 +787,7 @@
           <div class="w-stat"><b>9</b><span>Sealed closes</span></div>
           <div class="w-stat"><b>8 × 2m</b><span>Rounds</span></div>
           <div class="w-stat"><b>200,000</b><span>Starting balance</span></div>
-          <div class="w-stat"><b>60</b><span>Actions / round</span></div>
+          <div class="w-stat"><b>60</b><span>Actions / round cap</span></div>
         </div>
       </section>
 
@@ -797,17 +823,17 @@
           <article class="w-beat">
             <img class="w-art" src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async">
             <h3>The tape is sealed</h3>
-            <p>9 sealed closes are committed on-chain before round 1. Nobody — not even us — can change the ending. Each round, one close reveals.</p>
+            <p>9 sealed closes are committed on-chain before round 1. The committed tape cannot be replaced without failing verification. The steward can delay reveals or stall progression. Each round, one close reveals.</p>
           </article>
           <article class="w-beat">
             <img class="w-art" src="assets3d/tool-4.webp" alt="" loading="lazy" decoding="async">
             <h3>Your moves are encrypted</h3>
-            <p>Buy, sell, hold — repeat as often as you like each round. every action is encrypted with Zama FHEVM. Rivals see your action count, never your hand — but their tool pressure congests your exit, and yours congests theirs.</p>
+            <p>Buy, sell, hold — repeat as often as you like each round. every action payload is encrypted with Zama FHEVM. Book state is stored on-chain as ciphertext; authorized users decrypt their own book, and specified results are publicly revealed. Rivals see your address and action count, never your hand — but their tool pressure congests your exit, and yours congests theirs.</p>
           </article>
           <article class="w-beat">
             <img class="w-art" src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async">
-            <h3>The balance decides</h3>
-            <p>After round 8 the tape opens in the mirror. Finish above 200,000 and you climb the ladder in proportion to profit. Finish below and you drop. No points for losing.</p>
+            <h3>The result decides</h3>
+            <p>After round 8 the tape opens in the mirror. Ranked points use nonnegative profit, while ladder movement uses signed results — finish below 200,000 and you drop. Liquidation points use survival, survivor bonus and capped profit share.</p>
           </article>
         </div>
       </section>
@@ -815,7 +841,7 @@
       <section class="w-section">
         <div class="eyebrow">The bandar's toolkit</div>
         <h2>Open your exit. <span>Pay the fee.</span></h2>
-        <p class="w-lede">Tools raise <strong>retail capacity</strong> — how much of your sell the crowd can absorb (exit liquidity). They <strong>never move the on-chain price</strong>; the tape is sealed. Buys are never capacity-limited, sells fill up to your capacity. Every tool costs balance and builds heat, and rivals' tool pressure congests your exit. Stack several tools into one ACT.</p>
+        <p class="w-lede"><strong>Capacity ≠ price.</strong> Tools change retail exit capacity and heat — how much of your sell the crowd can absorb (exit liquidity). They <strong>never change the sealed price</strong>; the revealed close sets execution. Watch your own capacity, heat and fill change beside each action — that, not the chart wiggle, is what a tool bought you. Buys are never capacity-limited, sells fill up to your capacity. Every tool costs balance and builds heat, and rivals' tool pressure congests your exit. Stack several tools into one ACT.</p>
         <div class="w-tools">
           <article class="w-tool"><img class="w-art" src="assets3d/tool-1.webp" alt="" loading="lazy" decoding="async"><h3>KOL Rental</h3><p>+40% retail capacity this action. A wider exit, not a higher price. Heat +80.</p><span class="w-fee">Fee 300</span></article>
           <article class="w-tool"><img class="w-art" src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async"><h3>Promo Blast</h3><p>+60% retail capacity this action — the crowd absorbs more of your sell. Heat +110.</p><span class="w-fee">Fee 400</span></article>
@@ -834,7 +860,7 @@
           <article class="w-card">
             <img class="w-card-art" src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>How ranking works</h3>
-            <p>Start each season at 200,000. Your final balance after 8 rounds is verified against the opened tape in the mirror phase — replay included. Season points equal your profit; the ladder moves by the signed result, so a losing season genuinely costs you places. Unsold inventory settles below the close at 95% in both live rooms — ranked season 11 and liquidation season 12; sells execute at 102% of close (retail distribution premium) — the haircut is anti-hoarding: buy capacity dwarfs sell capacity, so warehousing must not score like cash. Distribute into retail or pay the discount. The tape itself is real historical daily stock closes, scaled to 100 with returns x2 clamped +-4% per round, with ticker and period revealed at the mirror. Balances are mock — not investment. Rounds run 2 minutes, with a 3-minute nerve round at round 5 for the big setup.</p>
+            <p>Start each season at 200,000. Your final balance after 8 rounds is verified against the opened tape in the mirror phase — replay included. Ranked points use nonnegative profit, while ladder movement uses signed results, so a losing season genuinely costs you places. Liquidation points use survival, survivor bonus and capped profit share. Unsold inventory settles below the close at 95% in both live rooms — ranked season 11 and liquidation season 12; sells execute at 102% of close (retail distribution premium) — the haircut is anti-hoarding: buy capacity dwarfs sell capacity, so warehousing must not score like cash. Distribute into retail or pay the discount. The tape itself is real historical daily stock closes, scaled to 100 with returns x2 clamped +-4% per round, with ticker and period revealed at the mirror. Balances are mock — not investment. Rounds run 2 minutes, with a 3-minute nerve round at round 5 for the big setup.</p>
           </article>
           <article class="w-card">
             <img class="w-card-art" src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async">
@@ -852,6 +878,28 @@
           <div class="w-step"><img src="assets3d/tool-1.webp" alt="" loading="lazy" decoding="async"><div class="w-block"><b>2</b><span>runner-up</span></div></div>
           <div class="w-step"><img src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async"><div class="w-block"><b>1</b><span>season champion</span></div></div>
           <div class="w-step"><img src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async"><div class="w-block"><b>3</b><span>top three</span></div></div>
+        </div>
+      </section>
+
+      <section class="w-section" id="bandar-completed" aria-label="Completed season mirror">
+        <div class="eyebrow">🏁 Completed replay · no wallet</div>
+        <h2>Season 4 already finished. <span>Inspect its mirror.</span></h2>
+        <p class="w-lede">A full season played to the mirror on Sepolia — final standings, tape commitment and verification status, read live from the contract. No wallet, no entry, nothing to sign.</p>
+        <div class="w-judge" style="margin:0">
+          <button class="w-cta" type="button" id="bandar-completed-load">LOAD COMPLETED MIRROR (NO WALLET) →</button>
+          <div id="bandar-completed-body" role="status" style="margin-top:14px">Season 4 · contract <a href="https://sepolia.etherscan.io/address/0x750287109C65680Cd63b50A65cf0c67404661D47" target="_blank" rel="noopener noreferrer">0x750287109C65680Cd63b50A65cf0c67404661D47</a> — tap to read its mirror from Sepolia.</div>
+        </div>
+      </section>
+
+      <section class="w-section" id="bandar-trust" aria-label="Trust and tests">
+        <div class="eyebrow">🔎 Trust &amp; tests — on the record</div>
+        <h2>What you still have to <span>trust, exactly.</span></h2>
+        <div class="w-judge w-trust" style="margin:0;max-width:none">
+          <p><strong>Tape knowledge, by deployment.</strong> S11/S12 use operator-known tapes committed before play. Practice uses an encrypted on-chain draw from eight committed candidates known to the operator. The source pool contains five historical periods; practice draws among eight committed candidate tapes. The committed tape cannot be replaced without failing verification — but commitment is integrity, not secrecy from the operator.</p>
+          <p><strong>Steward power.</strong> The steward can delay reveals or stall progression (it drives round closes and disclosures); it cannot substitute closes, read encrypted books, or play for rewards. This is FHE-backed confidential gameplay with verifiable tape integrity, operator-known candidate tapes and steward-controlled progression — not “fully decentralized”, “trustless”, or “fair randomness”.</p>
+          <p><strong>Privacy scope.</strong> Action payloads and books are encrypted; wallet addresses, action counts and explicitly published results remain public. Book state is stored on-chain as ciphertext; authorized users decrypt their own book, and specified results are publicly revealed.</p>
+          <p><strong>Tests.</strong> The audited source tree reports 55 passing, 13 pending, 0 failing; the public package reports 52 passing, 13 pending, 0 failing, excluding three pool tests (<code>Bandar.pool.spec.ts</code>) not in the public package. The 13 pending are documented skips, none failing: 6 security-spec cases the fixture cannot construct (unregistered-wallet action, double round completion, mirror by non-publisher, mismatched-close reveal, consumed-disclosure reuse, standing for another wallet), 3 season-spec gaps (no season-status/standing reader or documented idempotency in the fixture API), 2 lifecycle gaps (opening-disclosure helpers and duplicate-completion rule not exposed), and 2 scope placeholders (practice in the main ABI — practice shipped as a separate season — and counterfactual front-run replay, designed not built).</p>
+          <p><strong>Verify it yourself:</strong> contracts + tests <a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener noreferrer">github.com/arrijalu/be-a-whale</a> (<code>npm install &amp;&amp; npm test</code>) · frontend <a href="https://github.com/arrijalu/bandar-demo-gpt" target="_blank" rel="noopener noreferrer">github.com/arrijalu/bandar-demo-gpt</a> · S11/S12 source is Etherscan-verified on Sepolia.</p>
         </div>
       </section>
 
@@ -926,7 +974,7 @@
                 <circle class="current" id="bandar-chart-current" cx="28" cy="95" r="5"/>
                 <text x="28" y="191">START</text><text x="460" y="191">R8</text>
               </svg>
-              <div class="chart-caption"><span>● Revealed closes only</span><span>No peeking at the tape.</span></div>
+              <div class="chart-caption"><span>● Indicative flow — not settlement price</span><span>Anchors = revealed closes · close stays sealed</span></div>
             </div>
           </section>
 
@@ -1091,7 +1139,7 @@
     </main>
     <footer><span>BE A WHALE</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=961322e8"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=9d63e8f2"></script>
 
   <script>
     (function(){
