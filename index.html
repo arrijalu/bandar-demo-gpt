@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101914">
+  <meta name="theme-color" content="#3d9db8">
   <title>BandarGame — Work B</title>
   <style>
     :root{color-scheme:dark;--bg:#0b110e;--panel:#131d17;--raised:#1b281f;--line:#304036;--text:#f2f4e9;--muted:#a6b6a8;--accent:#ceef78;--ink:#172014;--radius:20px}
@@ -82,6 +82,89 @@
     @media(min-width:760px){.w-stats{grid-template-columns:repeat(4,1fr)}.w-beats{grid-template-columns:repeat(3,1fr)}.w-tools{grid-template-columns:repeat(3,1fr)}.w-season{grid-template-columns:1.15fr .85fr}.w-hero{padding-top:64px}}
   </style>
 <script>try{if(localStorage.getItem("bandar-welcomed")==="1"&&location.hash!=="#welcome")document.documentElement.classList.add("bandar-returning")}catch(e){}</script>
+
+  <style>
+    /* ===== Board-game overhaul (Jallu 2026-12-11): 3D board first,
+       trading terminal second. Bright Let's-Get-Rich cheer, original art. */
+    :root{--bg:#0e3446;--panel:#17506a;--raised:#1f6484;--line:#2e86a8;
+      --text:#fff8e6;--muted:#bfe3ef;--accent:#b6f34d;--ink:#17301a;--radius:26px}
+    body{background:linear-gradient(180deg,#7fd4e8 0,#3d9db8 300px,#17506a 720px,#0e3446 100%) fixed}
+    .shell{max-width:1280px}
+    .topbar{border-bottom:0}
+    .brand-icon{background:linear-gradient(160deg,#ffd166,#ff9d3c);border:3px solid #8a5a12;
+      box-shadow:0 4px 0 #8a5a12;border-radius:16px}
+    .brand strong,.intro h1{color:#fff;text-shadow:0 3px 0 #0003}
+    .intro{padding:8px 0 14px}.intro h1{font-size:clamp(30px,5vw,50px)}
+    .intro h1 span{color:#ffe066}
+    .rule{color:#e8f7ff}.eyebrow{color:#ffe9a8}
+    .chip{background:#ffffff26;border:2px solid #ffffff55;color:#fff;font-weight:850}
+    .button{background:linear-gradient(180deg,#ffd166,#ffb03c);color:#5a3806;border:3px solid #8a5a12;
+      border-radius:999px;box-shadow:0 5px 0 #8a5a12;font-weight:950}
+    .pacing,.panel,.character{background:linear-gradient(170deg,#1f6484,#14425c);
+      border:3px solid #0d2f42;border-radius:26px;box-shadow:0 8px 0 #0a2738,0 20px 36px #0005}
+    .moment{background:linear-gradient(90deg,#ffd166,#ffb03c);border:3px solid #8a5a12;
+      border-radius:20px;box-shadow:0 6px 0 #8a5a12;color:#5a3806}
+    .moment p{color:#7a5210}.moment-symbol{color:#8a5a12}
+    .track{height:16px;background:#0d2f42;border:2px solid #0a2738;border-radius:99px}
+    .track span{background:repeating-linear-gradient(45deg,#b6f34d 0 14px,#8fe03a 14px 28px)}
+    .seconds{color:#ffe066;text-shadow:0 2px 0 #0006}
+    /* score HUD pills instead of terminal rows */
+    .stats{gap:12px}.stat,.substats>div{background:#0d2f42;border:3px solid #0a2738;
+      border-radius:20px;padding:14px 16px;box-shadow:inset 0 3px 0 #ffffff22,0 5px 0 #08202f}
+    .substats{border-top:0;gap:12px}
+    .stat-label{color:#ffe9a8;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;font-size:10px}
+    .number{color:#fff}.stat.primary .number{color:#ffe066}
+    /* chart = stadium billboard, secondary to the board */
+    .chart-wrap{background:linear-gradient(180deg,#0d2a38,#0a2230);border:4px solid #ffd166;
+      border-radius:22px;padding:16px 14px 10px;margin:18px 0 0;
+      box-shadow:0 8px 0 #8a5a12,0 18px 32px #0006}
+    .chart-caption{color:#9fd4e8}
+    .bandar-draw-btn{background:#1f6484!important;border:2px solid #2e86a8!important;
+      box-shadow:0 3px 0 #0a2738}
+    /* chunky game controls */
+    .controls{background:linear-gradient(170deg,#2a7d5c,#175c42);border-color:#0d3a28;
+      box-shadow:0 8px 0 #082a1c,0 20px 36px #0005}
+    .dial{height:56px;-webkit-appearance:none;appearance:none;background:transparent}
+    .dial::-webkit-slider-runnable-track{height:26px;border-radius:99px;border:3px solid #0d3a28;
+      background:linear-gradient(90deg,#ff6b5e 0,#ffd166 50%,#b6f34d 100%);
+      box-shadow:inset 0 3px 6px #0007}
+    .dial::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;margin-top:-16px;
+      border-radius:50%;border:4px solid #8a5a12;cursor:grab;
+      background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd166 55%,#e8a51c);
+      box-shadow:0 5px 0 #8a5a12,0 10px 18px #0007}
+    .dial::-moz-range-track{height:26px;border-radius:99px;border:3px solid #0d3a28;
+      background:linear-gradient(90deg,#ff6b5e,#ffd166 50%,#b6f34d)}
+    .dial::-moz-range-thumb{width:46px;height:46px;border-radius:50%;border:4px solid #8a5a12;
+      background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd166 55%,#e8a51c);
+      box-shadow:0 5px 0 #8a5a12}
+    .zones{font-weight:950}.zones [data-selected="true"]{color:#ffe066}
+    .tool{border:3px solid #0d3a28;border-radius:18px;box-shadow:0 6px 0 #082a1c;
+      transform:rotate(-.6deg);color:#17301a}
+    .tool:nth-child(odd){transform:rotate(.6deg)}
+    .tool:hover{transform:rotate(0) translateY(-3px) scale(1.02)}
+    .tool small{color:#3d5a48}
+    .tool[data-tool="0"]{background:linear-gradient(160deg,#fff8e6,#ffe9a8)}
+    .tool[data-tool="1"]{background:linear-gradient(160deg,#ffd9ec,#ff9ecb)}
+    .tool[data-tool="2"]{background:linear-gradient(160deg,#ffe3b3,#ffb03c)}
+    .tool[data-tool="3"]{background:linear-gradient(160deg,#d3c8ff,#a68cff)}
+    .tool[data-tool="4"]{background:linear-gradient(160deg,#c8ecff,#7cc4ff)}
+    .tool[data-tool="5"]{background:linear-gradient(160deg,#c9f5d8,#7be0a3)}
+    .tool[data-tool="6"]{background:linear-gradient(160deg,#ffd2c2,#ff8a66)}
+    .tool[aria-pressed="true"]{border-color:#ffe066;outline:3px solid #ffe066;
+      transform:rotate(0) translateY(-4px) scale(1.03);box-shadow:0 10px 0 #082a1c,0 0 26px #ffe06688}
+    .act{font-size:24px;font-weight:950;letter-spacing:1px;padding:24px;min-height:78px;
+      border-radius:22px;border:4px solid #5a8a12;color:#274d08;
+      background:linear-gradient(180deg,#d8ff7a,#9fe83a 60%,#7cc924);
+      box-shadow:0 9px 0 #4d7a0e,0 20px 34px #0007}
+    .act:active{transform:translateY(7px);box-shadow:0 2px 0 #4d7a0e}
+    .act:disabled{filter:saturate(.35) brightness(.8)}
+    .state-note{color:#d8f5e2;font-weight:700}
+    .cast{gap:14px}.character{border-radius:22px}
+    #bandar-board{background:linear-gradient(170deg,#1f6484,#14425c)!important;
+      border:3px solid #0d2f42!important;box-shadow:0 8px 0 #0a2738!important}
+    @media(max-width:640px){.intro h1{font-size:30px}.act{font-size:21px;min-height:70px}
+      .stats{grid-template-columns:1fr 1fr}.substats{grid-template-columns:repeat(3,1fr)}}
+  </style>
 </head>
 <body>
 
