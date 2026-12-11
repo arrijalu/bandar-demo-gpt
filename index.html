@@ -764,6 +764,65 @@
         overflow:visible!important}
     }
   </style>
+  <style>
+    /* Queue + confidentiality + fairness panels (2026-12-11 late) */
+    #bandar-queue{margin-top:14px;background:#0d2f4255;border:2px dashed #2e86a866;
+      border-radius:16px;padding:12px 14px}
+    .queue-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+    .queue-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .queue-row .button{min-height:40px}
+    .queue-sign{background:linear-gradient(180deg,#d8ff7a,#9fe83a)!important;color:#17301a!important;
+      border-color:#4c7a1e!important;font-weight:950}
+    #bandar-queue-list{margin:10px 0 0;padding-left:22px;font-size:13px;line-height:1.7}
+    #bandar-queue-list:empty{display:none}
+    #bandar-queue-list button{background:none;border:0;color:#ffd166;font-weight:900;cursor:pointer}
+    .conf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+    @media(max-width:640px){.conf-grid{grid-template-columns:1fr}}
+    .conf-col{border:3px solid #0d2f42;border-radius:18px;padding:14px 16px;
+      background:linear-gradient(170deg,#1f6484,#14425c);color:#e8f7ff}
+    .conf-col h3{margin:0 0 8px;font-size:15px}
+    .conf-col ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.65}
+    .conf-crowd{background:linear-gradient(170deg,#14425c,#0d2f42)}
+    #bandar-fairness-body{font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+    #bandar-fairness-body code{color:#ffe066;font-size:11.5px}
+    .fair-digests{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0}
+    .fair-digests span{background:#0d2f42;border:2px solid #2e86a855;border-radius:10px;
+      padding:5px 9px;font-size:11px;font-variant-numeric:tabular-nums}
+    .ck-left #bandar-confidentiality,.ck-left #bandar-fairness{margin:0!important;padding:12px 14px!important}
+    @media(max-width:640px){.ck-left #bandar-confidentiality{order:11}.ck-left #bandar-fairness{order:12}}
+    .ck-left #bandar-confidentiality h2,.ck-left #bandar-fairness h2{font-size:17px!important;margin:4px 0 8px!important}
+    .ck-left .conf-grid{grid-template-columns:1fr}
+    /* Mobile palette = desktop teal (Jallu 2026-12-11): full-width
+       rainbow tool/stat/board tiles made mobile read cartoon vs the
+       desktop teal cockpit. Same teal family on small screens; tool
+       identity stays in the art + accent border, not the fill. */
+    @media(max-width:1023px){
+      body{background:linear-gradient(180deg,#17506a 0,#0e3446 340px,#0a2738 100%) fixed!important}
+      .controls{background:linear-gradient(170deg,#1f6484,#14425c)!important;border-color:#0d2f42!important}
+      .tool{background:linear-gradient(165deg,#1f6484,#14425c)!important;
+        border-color:#0d2f42!important;color:#fff8e6!important;box-shadow:0 5px 0 #0a2738!important;
+        transform:none!important}
+      .tool small{color:#bfe3ef!important}
+      .tool[aria-pressed="true"]{border-color:#ffe066!important;outline:3px solid #ffe066!important}
+      .stats .stat,.substats>div{background:linear-gradient(165deg,#1f6484,#14425c)!important;
+        color:#fff8e6!important;border-color:#0d2f42!important}
+      .board-tile{background:linear-gradient(165deg,#1f6484,#14425c)!important;color:#fff8e6!important}
+      .board-tile.long,.board-tile.now{background:linear-gradient(165deg,#2a7fa8,#17506a)!important;
+        outline:3px solid #ffe066}
+      .moment{background:linear-gradient(170deg,#1f6484,#14425c)!important;
+        border-color:#0d2f42!important;color:#fff8e6!important}
+      .rv-card,.liq-cell{background:linear-gradient(170deg,#1f6484,#14425c)!important;
+        color:#e8f7ff!important;border-color:#0d2f42!important;box-shadow:0 5px 0 #0a2738!important}
+      .rv-card.rv-you{background:linear-gradient(170deg,#2a7d5c,#175c42)!important}
+      .rv-rows,.rv-pen,.liq-cell .note{color:#bfe3ef!important}
+      .rv-rows b{color:#fff!important}
+      .button{background:linear-gradient(180deg,#2a7fa8,#17506a)!important;color:#fff8e6!important;
+        border-color:#0d2f42!important}
+      .queue-sign{background:linear-gradient(180deg,#d8ff7a,#9fe83a)!important;color:#17301a!important}
+      .mode-select{background:linear-gradient(180deg,#2a7fa8,#17506a)!important;color:#fff8e6!important;
+        border-color:#0d2f42!important}
+    }
+  </style>
 </head>
 <body>
 
@@ -813,7 +872,7 @@
         <ol>
           <li><strong>Practice is the default</strong> (8×30s, no ladder). Live phase/joinability below is read from Sepolia pre-wallet; if Ranked/Liquidation are roster-locked, use Practice or the completed mirror.</li>
           <li><strong>Sepolia + free test ETH</strong> (~15.67M gas/ACT; bankroll mock): <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener noreferrer">sepoliafaucet.com</a> · <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google Cloud faucet</a> · <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener noreferrer">Alchemy faucet</a>.</li>
-          <li><strong>No wallet?</strong> <a href="#bandar-completed">Completed Season 4 mirror</a> below (standings/commitment/verification) or 🎮 demo.</li>
+          <li><strong>No wallet?</strong> <a href="#bandar-completed">Completed Practice 9001 mirror</a> below (real finalized standing, pool draw verified) or 🎮 demo.</li>
           <li><strong>Capacity ≠ price:</strong> tools change exit capacity/heat, never the sealed price. Sells 102% of close; leftover settles 95%.</li>
         </ol>
         <button class="w-cta" type="button" data-w-enter data-w-mode="practice">★ START PRACTICE — JUDGE ROUTE →</button>
@@ -951,11 +1010,11 @@
 
       <section class="w-section" id="bandar-completed" aria-label="Completed season mirror">
         <div class="eyebrow">🏁 Completed replay · no wallet</div>
-        <h2>Season 4 already finished. <span>Inspect its mirror.</span></h2>
-        <p class="w-lede">Standings, commitment, verification — live from contract, no wallet.</p>
+        <h2>Practice 9001 already finished. <span>Inspect its mirror.</span></h2>
+        <p class="w-lede">A real completed season: tape drawn on-chain from 8 committed candidates, played 8 rounds, mirror opened, standing finalized (−4,935 — a real loss, not a staged win). Live from contract, no wallet.</p>
         <div class="w-judge" style="margin:0">
           <button class="w-cta" type="button" id="bandar-completed-load">LOAD COMPLETED MIRROR (NO WALLET) →</button>
-          <div id="bandar-completed-body" role="status" style="margin-top:14px">Season 4 · contract <a href="https://sepolia.etherscan.io/address/0x750287109C65680Cd63b50A65cf0c67404661D47" target="_blank" rel="noopener noreferrer">0x750287109C65680Cd63b50A65cf0c67404661D47</a> — tap to read its mirror from Sepolia.</div>
+          <div id="bandar-completed-body" role="status" style="margin-top:14px">Practice season 9001 · contract <a href="https://sepolia.etherscan.io/address/0x55B90Bcc62f1454fB3dE69D2892138489131A0D9" target="_blank" rel="noopener noreferrer">0x55B90Bcc62f1454fB3dE69D2892138489131A0D9</a> — tap to read its mirror, pool draw and finalized standing from Sepolia.</div>
         </div>
       </section>
 
@@ -1125,6 +1184,18 @@
           </div>
           <button class="act" type="button" id="bandar-enter-btn" hidden>TAKE YOUR SEAT — ENTER SEASON →</button>
           <button class="act" type="button" id="bandar-act-btn" aria-describedby="bandar-state-note">ACT →</button>
+          <div id="bandar-queue" aria-label="Queued actions — collect now, sign together">
+            <div class="queue-head"><strong>🧾 Collect actions, sign together</strong>
+              <span id="bandar-queue-signs" class="fine"></span></div>
+            <p class="fine" style="margin:4px 0 8px">Too many wallet signs? Queue several moves first (dial + tools, tap “+ Queue”), then sign the whole batch in one flow. Queueing works while the room seals — handy in 30s Practice rounds. Queue clears when the round changes.</p>
+            <div class="queue-row">
+              <button class="button" type="button" id="bandar-queue-add">+ Queue this move</button>
+              <button class="button" type="button" id="bandar-queue-clear" hidden>Clear</button>
+              <button class="button queue-sign" type="button" id="bandar-queue-sign" hidden>Sign all →</button>
+            </div>
+            <ol id="bandar-queue-list" aria-live="polite"></ol>
+            <p class="fine" id="bandar-queue-note" role="status"></p>
+          </div>
           <p class="state-note" id="bandar-state-note" role="status">Connect your wallet to submit an encrypted move.</p>
           <p class="state-note">No Sepolia ETH for gas? Get free test ETH:
             <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener noreferrer">sepoliafaucet.com</a> ·
@@ -1176,6 +1247,36 @@
         </style>
       </section>
 
+      <section class="panel end-section" id="bandar-confidentiality" aria-labelledby="bandar-conf-title">
+        <div class="eyebrow">Confidentiality / who sees what</div>
+        <h2 id="bandar-conf-title">What you see vs what the crowd sees.</h2>
+        <p class="fine" id="bandar-conf-you">Connect to see your own decrypted book here — rivals never can.</p>
+        <div class="conf-grid">
+          <div class="conf-col conf-you"><h3>👁 You (your wallet)</h3><ul>
+            <li>Your cash, inventory, fills, heat, capacity</li>
+            <li>Your crowd penalty (decrypted with your permit)</li>
+            <li>Your queued moves — local only, never sent until you sign</li>
+            <li>Rivals' addresses, action counts, published capacity buckets</li></ul></div>
+          <div class="conf-col conf-crowd"><h3>🎭 Crowd &amp; rivals</h3><ul>
+            <li>Your address + how many actions you fired</li>
+            <li>Your capacity bucket, only after a round closes</li>
+            <li>🔒 Sealed: your trade direction, size, tools, cash, inventory, penalty</li>
+            <li>Final standing — public only after the mirror finalizes it</li></ul></div>
+        </div>
+        <p class="fine">Moves and books are FHE ciphertext on-chain (Zama FHEVM). The operator/steward cannot read your book either — but addresses and action counts are public, so a fresh wallet per season is the privacy-max choice.</p>
+      </section>
+
+      <section class="panel end-section" id="bandar-fairness" aria-labelledby="bandar-fair-title">
+        <div class="eyebrow">Fairness / verify it yourself</div>
+        <h2 id="bandar-fair-title">The tape was committed before you moved.</h2>
+        <div id="bandar-fairness-body" role="status"><p class="fine">Reading pool commitment from Sepolia…</p></div>
+        <div class="queue-row" style="margin-top:10px">
+          <button class="button" type="button" id="bandar-fair-verify">↻ Verify this round</button>
+          <span class="fine" id="bandar-fair-verdict" role="status"></span>
+        </div>
+        <p class="fine">Pool rooms (S13, Practice): 8 candidate tapes are committed as manifest digests; the contract draws one with encrypted FHE randomness. “Verify” recomputes keccak256 of the 8 digests in your browser and compares it to the on-chain pool root — no trust in this page. Limit, honestly: the operator knows the 8 candidates (and can't enter pool rooms); commitment proves the tape wasn't swapped, not that the operator is blind.</p>
+      </section>
+
       <section class="panel end-section" id="bandar-finale" hidden aria-labelledby="bandar-finale-title" aria-live="polite">
         <div class="eyebrow">The final reckoning</div>
         <h2 id="bandar-finale-title">The balance doesn't bluff.</h2>
@@ -1218,7 +1319,7 @@
     </main>
     <footer><span>BE A WHALE</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=fb1fdbe9"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=473ddb09"></script>
 
   <script>
     (function(){
