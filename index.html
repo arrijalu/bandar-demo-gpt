@@ -823,6 +823,29 @@
         border-color:#0d2f42!important}
     }
   </style>
+  <style>
+    /* Make-your-move scroll fix (Jallu 2026-12-12 00:56): the right
+       column was overflow:hidden with tools overflow:visible, so on
+       shorter viewports TAKE YOUR SEAT / ACT / queue were clipped
+       below the fold with no way to scroll to them (Practice looked
+       stuck at Round 0, cash 0 — the enter button was unreachable).
+       Now the controls panel itself is the scroll container on
+       desktop, tools keep natural height, ACT sticks to the panel
+       bottom, and TAKE YOUR SEAT sits above the tool grid. */
+    @media(min-width:1024px){
+      .ck-right{overflow:hidden!important}
+      .ck-right .controls{height:100%!important;min-height:0!important;
+        overflow-y:auto!important;overflow-x:hidden!important;
+        scrollbar-width:thin;scrollbar-color:#2e86a8 transparent;
+        overscroll-behavior:contain}
+      .ck-right .controls::-webkit-scrollbar{display:block;width:6px}
+      .ck-right .controls::-webkit-scrollbar-thumb{background:#2e86a8;border-radius:3px}
+      .ck-right .tools{flex:0 0 auto!important;min-height:0!important;
+        overflow:visible!important}
+      .ck-right .act{position:sticky!important;bottom:0;z-index:6}
+      #bandar-enter-btn{margin-top:0!important;margin-bottom:14px}
+    }
+  </style>
 </head>
 <body>
 
@@ -1172,6 +1195,7 @@
             <button class="button" type="button" data-dial-preset="1500">Buy 500</button>
             <button class="button" type="button" data-dial-preset="2000">Buy max</button>
           </div>
+          <button class="act" type="button" id="bandar-enter-btn" hidden>TAKE YOUR SEAT — ENTER SEASON →</button>
           <span class="tools-label" id="bandar-tools-label">Stack your tools <span class="fine">/ tap to add — one ACT fires them all</span></span>
           <div class="tools" id="bandar-tools" role="group" aria-labelledby="bandar-tools-label">
             <button class="tool" type="button" id="bandar-tool-0" data-tool="0" aria-pressed="true"><img class="tool-art" src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async"><strong>00 / No tool</strong><small>Just the trade. Sells fill up to retail capacity; buys aren't capacity-limited.</small><span class="fee" id="bandar-tool-fee-0">Fee: 0</span></button>
@@ -1182,7 +1206,6 @@
             <button class="tool" type="button" id="bandar-tool-5" data-tool="5" aria-pressed="false"><img class="tool-art" src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async"><strong>05 / Research</strong><small>Research +200, compounding capacity boost · heat +20</small><span class="fee" id="bandar-tool-fee-5">Fee: —</span></button>
             <button class="tool" type="button" id="bandar-tool-6" data-tool="6" aria-pressed="false"><img class="tool-art" src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async"><strong>06 / Market theatre</strong><small>+20% capacity now, +30% next round · heat +130</small><span class="fee" id="bandar-tool-fee-6">Fee: —</span></button>
           </div>
-          <button class="act" type="button" id="bandar-enter-btn" hidden>TAKE YOUR SEAT — ENTER SEASON →</button>
           <button class="act" type="button" id="bandar-act-btn" aria-describedby="bandar-state-note">ACT →</button>
           <div id="bandar-queue" aria-label="Queued actions — collect now, sign together">
             <div class="queue-head"><strong>🧾 Collect actions, sign together</strong>
