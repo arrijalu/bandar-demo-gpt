@@ -317,6 +317,27 @@
     .w-mode .w-live{display:inline-block;background:#e8590c;color:#fff;font-size:10px;font-weight:950;
       letter-spacing:1.4px;border-radius:999px;padding:3px 10px;text-transform:uppercase}
     .w-mode .w-soon{background:#2b1055;color:#ffd9ec}
+
+    /* above-fold mode choice + unclipped cast (Jallu 13:41) */
+    .w-hero{padding-top:18px}
+    @media(min-width:760px){.w-hero{padding-top:22px}}
+    .w-hero h1{font-size:clamp(38px,6.5vw,64px);margin:12px 0 4px}
+    .w-cast{margin-top:14px;padding-top:10px;overflow:visible}
+    .w-cast figure{padding-top:6px}
+    .w-cast img{width:clamp(56px,10vw,104px)}
+    .w-cast .w-hero-bandar img{width:clamp(82px,14vw,148px)}
+    @keyframes w-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    .w-chart{margin-top:14px}
+    .w-chart svg{max-height:104px}
+    .w-hook{margin:2px 0}.w-sub{margin:6px auto 0;max-width:760px}
+    .w-cast img{width:clamp(50px,8.5vw,88px)}.w-cast .w-hero-bandar img{width:clamp(72px,11vw,122px)}
+    .w-cta{margin-top:14px;padding:15px 40px;min-height:56px}
+    .w-modes-section{padding-top:26px;text-align:left}
+    .w-modes-section h2{font-size:clamp(26px,4vw,38px);margin:6px 0 4px}
+    .w-modes-section .w-lede{margin-bottom:14px}
+    .w-mode{padding:14px}
+    .w-mode img{height:92px}
+    .w-mode p{min-height:0}
     @media(prefers-reduced-motion:reduce){#bandar-welcome,#bandar-welcome::before,.w-cast figure,.w-step img,.w-trophy{animation:none}}
     @media(max-width:640px){.w-cast figcaption{display:none}.w-cast .w-hero-bandar figcaption{display:inline-block}}
   </style>
@@ -355,21 +376,7 @@
         </div>
         <button class="w-cta" type="button" data-w-enter>ENTER THE ROOM →</button>
         <p class="w-cta-note">Free demo on Sepolia testnet · mock funds · your moves stay encrypted</p>
-        <div class="w-stats">
-          <div class="w-stat"><b>9</b><span>Sealed closes</span></div>
-          <div class="w-stat"><b>8 × 2m</b><span>Rounds</span></div>
-          <div class="w-stat"><b>200,000</b><span>Starting balance</span></div>
-          <div class="w-stat"><b>60</b><span>Actions / round</span></div>
-        </div>
-      </section>
-
-      <div class="w-ticker" aria-hidden="true"><div class="w-ticker-track">
-        <span>TAPE <b>SEALED</b></span><span>MOVES <b>ENCRYPTED</b></span><span>CROWD <b>REACTS</b></span><span>HEAT <b>RISES</b></span><span>CLOSE <b>REVEALS</b></span><span>RANK <b>MOVES</b></span>
-        <span>TAPE <b>SEALED</b></span><span>MOVES <b>ENCRYPTED</b></span><span>CROWD <b>REACTS</b></span><span>HEAT <b>RISES</b></span><span>CLOSE <b>REVEALS</b></span><span>RANK <b>MOVES</b></span>
-      </div></div>
-
-
-      <section class="w-section" aria-label="Choose your mode">
+      <section class="w-section w-modes-section" aria-label="Choose your mode">
         <div class="eyebrow">Choose your mode</div>
         <h2>How do you want <span>to bandar?</span></h2>
         <p class="w-lede">Same sealed tape, three ways to sit in the chair. Pick one — the room opens per mode.</p>
@@ -397,6 +404,21 @@
           </button>
         </div>
       </section>
+
+        <div class="w-stats">
+          <div class="w-stat"><b>9</b><span>Sealed closes</span></div>
+          <div class="w-stat"><b>8 × 2m</b><span>Rounds</span></div>
+          <div class="w-stat"><b>200,000</b><span>Starting balance</span></div>
+          <div class="w-stat"><b>60</b><span>Actions / round</span></div>
+        </div>
+      </section>
+
+      <div class="w-ticker" aria-hidden="true"><div class="w-ticker-track">
+        <span>TAPE <b>SEALED</b></span><span>MOVES <b>ENCRYPTED</b></span><span>CROWD <b>REACTS</b></span><span>HEAT <b>RISES</b></span><span>CLOSE <b>REVEALS</b></span><span>RANK <b>MOVES</b></span>
+        <span>TAPE <b>SEALED</b></span><span>MOVES <b>ENCRYPTED</b></span><span>CROWD <b>REACTS</b></span><span>HEAT <b>RISES</b></span><span>CLOSE <b>REVEALS</b></span><span>RANK <b>MOVES</b></span>
+      </div></div>
+
+
 
       <section class="w-section" id="bandar-leaderboard" aria-label="Leaderboard">
         <div class="eyebrow">🏆 Leaderboard · on-chain ladder</div>
@@ -685,7 +707,7 @@
     </main>
     <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=c6f6239a"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=683b2489"></script>
 
   <script>
     (function(){
