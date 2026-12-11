@@ -105,6 +105,7 @@
     .moment{background:linear-gradient(90deg,#ffd166,#ffb03c);border:3px solid #8a5a12;
       border-radius:20px;box-shadow:0 6px 0 #8a5a12;color:#5a3806}
     .moment p{color:#7a5210}.moment-symbol{color:#8a5a12}
+    .left-column .moment{margin:0;flex-wrap:wrap}.moment .pending-moves{flex-basis:100%;display:grid;gap:4px;font-weight:700;font-size:13px}.moment .bandar-ritual{flex-basis:100%;font-weight:900;letter-spacing:1px}
     .track{height:16px;background:#0d2f42;border:2px solid #0a2738;border-radius:99px}
     .track span{background:repeating-linear-gradient(45deg,#b6f34d 0 14px,#8fe03a 14px 28px)}
     .seconds{color:#ffe066;text-shadow:0 2px 0 #0006}
@@ -349,10 +350,6 @@
       <div class="between actions"><span>Round 5: <strong>NERVE · 180s</strong></span><span>Actions used <strong id="bandar-actions-left">0 / 60</strong></span></div>
     </section>
 
-    <section class="moment" id="bandar-moment" aria-live="polite" aria-atomic="true">
-      <span class="moment-symbol" aria-hidden="true">◈</span>
-      <div><strong id="bandar-moment-title">Before the noise</strong><p id="bandar-moment-line">Connect. Take your seat. The tape stays sealed.</p></div>
-    </section>
 
     <main>
       <div class="arena">
@@ -424,6 +421,10 @@
             </svg>
             <div><div class="eyebrow">The Tape / 9 closes</div><h2>Sealed before the first move.</h2><p id="bandar-tape-line">“My ending is locked. Yours isn't.”</p><code class="hash" id="bandar-commitment" title="Season commitment hash">Commitment pending</code></div>
           </section>
+      <section class="moment" id="bandar-moment" aria-live="polite" aria-atomic="true">
+        <span class="moment-symbol" aria-hidden="true">◈</span>
+        <div><strong id="bandar-moment-title">Before the noise</strong><p id="bandar-moment-line">Connect. Take your seat. The tape stays sealed.</p></div>
+      </section>
         </div>
 
         <section class="panel controls" aria-labelledby="bandar-controls-title">
