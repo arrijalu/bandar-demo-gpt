@@ -194,8 +194,8 @@
         <button class="w-cta" type="button" data-w-enter>ENTER THE ROOM →</button>
         <p class="w-cta-note">Free demo on Sepolia testnet · mock funds · your moves stay encrypted</p>
         <div class="w-stats">
-          <div class="w-stat"><b>13</b><span>Sealed closes</span></div>
-          <div class="w-stat"><b>12</b><span>Rounds</span></div>
+          <div class="w-stat"><b>9</b><span>Sealed closes</span></div>
+          <div class="w-stat"><b>8 × 2m</b><span>Rounds</span></div>
           <div class="w-stat"><b>200,000</b><span>Starting balance</span></div>
           <div class="w-stat"><b>60</b><span>Actions / round</span></div>
         </div>
@@ -231,7 +231,7 @@
           <article class="w-beat" data-n="01">
             <svg class="w-ico" viewBox="0 0 110 100" aria-hidden="true"><rect x="5" y="15" width="100" height="71" rx="14" fill="#29392b" stroke="#71816b"/><rect x="14" y="25" width="82" height="34" rx="8" fill="#0b110e"/><circle cx="32" cy="42" r="11" fill="#a6b6a8"/><circle cx="78" cy="42" r="11" fill="#a6b6a8"/><path d="M52 13H64V89H52Z" fill="#ceef78"/><circle cx="58" cy="49" r="13" fill="#ceef78" stroke="#172014"/><path d="M53 48V44A5 5 0 0 1 63 44V48M52 48H64V56H52Z" fill="none" stroke="#172014" stroke-width="2"/></svg>
             <h3>The tape is sealed</h3>
-            <p>13 real market closes are committed on-chain before round 1. Nobody — not even us — can change the ending. Each round, one close reveals.</p>
+            <p>9 sealed closes are committed on-chain before round 1. Nobody — not even us — can change the ending. Each round, one close reveals.</p>
           </article>
           <article class="w-beat" data-n="02">
             <svg class="w-ico" viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="34" width="52" height="38" rx="9" fill="#29392b" stroke="#ceef78" stroke-width="2.5"/><path d="M26 34V24a14 14 0 0 1 28 0v10" fill="none" stroke="#ceef78" stroke-width="5"/><circle cx="40" cy="50" r="6" fill="#ceef78"/><path d="M40 54v8" stroke="#ceef78" stroke-width="5" stroke-linecap="round"/></svg>
@@ -241,7 +241,7 @@
           <article class="w-beat" data-n="03">
             <svg class="w-ico" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 66V44M28 66V30M44 66V50M60 66V18" stroke="#ceef78" stroke-width="7" stroke-linecap="round"/><path d="M8 26L34 14l14 8L68 6" fill="none" stroke="#f2f4e9" stroke-width="3.5" stroke-linecap="round"/><path d="M56 6h12v12" fill="none" stroke="#f2f4e9" stroke-width="3.5" stroke-linecap="round"/></svg>
             <h3>The balance decides</h3>
-            <p>After round 12 the tape opens in the mirror. Finish above 200,000 and you climb the ladder in proportion to profit. Finish below and you drop. No points for losing.</p>
+            <p>After round 8 the tape opens in the mirror. Finish above 200,000 and you climb the ladder in proportion to profit. Finish below and you drop. No points for losing.</p>
           </article>
         </div>
       </section>
@@ -307,7 +307,7 @@
         </div>
       </div>
       <div class="intro">
-        <div class="eyebrow" id="bandar-season-line">8 rounds. Private moves. Real consequences.</div>
+        <div class="eyebrow" id="bandar-season-line">8 rounds × 2 minutes. Private moves. Real consequences.</div>
         <h1>Play the crowd.<br><span>Beat the closing bell.</span></h1>
         <p class="rule">Start at <strong>200,000</strong>. Profit earns points + a climb. <strong>Finish below 200,000 and you drop.</strong></p>
       </div>
@@ -315,14 +315,14 @@
 
     <section class="pacing" aria-label="Round clock">
       <div class="between">
-        <span class="round-label" id="bandar-round-badge">ROUND — / 12</span>
-        <span class="chip kind" id="bandar-kind-chip">NORMAL · 60s</span>
+        <span class="round-label" id="bandar-round-badge">ROUND — / 8</span>
+        <span class="chip kind" id="bandar-kind-chip">NORMAL · 120s</span>
       </div>
       <div class="timer-row">
-        <div class="track" role="progressbar" id="bandar-countdown-track" aria-label="Round time remaining" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60"><span id="bandar-countdown-bar"></span></div>
-        <div class="seconds"><span id="bandar-countdown">60</span><span class="fine"> s</span></div>
+        <div class="track" role="progressbar" id="bandar-countdown-track" aria-label="Round time remaining" aria-valuemin="0" aria-valuemax="120" aria-valuenow="120"><span id="bandar-countdown-bar"></span></div>
+        <div class="seconds"><span id="bandar-countdown">120</span><span class="fine"> s</span></div>
       </div>
-      <div class="between actions"><span>Rounds 4 &amp; 9: <strong>LONG · 300s</strong></span><span>Actions used <strong id="bandar-actions-left">0 / 60</strong></span></div>
+      <div class="between actions"><span>Round 5: <strong>NERVE · 180s</strong></span><span>Actions used <strong id="bandar-actions-left">0 / 60</strong></span></div>
     </section>
 
     <section class="moment" id="bandar-moment" aria-live="polite" aria-atomic="true">
@@ -468,7 +468,7 @@
     </main>
     <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=ee4ecd6f"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=adf1a387"></script>
 
   <script>
     (function(){
@@ -489,117 +489,6 @@
       w.querySelectorAll("[data-w-enter]").forEach(function(b){ b.addEventListener("click", enter); });
       document.addEventListener("keydown", function(e){ if(e.key === "Escape" && document.body.contains(w)) enter(); });
     })();
-  </script>
-
-  <script>
-  // Front-page leaderboard (Jallu 2026-12-11): ranked ladder standings
-  // read straight from chain via public RPC, no wallet needed. Final
-  // balance/points only when standing.finalized, else "pending".
-  // NOTE: standalone copy for the live index; the source build carries
-  // the same board in src/app.js (refreshLeaderboard) and supersedes
-  // this script on the next full frontend push.
-  (function () {
-    var CONTRACT = "0x933065604635679Fc770427ff9592C847Eb246FF";
-    var RPC = "https://ethereum-sepolia-rpc.publicnode.com";
-    var css = document.createElement("style");
-    css.textContent = ".w-lb-card{border:3px solid #ffd166;border-radius:26px;overflow:hidden;background:linear-gradient(170deg,#1f6484,#0e3446);box-shadow:0 10px 0 #8a5a12,0 26px 50px #0007;padding:8px 18px 14px}"
-      + ".w-lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}"
-      + ".w-lb th{color:#ffe9a8;font-size:10px;font-weight:950;letter-spacing:1.6px;text-align:left;padding:14px 8px 8px;border-bottom:2px solid #2e86a8}"
-      + ".w-lb td{padding:13px 8px;border-bottom:1px solid #2e86a855;color:#fff8e6;font-size:15px;font-weight:750}"
-      + ".w-lb tr:last-child td{border-bottom:0}"
-      + ".w-lb .lb-rank{font-size:20px;font-weight:950;color:#ffe066;width:52px}"
-      + ".w-lb .lb-you td{background:#b6f34d26;color:#eaffc4}"
-      + ".w-lb .lb-you .lb-addr{color:#b6f34d;font-weight:950}"
-      + ".w-lb .lb-pending{color:#bfe3ef;font-weight:650;font-size:13px}"
-      + ".w-lb-note{color:#bfe3ef;font-size:12.5px;margin:10px 2px 2px}"
-      + "@media(max-width:560px){.w-lb td{font-size:13px;padding:11px 5px}.w-lb th{padding:12px 5px 7px}.w-lb .lb-rank{font-size:17px;width:38px}}";
-    document.head.appendChild(css);
-    function call(data) {
-      return fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call",
-          params: [{ to: CONTRACT, data: data }, "latest"] }) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) { if (j.error) throw new Error(j.error.message); return j.result; });
-    }
-    function word(hex, i) { return hex.slice(2 + i * 64, 2 + (i + 1) * 64); }
-    function uint(hex, i) { return Number(BigInt("0x" + word(hex, i))); }
-    function int(hex, i) {
-      var v = BigInt("0x" + word(hex, i));
-      if (v >= (1n << 255n)) v -= (1n << 256n);
-      return Number(v);
-    }
-    function addrArg(a) { return a.toLowerCase().replace("0x", "").padStart(64, "0"); }
-    function fmt(n) { return Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
-    function signed(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(Math.round(n))); }
-    function short(a) { return a.slice(0, 6) + "…" + a.slice(-4); }
-    function myAddress() {
-      try { var w = JSON.parse(localStorage.getItem("bandar-wallet") || "null");
-        return w && w.address ? w.address : null; } catch (e) { return null; }
-    }
-    function refresh() {
-      var body = document.getElementById("bandar-lb-body");
-      if (!body) return;
-      Promise.all([call("0x1e7b6938"), call("0xb1a532de").catch(function () { return null; })])
-      .then(function (res) {
-        var hex = res[0], info = res[1];
-        var len = uint(hex, 1), players = [];
-        for (var i = 0; i < len; i++)
-          players.push("0x" + word(hex, 2 + i).slice(24));
-        return Promise.all(players.map(function (who) {
-          return Promise.all([
-            call("0x7bd75811" + addrArg(who)).catch(function () { return null; }),
-            call("0x2254f925" + addrArg(who)).catch(function () { return null; })
-          ]).then(function (r) {
-            return { who: who,
-              ladder: r[0] ? int(r[0], 0) : null,
-              fin: r[1] ? uint(r[1], 0) === 1 : false,
-              value: r[1] ? uint(r[1], 1) : 0,
-              points: r[1] ? uint(r[1], 3) : 0 };
-          });
-        })).then(function (rows) { return { rows: rows, info: info }; });
-      }).then(function (d) {
-        var rows = d.rows, me = myAddress();
-        rows.sort(function (a, b) {
-          return (b.ladder == null ? -Infinity : b.ladder) - (a.ladder == null ? -Infinity : a.ladder)
-            || b.points - a.points || b.value - a.value;
-        });
-        var medals = ["🥇", "🥈", "🥉"];
-        function isYou(w) { return me && w.toLowerCase() === me.toLowerCase(); }
-        function rowHtml(r, rank) {
-          return "<tr" + (isYou(r.who) ? ' class="lb-you"' : "") + ">"
-            + '<td class="lb-rank">' + (rank ? (medals[rank - 1] || "#" + rank) : "—") + "</td>"
-            + '<td class="lb-addr">' + short(r.who) + (isYou(r.who) ? " (you)" : "") + "</td>"
-            + "<td>" + (r.ladder === null ? "—" : signed(r.ladder)) + "</td>"
-            + "<td>" + (r.fin ? fmt(r.value) : '<span class="lb-pending">pending</span>') + "</td>"
-            + "<td>" + (r.fin ? fmt(r.points) : '<span class="lb-pending">—</span>') + "</td></tr>";
-        }
-        var html = rows.map(function (r, i) { return rowHtml(r, i + 1); }).join("");
-        if (!rows.length)
-          html = '<tr><td colspan="5">No entrants on this season\'s roster yet — the first bandar to enter takes the top seat.</td></tr>';
-        var finish = function () {
-          body.innerHTML = html;
-          var sub = document.getElementById("bandar-lb-sub");
-          var note = document.getElementById("bandar-lb-note");
-          if (sub && d.info) {
-            var phases = ["setup", "opening", "live", "locked", "mirror — tape open"];
-            sub.textContent = "Season " + uint(d.info, 0) + " · " + (phases[uint(d.info, 3)] || "live")
-              + " · " + rows.length + " entrant" + (rows.length === 1 ? "" : "s")
-              + " on the roster. The ladder is persistent across seasons — profit climbs, losses drop.";
-          }
-          if (note) note.textContent = rows.some(function (r) { return !r.fin; })
-            ? "⏳ Season final balances and points appear here once on-chain finalization lands; ladder scores above are read live from the contract."
-            : "✅ Standings finalized on-chain. Ladder scores read live from the contract.";
-        };
-        if (me && !rows.some(function (r) { return isYou(r.who); })) {
-          call("0x7bd75811" + addrArg(me)).then(function (r) {
-            html += rowHtml({ who: me, ladder: int(r, 0), fin: false, value: 0, points: 0 }, 0);
-          }).catch(function () {}).then(finish);
-        } else finish();
-      }).catch(function () { /* keep last good board */ });
-    }
-    refresh();
-    setInterval(refresh, 20000);
-  })();
   </script>
 </body>
 </html>
