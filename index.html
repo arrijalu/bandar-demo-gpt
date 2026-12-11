@@ -428,6 +428,121 @@
     @media(prefers-reduced-motion:reduce){#bandar-welcome,#bandar-welcome::before,.w-cast figure,.w-step img,.w-trophy{animation:none}}
     @media(max-width:640px){.w-cast figcaption{display:none}.w-cast .w-hero-bandar figcaption{display:inline-block}}
   </style>
+  <style>
+    /* ===== Cockpit overhaul (Jallu 2026-12-11 14:35): one screen, no
+       scroll during a round. Chart centre-large, entry/tools/ACT right,
+       position/equity strip under chart, 3D room = compact PiP in the
+       left rail with rivals. DOM rearranged by cockpitLayout() in app.js;
+       ids/listeners untouched. */
+    .shell{max-width:1680px!important;padding:8px 14px 14px!important}
+    .topbar{padding-bottom:6px!important;flex-wrap:nowrap}
+    .brand-icon{width:32px!important;height:32px!important;font-size:17px!important}
+    .brand strong{font-size:15px!important}
+    .topbar .button{min-height:34px!important;padding:5px 13px!important;font-size:13px}
+    .topbar .chip{padding:4px 10px!important}
+    .intro{display:none!important}
+    .pacing{padding:7px 16px!important;margin-bottom:8px!important;display:flex;align-items:center;gap:16px}
+    .pacing>.between{flex:none;gap:10px}
+    .pacing .timer-row{flex:1;margin-top:0!important}
+    .pacing .actions{flex-direction:column;align-items:flex-end;gap:0}
+    .round-label{font-size:21px!important}
+    .pacing .timer-row{margin-top:3px!important}
+    .pacing .seconds{font-size:36px!important;line-height:1}
+    .pacing .actions{font-size:11px}
+    #bandar-board{margin:0 0 8px!important;padding:7px 14px 5px!important}
+    #bandar-board .board-head{display:none!important}
+    #bandar-board .board-foot{display:none!important}
+    #bandar-board .board-tile{min-height:38px!important;padding:4px 2px!important}
+    #bandar-board .tile-band{height:6px!important}
+    main{overflow-y:auto;scrollbar-width:thin}
+    #cockpit{display:grid;grid-template-columns:292px minmax(0,1fr) 384px;gap:12px;
+      height:calc(100dvh - var(--chrome,196px));min-height:520px}
+    .ck-col{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;
+      scrollbar-width:none;padding-bottom:6px}
+    .ck-col::-webkit-scrollbar{display:none}
+    .ck-center{overflow:hidden}
+    body .shell #bandar-room3d{height:198px!important;min-height:0!important;
+      margin:0!important;flex:none;border-width:3px!important;border-radius:20px!important}
+    #bandar-room3d .room3d-tag{font-size:8.5px!important;padding:3px 9px!important}
+    .ck-center .chart-wrap{margin:0!important;padding:12px 14px 6px!important;flex:none}
+    .ck-center .chart{height:calc(100dvh - var(--chrome,196px) - 435px);min-height:170px;width:100%}
+    #bandar-flow-price{font-size:30px!important}
+    .ck-pos{display:grid;grid-template-columns:1.25fr 1fr .8fr .8fr 1.25fr;gap:8px;flex:none}
+    .ck-pos .stats,.ck-pos .substats{display:contents}
+    .ck-pos .stat,.ck-pos .substats>div{min-height:58px!important;padding:9px 12px!important;
+      border-radius:16px!important}
+    .ck-pos .number{font-size:20px!important}
+    .ck-pos .stat-label{font-size:8.5px!important;white-space:nowrap}
+    .ck-pos .stat-art{width:58px!important;height:48px!important}
+    .ck-pos .substats .stat-art{width:46px!important;height:40px!important}
+    #bandar-equity{margin:0!important;padding:9px 14px!important;flex:none;
+      background:linear-gradient(170deg,#1f6484,#14425c);border:3px solid #0d2f42;
+      border-radius:18px;box-shadow:0 6px 0 #0a2738;font-size:12.5px}
+    #bandar-retail{margin:0!important;padding:8px 14px!important;flex:none}
+    #bandar-ledger{margin:0!important;padding:8px 14px!important;overflow-y:auto;
+      min-height:0;font-size:12px;background:#0d2f4255;border-radius:14px}
+    .ck-center .moment{margin:0!important;min-height:0!important;padding:9px 16px!important;flex:none}
+    .ck-center .moment p{font-size:12px}
+    .ck-right .controls{padding:14px 16px!important}
+    .ck-right .controls h2{font-size:19px}
+    .ck-right .control-intro{display:none}
+    .ck-right .controls-art{display:none}
+    .ck-right .dial{height:46px!important;margin-top:6px!important}
+    .ck-right .dial-hint{display:none}
+    .ck-right .tools{gap:7px!important;grid-template-columns:repeat(3,1fr)!important}
+    .ck-right .tools .tool strong{font-size:10.5px!important;line-height:1.15;letter-spacing:-.3px}
+    .ck-right .tool small{display:none}
+    .ck-right .tools .tool{min-height:0!important;padding:7px 8px!important;transform:none!important;gap:2px!important}
+    .ck-right .fee-badge{margin-top:3px!important;padding:1px 7px!important;font-size:9.5px!important;white-space:nowrap}
+    .ck-right .tool-art{height:38px!important}
+    .ck-right .tool:first-child .tool-art{height:34px!important}
+    .ck-right .tool small{font-size:9.5px!important;margin:2px 0 5px!important;line-height:1.3}
+    .ck-right .act{margin-top:12px!important;min-height:64px!important;padding:16px!important;
+      position:sticky;bottom:0;z-index:5}
+    .ck-right .state-note{margin-top:8px!important}
+    .ck-left #bandar-rivals,.ck-left #bandar-liquidation{margin:0!important;padding:12px 14px!important}
+    .ck-left #bandar-rivals h2,.ck-left #bandar-liquidation h2{font-size:17px!important;margin:4px 0 8px!important}
+    .ck-left #bandar-rivals-sub{display:none}
+    .ck-left .rv-grid{grid-template-columns:1fr!important;gap:8px!important;margin-top:6px!important}
+    .ck-left .rv-card{padding:9px 11px!important}
+    .ck-left .tape-card{padding:10px 12px!important;gap:10px!important;flex:none}
+    .ck-left .tape-art{width:46px!important}
+    .ck-left .tape-card .hash{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+    .ck-left .cast{grid-template-columns:1fr!important}
+    .ck-left .character{padding:10px!important;min-height:0!important}
+    .ck-left .portrait{width:40px!important;height:40px!important}
+    @media(max-width:1180px){#cockpit{grid-template-columns:250px minmax(0,1fr) 340px}}
+    @media(max-width:1023px){
+      .shell{padding:6px 8px 10px!important}
+      .topbar{flex-wrap:wrap}
+      #cockpit{display:flex;flex-direction:column;height:auto;min-height:0}
+      .ck-col{overflow:visible}
+      .ck-center{order:1}.ck-right{order:2}.ck-left{order:3}
+      .ck-center .chart{max-height:44dvh}
+      .ck-pos{grid-template-columns:1fr 1fr}
+      .ck-pos .substats{display:grid;grid-template-columns:repeat(3,1fr);grid-column:1/-1;gap:8px}
+      .ck-pos .number{font-size:18px!important}
+      body .shell #bandar-room3d{height:168px!important}
+      .ck-right .tools{grid-template-columns:repeat(3,1fr)!important}
+      .ck-right .tool:first-child{grid-column:auto!important}
+      .ck-right .tool-art{height:46px!important}
+      .ck-right .tool small{display:none}
+      .ck-right .act{bottom:8px}
+      .pacing .seconds{font-size:26px!important;min-width:52px}
+      .pacing{gap:8px!important;padding:6px 10px!important}
+      .pacing .actions,.pacing .kind{display:none!important}
+      .round-label{font-size:16px!important}
+      .topbar .chip{display:none!important}
+      .brand .eyebrow{display:none}
+      .topbar .button{font-size:12px;padding:4px 10px!important}
+      .ck-center .chart{height:210px;min-height:0}
+      .ck-right .tool strong{font-size:11px}
+      .ck-right .tool{padding:6px!important}
+      #bandar-flow-label,#bandar-draw-hint{display:none!important}
+      .bandar-draw-btn{min-height:28px!important;padding:3px 10px!important;font-size:11px!important}
+      #bandar-board .board-tile{min-height:40px!important}
+    }
+  </style>
 </head>
 <body>
 
@@ -817,7 +932,7 @@
     </main>
     <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=02968300"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=bfcd6889"></script>
 
   <script>
     (function(){
