@@ -392,6 +392,7 @@
     @media(min-width:760px){.w-modes{grid-template-columns:repeat(3,1fr)}}
     .w-mode{border:3px solid #1b0b33;border-radius:24px;padding:20px;text-align:left;color:#2b1055;
       box-shadow:0 7px 0 #1b0b33,0 18px 34px #0006;transition:transform .15s;width:100%}
+    .w-mode-disabled{opacity:.55;cursor:not-allowed;filter:saturate(.6)}
     .w-mode:hover{transform:translateY(-4px) rotate(-.5deg)}
     .w-mode:nth-child(1){background:linear-gradient(165deg,#d3f9d8,#69db7c)}
     .w-mode:nth-child(2){background:linear-gradient(165deg,#ffd2c2,#ff6b5e)}
@@ -597,12 +598,12 @@
             <p>Monopoly rules: not PnL, bankruptcy. Every round your book is marked at 75% of inventory value (25% haircut) — fall under 100,000 and you are liquidated out. Rival tool pressure congests your exit at full strength. Last bandar standing takes the room.</p>
             <span class="w-mode-cta">ENTER LIQUIDATION →</span>
           </button>
-          <button class="w-mode" type="button" data-w-enter data-w-mode="practice">
+          <button class="w-mode w-mode-disabled" type="button" data-w-mode="practice" disabled aria-disabled="true" title="Practice demo is not live yet">
             <span class="w-live w-soon">Season posting soon</span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
             <p>Solo against the crowd, no ladder at stake. Learn the tape, test tool stacks, find your nerve before ranked counts.</p>
-            <span class="w-mode-cta">ENTER THE ROOM →</span>
+            <span class="w-mode-cta">COMING SOON</span>
           </button>
         </div>
       </section>
@@ -731,7 +732,7 @@
       <div class="intro">
         <div class="eyebrow" id="bandar-season-line">8 rounds × 2 minutes. Private moves. Real consequences.</div>
         <h1>Play the crowd.<br><span>Beat the closing bell.</span></h1>
-        <p class="rule">Start at <strong>200,000</strong>. Profit earns points + a climb. <strong>Finish below 200,000 and you drop.</strong></p>
+        <p class="rule" id="bandar-rule-line">Start at <strong>200,000</strong>. Profit earns points + a climb. <strong>Finish below 200,000 and you drop.</strong></p>
       </div>
     </header>
 
@@ -932,7 +933,7 @@
     </main>
     <footer><span>WORK B · BANDARGAME</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=cc46f48a"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=5112a32a"></script>
 
   <script>
     (function(){
