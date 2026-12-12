@@ -860,6 +860,27 @@
       .ck-right .act{position:sticky!important;bottom:0;z-index:6}
       #bandar-enter-btn{margin-top:0!important;margin-bottom:14px}
     }
+    /* ACT covering tool cards (Qualia/Claude item 6, 2026-12-13):
+       sticky ACT rode over the tool grid while scrolling at every
+       width. ACT now sits in normal flow right after the tools;
+       the grid keeps bottom padding so the last row is never
+       clipped, and the controls panel scrolls to it. */
+    .ck-right .act{position:static!important}
+    .ck-right .tools{padding-bottom:14px}
+    .rv-bot,.lb-bot{display:inline-block;background:#ffd166;color:#5b3a00;
+      border-radius:999px;padding:1px 8px;font-size:10px;font-weight:950;
+      letter-spacing:.6px;vertical-align:middle}
+    #bandar-guest-status{margin:10px 0;padding:12px 16px;border-radius:14px;
+      border:2px solid #ffd166;background:#0d2f42;color:#fff8e6;
+      font-size:13.5px;line-height:1.55}
+    #bandar-guest-status a{color:#ffe066}
+    .proof-rows{display:grid;gap:0;margin:6px 0}
+    .proof-row{display:grid;grid-template-columns:170px 1fr;gap:12px;
+      padding:10px 2px;border-top:1px solid #2e86a855;font-size:13.5px;
+      line-height:1.55;overflow-wrap:anywhere}
+    .proof-row b{color:#ffe9a8}
+    .proof-row code{font-size:11.5px;color:#b6f34d}
+    @media(max-width:640px){.proof-row{grid-template-columns:1fr;gap:2px}}
   </style>
 </head>
 <body>
@@ -896,10 +917,12 @@
             <text x="712" y="120" fill="#a6b6a8" font-size="12" font-weight="700">SEALED →</text>
           </svg>
         </div>
-        <button class="w-cta" type="button" data-w-enter>ENTER THE ROOM →</button>
+        <button class="w-cta" type="button" data-guest-play data-w-enter data-w-mode="practice">▶ MAIN TANPA METAMASK — PLAY PRACTICE, NO WALLET SETUP →</button>
         <button class="w-cta" type="button" data-demo-open
-          style="background:#fff;color:#0d2f42;box-shadow:0 6px 0 #0d2f42;margin-left:10px">🎮 PLAY DEMO — NO WALLET</button>
-        <p class="w-cta-note">Demo: simulated, no wallet. Ranked: Sepolia, mock funds; moves/books encrypted, addresses/action counts/published results public. Each ACT ~15.67M gas in test ETH (~0.0157 ETH at 1 gwei; not a production estimate). Need gas?
+          style="background:#fff;color:#0d2f42;box-shadow:0 6px 0 #0d2f42;margin-left:10px">🎮 PLAY DEMO — SIMULATED</button>
+        <button class="w-cta" type="button" data-w-enter
+          style="background:#fff;color:#0d2f42;box-shadow:0 6px 0 #0d2f42;margin-left:10px">ENTER THE ROOM (OWN WALLET) →</button>
+        <p class="w-cta-note"><strong>No MetaMask?</strong> “Main tanpa MetaMask” creates a temporary wallet inside this browser (key stays on your device, never sent to a server), requests free Sepolia test ETH from our drip, and seats you in Practice — first decision in seconds. Prefer your own wallet? Enter the room and connect Phantom/MetaMask/Rabby as before. Demo: simulated, no wallet. Ranked: Sepolia, mock funds; moves/books encrypted, addresses/action counts/published results public. Each ACT ~15.67M gas in test ETH (~0.0157 ETH at 1 gwei; not a production estimate). Need gas for your own wallet?
         <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener noreferrer">sepoliafaucet.com</a> ·
         <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google Cloud faucet</a> ·
         <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener noreferrer">Alchemy faucet</a>
@@ -909,11 +932,12 @@
         <h2>Start with Practice. Everything else can wait.</h2>
         <ol>
           <li><strong>Practice is the default</strong> (8×30s, no ladder). Live phase/joinability below is read from Sepolia pre-wallet; if Ranked/Liquidation are roster-locked, use Practice or the completed mirror.</li>
-          <li><strong>Sepolia + free test ETH</strong> (~15.67M gas/ACT; bankroll mock): <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener noreferrer">sepoliafaucet.com</a> · <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google Cloud faucet</a> · <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener noreferrer">Alchemy faucet</a>.</li>
-          <li><strong>No wallet?</strong> <a href="#bandar-completed">Completed Practice 9001 mirror</a> below (real finalized standing, pool draw verified) or 🎮 demo.</li>
-          <li><strong>Capacity ≠ price:</strong> tools change exit capacity/heat, never the sealed price. Sells 102% of close; leftover settles 95%.</li>
+          <li><strong>No wallet setup:</strong> tap “Main tanpa MetaMask” — a temporary browser wallet is created on your device, our drip sends it free Sepolia test ETH, and you are seated in Practice automatically. Your own Phantom/MetaMask/Rabby still works via “Enter the room”.</li>
+          <li><strong>Check the fairness yourself:</strong> <a href="#bandar-proof">one-screen proof receipt</a> below — pool commitment, draw transaction, mirror, operator exclusion, and a “try to read a rival's book” button that must be refused.</li>
+          <li><strong>Capacity ≠ price:</strong> tools change exit capacity/heat, never the sealed price. Selling pays a small bonus — you get 102 for every 100 of the closing price; leftover units settle at 95 for every 100.</li>
         </ol>
-        <button class="w-cta" type="button" data-w-enter data-w-mode="practice">★ START PRACTICE — JUDGE ROUTE →</button>
+        <button class="w-cta" type="button" data-guest-play data-w-enter data-w-mode="practice">▶ MAIN TANPA METAMASK — START PRACTICE (JUDGE ROUTE) →</button>
+        <button class="w-cta" type="button" data-w-enter data-w-mode="practice" style="background:#fff;color:#0d2f42;box-shadow:0 6px 0 #0d2f42;margin-left:10px">START PRACTICE WITH MY OWN WALLET →</button>
         <p id="bandar-judge-live" role="status">Reading live phase + joinability from Sepolia (no wallet needed)…</p>
         <button class="w-skip" type="button" id="bandar-judge-refresh">↻ Refresh live status</button>
       </section>
@@ -926,14 +950,14 @@
             <span class="w-live">● Season 11 · <span class="w-live-status" data-live-status="ranked">checking Sepolia…</span></span>
             <img src="assets3d/tool-3.webp" alt="" loading="lazy" decoding="async">
             <h3>Ranked multiplayer</h3>
-            <p>Shared crowd, real rivals; tool pressure congests exits both ways. Points: nonnegative profit; ladder: signed result. Leftover 95%, sells 102%.</p>
+            <p>Shared crowd, real rivals; tool pressure congests exits both ways. Points come from profit only; your ranking score goes up by your profit and down by your loss. Leftover units settle at 95 for every 100; selling pays 102 for every 100 of the closing price.</p>
             <span class="w-mode-cta" data-live-cta="ranked">ENTER RANKED →</span>
           </button>
           <button class="w-mode" type="button" data-w-enter data-w-mode="poolRanked">
             <span class="w-live">● Season 13 · Pool Ranked · <span class="w-live-status" data-live-status="poolRanked">checking Sepolia…</span></span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Pool Ranked — fairness draw</h3>
-            <p>Ranked economy (sells 102%, leftover 95%); tape <strong>drawn on-chain by encrypted FHE randomness</strong> from 8 committed tapes — operator didn't pick it, can't enter. Limit: operator knows candidates, may infer pick as closes reveal, but has no seat to trade it.</p>
+            <p>Ranked economy (selling pays 102 for every 100 of the closing price, leftover settles at 95 for every 100); tape <strong>drawn on-chain by encrypted FHE randomness</strong> from 8 committed tapes — operator didn't pick it, can't enter. Limit: operator knows candidates, may infer pick as closes reveal, but has no seat to trade it.</p>
             <span class="w-mode-cta" data-live-cta="poolRanked">ENTER POOL RANKED →</span>
           </button>
           <button class="w-mode" type="button" data-w-enter data-w-mode="liquidation">
@@ -944,11 +968,11 @@
             <span class="w-mode-cta" data-live-cta="liquidation">ENTER LIQUIDATION →</span>
           </button>
           <button class="w-mode" type="button" data-w-enter data-w-mode="practice" title="On-chain practice — 30-second rounds, join while the room is in SETUP; rooms rotate after each mirror">
-            <span class="w-live">★ Judge route · 30s rounds · wallet required · <span class="w-live-status" data-live-status="practice">checking Sepolia…</span></span>
+            <span class="w-live">★ Judge route · 30s rounds · no wallet setup needed · <span class="w-live-status" data-live-status="practice">checking Sepolia…</span></span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
-            <p><strong>Sepolia wallet required</strong> (free test ETH; 200,000 mock) — no wallet? 🎮 demo. 8×30s, no ladder, seals ~10s after seating. Tape drawn on-chain from 8 operator-known candidates.</p>
-            <span class="w-mode-cta" data-live-cta="practice">★ START PRACTICE (WALLET) →</span>
+            <p><strong>No wallet setup needed</strong> — “Main tanpa MetaMask” makes a temporary browser wallet and drips it free test ETH (200,000 mock bankroll). Own wallet works too. 8×30s, no ranking score at stake, seals ~10s after seating. Tape drawn on-chain from 8 operator-known candidates.</p>
+            <span class="w-mode-cta" data-live-cta="practice">★ START PRACTICE →</span>
           </button>
         </div>
       </section>
@@ -1003,7 +1027,7 @@
           <article class="w-beat">
             <img class="w-art" src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async">
             <h3>The result decides</h3>
-            <p>Round 8 → mirror opens the tape. Ranked points: nonnegative profit; ladder: signed (below 200,000 drops). Liquidation: survival-based points.</p>
+            <p>Round 8 → mirror opens the tape. Ranked points come from profit only; your ranking score goes up by your profit and down by your loss (finish below 200,000 and it drops). Liquidation: survival-based points.</p>
           </article>
         </div>
       </section>
@@ -1030,7 +1054,7 @@
           <article class="w-card">
             <img class="w-card-art" src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>How ranking works</h3>
-            <p>Start 200,000; final balance verified vs opened tape (replay included). Points: nonnegative profit; ladder: signed. Unsold settles 95%, sells 102% — distribute or pay the haircut. Tape: real historical daily closes scaled to 100, returns ×2 clamped ±4%/round, revealed at mirror. Mock balances. Rounds 2m, round-5 nerve 3m.</p>
+            <p>Start 200,000; final balance verified vs opened tape (replay included). Points come from profit only; your ranking score goes up by your profit and down by your loss. Unsold units settle at 95 for every 100, selling pays 102 for every 100 of the closing price — distribute or pay the haircut. Tape: real historical daily closes scaled to 100, returns ×2 clamped ±4%/round, revealed at mirror. Mock balances. Rounds 2m, round-5 nerve 3m.</p>
           </article>
           <article class="w-card">
             <img class="w-card-art" src="assets3d/tool-2.webp" alt="" loading="lazy" decoding="async">
@@ -1043,6 +1067,18 @@
           <div class="w-step"><img src="assets3d/tool-1.webp" alt="" loading="lazy" decoding="async"><div class="w-block"><b>2</b><span>runner-up</span></div></div>
           <div class="w-step"><img src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async"><div class="w-block"><b>1</b><span>season champion</span></div></div>
           <div class="w-step"><img src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async"><div class="w-block"><b>3</b><span>top three</span></div></div>
+        </div>
+      </section>
+
+      <section class="w-section" id="bandar-proof" aria-label="Proof receipt">
+        <div class="eyebrow">🧾 Proof receipt · one screen · read live from Sepolia</div>
+        <h2>Don't trust us. <span>Check the receipt.</span></h2>
+        <p class="w-lede">One completed Practice season (9001), every claim below read from the contract in your browser just now: the 8-tape pool commitment recomputed locally, the draw transaction, the opened mirror, proof the operator holds no seat, the exact trust limits, and links to the full round's transactions.</p>
+        <div class="w-judge" style="margin:0;max-width:none">
+          <button class="w-cta" type="button" id="bandar-proof-load">LOAD PROOF RECEIPT (NO WALLET) →</button>
+          <button class="w-cta" type="button" id="bandar-proof-rival" style="background:#fff;color:#0d2f42;box-shadow:0 6px 0 #0d2f42;margin-left:10px">🔒 TRY TO READ A RIVAL'S BOOK →</button>
+          <div id="bandar-proof-body" role="status" style="margin-top:14px">Tap “Load proof receipt” — no wallet needed. The rival-book test needs any wallet (the temporary no-MetaMask one counts): it attempts a real decryption of another player's book with your wallet and must be refused.</div>
+          <div id="bandar-proof-rival-body" role="status" style="margin-top:10px"></div>
         </div>
       </section>
 
@@ -1096,6 +1132,7 @@
           <button class="button" id="bandar-back-welcome" type="button" title="Back to the welcome page">← Welcome</button>
           <span class="chip network" id="bandar-network">Sepolia</span>
           <span class="chip" id="bandar-wallet-address">Not connected</span>
+          <button class="button" id="bandar-guest-btn" type="button" title="Temporary wallet in this browser + free test ETH drip — no MetaMask needed">▶ Main tanpa MetaMask</button>
           <button class="button" id="bandar-wallet-btn" type="button">Connect wallet ↗</button>
         </div>
       </div>
@@ -1105,6 +1142,7 @@
         <p class="rule" id="bandar-rule-line">Start at <strong>200,000</strong>. Profit earns points + a climb. <strong>Finish below 200,000 and you drop.</strong></p>
       </div>
     </header>
+    <div id="bandar-guest-status" role="status" hidden></div>
 
     <section class="pacing" aria-label="Round clock">
       <div class="between">
@@ -1357,7 +1395,7 @@
     </main>
     <footer><span>BE A WHALE</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=dafa576e"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=9aab60ab"></script>
 
   <script>
     (function(){

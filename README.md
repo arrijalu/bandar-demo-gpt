@@ -12,10 +12,18 @@ historical tape ends.
 
 1. Open the live site — live phase/joinability for every room is read
    from Sepolia on the welcome page, before any wallet connection.
-2. **Practice** is the default route: 8 rounds × 30s, no ladder at
-   stake. Needs a Sepolia wallet + a little free test ETH for gas
-   (~15.67M gas per ACT; the 200,000 bankroll is mock).
-3. No wallet? The 🎮 demo is fully simulated, and the completed
+2. **Practice** is the default route: 8 rounds × 30s, no ranking
+   score at stake. **“Main tanpa MetaMask”** creates a temporary
+   wallet in the browser (key in localStorage only, never sent to a
+   server), requests free Sepolia test ETH from the steward drip
+   (`POST {address}` → `{txHash, amount}`; endpoint configured in
+   `src/guest-config.js`), and auto-seats you. Your own
+   Phantom/MetaMask/Rabby still works via Connect wallet.
+3. The **proof receipt** section reads a completed season live:
+   pool commitment recomputed in-browser, draw tx, mirror, operator
+   exclusion, full-round tx links, trust limits, plus a
+   “try to read a rival's book” decrypt attempt that must be refused.
+   The 🎮 demo is fully simulated, and the completed
    Practice 9001 mirror (finalized standing 195,065 / −4,935, pool
    draw index 7 verified) reads live from chain with no wallet.
    In-room: queue moves and sign together (1 approval on
@@ -39,6 +47,10 @@ historical tape ends.
 - `src/demo.js` — no-wallet simulated game, lazy chunk on tap.
 - `src/seasons.js` — season addresses + shared economy constants.
 - `src/judge-status.js` — pure joinability labelling (unit-tested).
+- `src/guest-config.js` — drip endpoint + Practice bot addresses
+  (steward integration point; bots get a visible 🤖 BOT label).
+- `src/guest-wallet.js` / `src/proof.js` — pure guest-funding and
+  proof-receipt/leaderboard logic (unit-tested).
 - `src/room3d.js` — vendored Three.js stage, separate lazy bundle.
 - `build.mjs` — esbuild code-split into `dist/` (what Pages serves),
   bundle cache-busted by content hash.
