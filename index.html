@@ -882,6 +882,574 @@
     .proof-row code{font-size:11.5px;color:#b6f34d}
     @media(max-width:640px){.proof-row{grid-template-columns:1fr;gap:2px}}
   </style>
+<style id="uiux-b2">
+@media (min-width:1024px) {
+  .shell:has(#cockpit) .edu-banner {
+    padding:3px 12px!important;
+    margin-bottom:4px!important;
+    font-size:11.5px;
+    line-height:15px;
+  }
+
+  #cockpit .ck-center {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+  }
+  #cockpit .ck-pos {
+    order:-1;
+    flex:none;
+    gap:5px;
+    margin:0 0 5px;
+  }
+  #cockpit .ck-pos .stat,
+  #cockpit .ck-pos .substats>div {
+    box-sizing:border-box;
+    min-width:0;
+    min-height:46px!important;
+    padding:5px 6px!important;
+  }
+  #cockpit .ck-center .chart {
+    height:clamp(160px,calc(100dvh - var(--chrome,300px) - 300px),350px)!important;
+    min-height:0!important;
+  }
+
+  #cockpit .ck-right {
+    min-height:0;
+    overflow:auto;
+  }
+  #cockpit .ck-right .controls {
+    box-sizing:border-box;
+    height:auto;
+    min-height:100%;
+    justify-content:flex-start;
+    gap:4px!important;
+    padding:8px 10px!important;
+  }
+  #cockpit .ck-right .controls > * {
+    flex:none;
+    margin-block:0!important;
+  }
+  #cockpit .controls > h2 {
+    font-size:22px;
+    line-height:24px;
+  }
+  #cockpit .controls .dial-top,
+  #cockpit .controls .zones,
+  #cockpit .controls .tools-label {
+    padding-block:0;
+    line-height:16px;
+  }
+  #cockpit #bandar-dial {
+    box-sizing:border-box;
+    height:34px!important;
+    min-height:0;
+    margin-block:0!important;
+  }
+
+  #cockpit .controls > div:has(+ #bandar-enter-btn) {
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:4px!important;
+    margin-block:0!important;
+  }
+  #cockpit .controls > div:has(+ #bandar-enter-btn) button {
+    box-sizing:border-box;
+    min-width:0;
+    min-height:26px;
+    margin:0;
+    padding:3px 1px!important;
+    font-size:11px;
+    line-height:14px;
+    white-space:nowrap;
+  }
+
+  #cockpit .ck-right .tools {
+    flex:none;
+    height:auto;
+    max-height:none;
+    overflow:visible;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-rows:58px;
+    gap:5px!important;
+  }
+  #cockpit .ck-right .tools .tool {
+    display:grid;
+    grid-template-rows:16px auto auto;
+    justify-items:center;
+    align-content:center;
+    gap:1px;
+    box-sizing:border-box;
+    min-width:0;
+    min-height:0;
+    height:100%;
+    padding:2px 3px!important;
+  }
+  #cockpit .ck-right .tool-art {
+    width:auto;
+    height:16px!important;
+    margin:0;
+    object-fit:contain;
+  }
+  #cockpit .tools .tool strong,
+  #cockpit .tools .tool .fee {
+    margin:0;
+    font-size:11px;
+    line-height:12px;
+  }
+  #cockpit #bandar-act-btn {
+    box-sizing:border-box;
+    min-height:48px!important;
+    margin-block:0!important;
+    padding:8px!important;
+  }
+  #cockpit .controls > .state-note {
+    line-height:16px;
+  }
+}
+</style>
+<style id="uiux-b5">
+header > .topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 3px 6px !important;
+}
+header > .topbar > .wallet {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+header > .topbar .chip {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 3px 6px;
+}
+header > .topbar .button {
+  min-height: 32px;
+  padding: 4px 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media (min-width: 1024px) {
+  header > .topbar,
+  header > .topbar > .wallet {
+    flex-wrap: nowrap !important;
+    white-space: nowrap;
+  }
+  header > .topbar > .wallet {
+    width: auto;
+    margin-inline-start: auto;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 640px) {
+  header > .topbar {
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    grid-template-rows: 36px 38px;
+    gap: 4px 0;
+    align-items: stretch;
+    overflow: visible;
+  }
+  header > .topbar > .wallet {
+    display: contents;
+  }
+  header > .topbar > .brand {
+    grid-column: span 6;
+    align-self: center;
+    min-width: 0;
+    gap: 3px;
+  }
+  header > .topbar .brand-icon {
+    width: 20px;
+    height: 22px;
+    flex: 0 0 20px;
+    font-size: 12px;
+  }
+  header > .topbar .brand strong {
+    font-size: 12px;
+    line-height: 1;
+  }
+  header > .topbar .brand .eyebrow {
+    display: none;
+  }
+  header > .topbar .wallet > * {
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    margin: 0 1px;
+  }
+  header > .topbar .mode-switch {
+    grid-column: span 7;
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    padding: 0;
+  }
+  header > .topbar .mode-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  header > .topbar #bandar-mode-select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding-inline: 1px;
+    font-size: 11px;
+  }
+  header > .topbar [data-demo-open]        { grid-column: span 3; }
+  header > .topbar #bandar-howto           { grid-column: span 4; }
+  header > .topbar #bandar-back-welcome    { grid-column: span 4; }
+  header > .topbar #bandar-network         { grid-column: 1 / span 4; }
+  header > .topbar #bandar-wallet-address  { grid-column: span 7; }
+  header > .topbar #bandar-guest-btn       { grid-column: span 7; }
+  header > .topbar #bandar-wallet-btn      { grid-column: span 6; }
+
+  header > .topbar .wallet :is(.button, button, .chip) {
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    height: auto;
+    padding: 1px 2px;
+    font-size: 11px;
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
+  }
+  .w-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+}
+</style>
+<style id="uiux-b2b">
+@media screen and (min-width: 1024px) and (max-height: 800px) {
+  /* Compact the desktop chrome; 53px ACT and 58px tools remain over 50px. */
+  :root {
+    zoom: 0.96;
+  }
+}
+</style>
+<style id="uiux-b3">
+  #bandar-welcome .w-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    row-gap: 0;
+  }
+  #bandar-welcome .b3-tabs,
+  #bandar-welcome .b3-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #bandar-welcome .b3-tabs {
+    justify-content: center;
+    margin: 8px 0;
+  }
+  #bandar-welcome .b3-tabs button {
+    min-height: 44px;
+    padding: 6px 22px;
+    border: 1px solid #a6b6a8;
+    border-radius: 999px;
+    background: #15251b;
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  #bandar-welcome .b3-tabs [aria-selected="true"] {
+    background: #ceef78;
+    color: #15251b;
+    border-color: #ceef78;
+  }
+  #bandar-welcome .b3-tabs button:focus-visible {
+    outline: 3px solid #ffac54;
+    outline-offset: 2px;
+  }
+  #bandar-welcome [role="tabpanel"][hidden] { display: none !important; }
+  #bandar-welcome .w-hero {
+    box-sizing: border-box;
+    min-height: var(--b3-hero-room, 0px);
+    margin: 0;
+    padding: clamp(16px, 5vh, 52px) 8px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: clamp(12px, 2vh, 20px);
+    text-align: center;
+  }
+  #bandar-welcome .w-hero h1 {
+    margin: 0;
+    font-size: clamp(40px, 7vw, 88px);
+    line-height: 1;
+  }
+  #bandar-welcome .b3-pitch {
+    max-width: 43ch;
+    margin: 0;
+    font-size: clamp(17px, 2vw, 24px);
+    line-height: 1.35;
+  }
+  #bandar-welcome .b3-steps {
+    margin: 0;
+    padding-left: 1.8em;
+    text-align: left;
+    list-style: decimal outside;
+    line-height: 1.65;
+  }
+  #bandar-welcome .b3-steps li::marker { font-weight: 900; }
+  #bandar-welcome .w-hero .w-cta {
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0;
+    white-space: normal;
+  }
+  @media (max-width: 600px) {
+    #bandar-welcome .w-shell { padding: 12px; }
+    #bandar-welcome .edu-banner { margin: 0 0 8px; line-height: 1.35; }
+    #bandar-welcome .w-top { margin: 0; gap: 8px; }
+    #bandar-welcome .w-hero { padding-top: 16px; gap: 12px; }
+  }
+</style>
+<style id="uiux-b6">
+  .board-tile .tile-r,
+  .board-tile .tile-v {
+    color: #001020 !important;
+  }
+
+  .board-tile.long.now {
+    outline: 6px double #302000;
+    outline-offset: -6px;
+  }
+</style>
+<!-- Insert immediately before <style id="uiux-b8">
+  .act:not(:disabled), .board-tile.now { animation: none; }
+  .board-tile.now { outline: 2px solid currentColor; outline-offset: -2px; }
+  .board-tile.glow { animation: tileGlow 360ms ease-out 1; }
+  #bandar-token { transition: left 360ms ease-out; }
+  .hop { animation: tokenHop 300ms ease-out 1; }
+  [data-b8-flip] { transition: transform 360ms ease-out !important; }
+  [data-b8-notice] { animation: none !important; transition: none !important; }
+
+  html[data-motion="off"] *,
+  html[data-motion="off"] *::before,
+  html[data-motion="off"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+</style>
+<style id="uiux-b9">
+  #b9-clip figure { width: 100%; max-width: 960px; margin: 0; }
+  #b9-clip .b9-frame { position: relative; aspect-ratio: 16 / 9; background: #151515; }
+  #b9-clip img, #b9-clip video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  }
+  #b9-clip .b9-play {
+    position: absolute; bottom: .75rem; left: .75rem;
+    padding: .65rem 1rem; background: #151515; color: white;
+  }
+  #b9-clip figcaption { margin-top: .5rem; }
+  #b9-clip [hidden] { display: none !important; }
+</style>
+<style id="uiux-b1">
+  [data-b1-strip]{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:4px 12px;margin:0 0 6px;border:2px solid #0d2f42;border-radius:14px;
+    background:linear-gradient(165deg,#1f6484,#14425c);color:#eaf6fb;font-size:12.5px}
+  [data-b1-strip] p{margin:0;font-weight:750}
+  [data-b1-strip] button{min-height:28px;padding:3px 12px;border-radius:999px;
+    border:2px solid #072233;background:#ffd166;color:#5a3806;font-weight:950;cursor:pointer}
+  [data-b1-strip] small{opacity:.85}
+  [data-b1-strip][hidden]{display:none !important}
+</style>
+<style id="uiux-b10">
+#bandar-room3d .room3d-tag:not(.credit):not(.r) {
+  inset: auto auto 8px 8px !important;
+  max-width: calc(100% - 100px);
+  box-sizing: border-box;
+  white-space: normal;
+  text-wrap: balance;
+  font-size: 10px !important;
+  line-height: 1.2;
+  pointer-events: none;
+}
+#bandar-room3d .room3d-tag.r {
+  display: none !important;
+}
+#bandar-room3d .room3d-tag.credit {
+  inset: auto 8px 8px auto !important;
+  width: max-content;
+  padding: 3px 5px;
+  background: #181613e6;
+  color: #fff;
+  font-size: 10px !important;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  opacity: 1 !important;
+  pointer-events: none;
+}
+#bandar-room3d button.room3d-picker {
+  inset: 8px auto auto 8px !important;
+  min-height: 32px;
+}
+</style>
+</head>. -->
+<style id="uiux-b7">
+/* Scope to cockpit placement; do not restyle the standalone rivals panel. */
+:has(> #bandar-rivals.b7-unused) { /* intentionally empty */ }
+.ck-center:has(> #bandar-rivals) {
+  min-inline-size: 0;
+}
+.ck-center > #bandar-rivals {
+  order: 0;
+  flex: none;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 6px;
+}
+.ck-center > #bandar-rivals :is(.eyebrow, #bandar-rivals-sub) {
+  display: none;
+}
+.ck-center > #bandar-rivals h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  line-height: 18px;
+}
+.ck-center > #bandar-rivals #bandar-rivals-grid {
+  display: grid;
+  grid-template-columns: none !important;
+  grid-template-rows: auto;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 16px) / 5);
+  gap: 4px;
+  overflow-x: auto;
+}
+.ck-center #bandar-rivals-grid > * {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: 4px;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.ck-center #bandar-rivals-grid .rv-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+}
+.ck-center #bandar-rivals-grid .rv-buckets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+}
+.ck-center #bandar-rivals-grid .rv-buckets > * {
+  min-inline-size: 0;
+  padding-inline: 0;
+  text-align: center;
+}
+.ck-center #bandar-rivals-grid .rv-pen {
+  margin-block: 2px 0;
+}
+@media (max-width: 600px) {
+  .ck-center > #bandar-rivals #bandar-rivals-grid {
+    grid-auto-columns: min(156px, 85%);
+    scroll-snap-type: x proximity;
+  }
+  .ck-center #bandar-rivals-grid > * {
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 640px) {
+  #cockpit .ck-center > #bandar-rivals { order: 8; }
+}
+</style>
+<style id="uiux-b8">
+  .act:not(:disabled), .board-tile.now { animation: none; }
+  .board-tile.now { outline: 2px solid currentColor; outline-offset: -2px; }
+  .board-tile.glow { animation: tileGlow 360ms ease-out 1; }
+  #bandar-token { transition: left 360ms ease-out; }
+  .hop { animation: tokenHop 300ms ease-out 1; }
+  [data-b8-flip] { transition: transform 360ms ease-out !important; }
+  [data-b8-notice] { animation: none !important; transition: none !important; }
+
+  html[data-motion="off"] *,
+  html[data-motion="off"] *::before,
+  html[data-motion="off"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+</style>
+<style id="uiux-b9">
+  #b9-clip figure { width: 100%; max-width: 960px; margin: 0; }
+  #b9-clip .b9-frame { position: relative; aspect-ratio: 16 / 9; background: #151515; }
+  #b9-clip img, #b9-clip video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  }
+  #b9-clip .b9-play {
+    position: absolute; bottom: .75rem; left: .75rem;
+    padding: .65rem 1rem; background: #151515; color: white;
+  }
+  #b9-clip figcaption { margin-top: .5rem; }
+  #b9-clip [hidden] { display: none !important; }
+</style>
+<style id="uiux-b1">
+  [data-b1-strip]{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:4px 12px;margin:0 0 6px;border:2px solid #0d2f42;border-radius:14px;
+    background:linear-gradient(165deg,#1f6484,#14425c);color:#eaf6fb;font-size:12.5px}
+  [data-b1-strip] p{margin:0;font-weight:750}
+  [data-b1-strip] button{min-height:28px;padding:3px 12px;border-radius:999px;
+    border:2px solid #072233;background:#ffd166;color:#5a3806;font-weight:950;cursor:pointer}
+  [data-b1-strip] small{opacity:.85}
+  [data-b1-strip][hidden]{display:none !important}
+</style>
+<style id="uiux-b10">
+#bandar-room3d .room3d-tag:not(.credit):not(.r) {
+  inset: auto auto 8px 8px !important;
+  max-width: calc(100% - 100px);
+  box-sizing: border-box;
+  white-space: normal;
+  text-wrap: balance;
+  font-size: 10px !important;
+  line-height: 1.2;
+  pointer-events: none;
+}
+#bandar-room3d .room3d-tag.r {
+  display: none !important;
+}
+#bandar-room3d .room3d-tag.credit {
+  inset: auto 8px 8px auto !important;
+  width: max-content;
+  padding: 3px 5px;
+  background: #181613e6;
+  color: #fff;
+  font-size: 10px !important;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  opacity: 1 !important;
+  pointer-events: none;
+}
+#bandar-room3d button.room3d-picker {
+  inset: 8px auto auto 8px !important;
+  min-height: 32px;
+}
+</style>
 </head>
 <body>
 
@@ -893,46 +1461,62 @@
         <button class="w-skip" type="button" data-w-enter>Skip — straight to the room →</button>
       </div>
 
+      <div class="b3-tabs" role="tablist" aria-label="Welcome sections">
+        <button type="button" id="b3-play-tab" role="tab"
+          aria-selected="true" aria-controls="b3-play">Play</button>
+        <button type="button" id="b3-proof-tab" role="tab"
+          aria-selected="false" aria-controls="b3-proof" tabindex="-1">Proof</button>
+      </div>
+
       <section class="w-hero">
-        <span class="w-badge">Season live · Ethereum Sepolia</span>
-        <h1 id="w-title">Welcome to<br><span class="w-name" data-game-name>Be a Whale</span></h1>
-        <p class="w-hook">You've always been retail. <span>Now be the whale.</span></p>
-        <p class="w-sub" style="font-weight:850;color:#ffe066"><strong>Objective:</strong> Build a hidden position, buy exit capacity, and outlast rivals before the sealed historical tape ends.</p>
-        <p class="w-sub">You are the whale for 8 rounds against a sealed real tape. Build hidden, exit into retail, finish above 200,000.</p>
-        <div class="w-cast" aria-hidden="true">
-          <figure><img src="assets3d/tool-3.webp" alt="" loading="eager" decoding="async"><figcaption>buzzer army</figcaption></figure>
-          <figure><img src="assets3d/tool-1.webp" alt="" loading="eager" decoding="async"><figcaption>KOL rental</figcaption></figure>
-          <figure class="w-hero-bandar"><img src="assets3d/tool-0.webp" alt="" loading="eager" decoding="async"><figcaption>YOU · THE WHALE</figcaption></figure>
-          <figure><img src="assets3d/tool-6.webp" alt="" loading="eager" decoding="async"><figcaption>market theatre</figcaption></figure>
-          <figure><img src="assets3d/tool-2.webp" alt="" loading="eager" decoding="async"><figcaption>promo blast</figcaption></figure>
+        <h1 id="w-title"><span class="w-name" data-game-name>Be a Whale</span></h1>
+        <p class="b3-pitch">Trade a sealed historical market for eight rounds and finish above 200,000 in play money.</p>
+        <ol class="b3-steps">
+          <li>Build a hidden position.</li>
+          <li>Buy capacity to sell.</li>
+          <li>Exit before the tape ends.</li>
+        </ol>
+        <button class="w-cta" type="button" data-guest-play data-w-enter
+          data-w-mode="practice">Play Practice as a guest</button>
+      </section>
+<section id="b9-clip" aria-labelledby="b9-title">
+  <h2 id="b9-title">Practice gameplay</h2>
+  <figure>
+    <div class="b9-frame">
+      <img src="assets3d/clip-15s-poster.webp" loading="lazy"
+           width="960" height="540" alt="">
+      <a class="b9-play" href="assets3d/clip-15s.mp4">Play 15-second clip</a>
+      <video hidden controls muted playsinline preload="none"
+             width="960" height="540" aria-labelledby="b9-title"
+             aria-describedby="b9-caption"></video>
+    </div>
+    <figcaption id="b9-caption">Real gameplay: the stack, ACT, and rivals. No audio.</figcaption>
+    <p hidden role="status">The clip could not play here.
+      <a href="assets3d/clip-15s.mp4">Open the MP4</a>
+    </p>
+  </figure>
+</section>
+
+      <section class="w-section" aria-label="Other ways to play">
+        <h2>Other ways to play</h2>
+        <div class="b3-options">
+          <button class="w-skip" type="button" data-demo-open>Play simulated demo</button>
+          <button class="w-skip" type="button" data-w-enter>Enter with my wallet</button>
         </div>
-        <div class="w-chart" aria-hidden="true">
-          <svg viewBox="0 0 860 210">
-            <g stroke="#304036" stroke-dasharray="3 6"><path d="M10 40H850M10 105H850M10 170H850"/></g>
-            <path class="w-area" d="M10 150 L110 138 L200 146 L290 118 L380 128 L470 92 L560 104 L640 66 L640 195 L10 195 Z"/>
-            <path class="w-line" d="M10 150 L110 138 L200 146 L290 118 L380 128 L470 92 L560 104 L640 66"/>
-            <path class="w-sealed" d="M640 66 L720 84 L790 52 L850 70"/>
-            <circle class="w-dot" cx="640" cy="66" r="7"/>
-            <text x="618" y="42" fill="#ceef78" font-size="13" font-weight="800">YOU ARE HERE</text>
-            <text x="712" y="120" fill="#a6b6a8" font-size="12" font-weight="700">SEALED →</text>
-          </svg>
-        </div>
-        <button class="w-cta" type="button" data-guest-play data-w-enter data-w-mode="practice">▶ MAIN TANPA METAMASK — PLAY PRACTICE, NO WALLET SETUP →</button>
-        <button class="w-cta" type="button" data-demo-open
-          style="background:#fff;color:#0d2f42;box-shadow:0 6px 0 #0d2f42;margin-left:10px">🎮 PLAY DEMO — SIMULATED</button>
-        <button class="w-cta" type="button" data-w-enter
-          style="background:#fff;color:#0d2f42;box-shadow:0 6px 0 #0d2f42;margin-left:10px">ENTER THE ROOM (OWN WALLET) →</button>
-        <p class="w-cta-note"><strong>No MetaMask?</strong> “Main tanpa MetaMask” creates a temporary wallet inside this browser (key stays on your device, never sent to a server), requests free Sepolia test ETH from our drip, and seats you in Practice — first decision in seconds. Prefer your own wallet? Enter the room and connect Phantom/MetaMask/Rabby as before. Demo: simulated, no wallet. Ranked: Sepolia, mock funds; moves/books encrypted, addresses/action counts/published results public. Each ACT uses up to ~14.7M gas observed on Sepolia (15.9M limit, under the EIP-7825 cap) in test ETH (~0.0147 ETH at 1 gwei; not a production estimate). Need gas for your own wallet?
-        <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener noreferrer">sepoliafaucet.com</a> ·
-        <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google Cloud faucet</a> ·
-        <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener noreferrer">Alchemy faucet</a>
-        — claim, wait ~1 minute, connect.</p>
+        <p>Demo needs no wallet. Guest Practice creates a temporary wallet in this browser and requests free Sepolia test ETH. The key stays on this device.</p>
+        <p>Ranked uses mock funds on Sepolia. Moves and books are encrypted; addresses, action counts, and published results are public. An ACT has used up to about 14.7M gas in testing (about 0.0147 test ETH at 1 gwei), with a 15.9M gas limit.</p>
+        <p>Need test ETH for your own wallet?
+          <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener noreferrer">Sepolia faucet</a> ·
+          <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer">Google Cloud faucet</a> ·
+          <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener noreferrer">Alchemy faucet</a>
+        </p>
+      </section>
       <section class="w-judge" id="bandar-judge-quickstart" aria-label="Judge quickstart">
         <div class="eyebrow">⚖️ Judge quickstart — 5 minutes</div>
         <h2>Start with Practice. Everything else can wait.</h2>
         <ol>
           <li><strong>Practice is the default</strong> (8×30s, no ladder). Live phase/joinability below is read from Sepolia pre-wallet; if Ranked/Liquidation are roster-locked, use Practice or the completed mirror.</li>
-          <li><strong>No wallet setup:</strong> tap “Main tanpa MetaMask” — a temporary browser wallet is created on your device, our drip sends it free Sepolia test ETH, and you are seated in Practice automatically. Your own Phantom/MetaMask/Rabby still works via “Enter the room”.</li>
+          <li><strong>No wallet setup:</strong> tap “Play as guest” — a temporary browser wallet is created on your device, our drip sends it free Sepolia test ETH, and you are seated in Practice automatically. Your own Phantom/MetaMask/Rabby still works via “Enter the room”.</li>
           <li><strong>Check the fairness yourself:</strong> <a href="#bandar-proof">one-screen proof receipt</a> below — pool commitment, draw transaction, mirror, operator exclusion, and a “try to read a rival's book” button that must be refused.</li>
           <li><strong>Capacity ≠ price:</strong> tools change exit capacity/heat, never the sealed price. Selling pays a small bonus — you get 102 for every 100 of the closing price; leftover units settle at 95 for every 100.</li>
         </ol>
@@ -971,7 +1555,7 @@
             <span class="w-live">★ Judge route · 30s rounds · no wallet setup needed · <span class="w-live-status" data-live-status="practice">checking Sepolia…</span></span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
-            <p><strong>No wallet setup needed</strong> — “Main tanpa MetaMask” makes a temporary browser wallet and drips it free test ETH (200,000 mock bankroll). Own wallet works too. 8×30s, no ranking score at stake, seals ~10s after seating. Tape drawn on-chain from 8 operator-known candidates.</p>
+            <p><strong>No wallet setup needed</strong> — “Play as guest” makes a temporary browser wallet and drips it free test ETH (200,000 mock bankroll). Own wallet works too. 8×30s, no ranking score at stake, seals ~10s after seating. Tape drawn on-chain from 8 operator-known candidates.</p>
             <span class="w-mode-cta" data-live-cta="practice">★ START PRACTICE →</span>
           </button>
         </div>
@@ -1073,7 +1657,7 @@
       <section class="w-section" id="bandar-proof" aria-label="Proof receipt">
         <div class="eyebrow">🧾 Proof receipt · one screen · read live from Sepolia</div>
         <h2>Don't trust us. <span>Check the receipt.</span></h2>
-        <p class="w-lede">One completed Practice season (9001), every claim below read from the contract in your browser just now: the 8-tape pool commitment recomputed locally, the draw transaction, the opened mirror, proof the operator holds no seat, the exact trust limits, and links to the full round's transactions.</p>
+        <p class="w-lede">One completed Practice season (9001 — a historical proof run, not the live room), every claim below read from the contract in your browser just now: the 8-tape pool commitment recomputed locally, the draw transaction, the opened mirror, proof the operator holds no seat, the exact trust limits, and links to the full round's transactions.</p>
         <div class="w-judge" style="margin:0;max-width:none">
           <button class="w-cta" type="button" id="bandar-proof-load">LOAD PROOF RECEIPT (NO WALLET) →</button>
           <button class="w-cta" type="button" id="bandar-proof-rival" style="background:#fff;color:#0d2f42;box-shadow:0 6px 0 #0d2f42;margin-left:10px">🔒 TRY TO READ A RIVAL'S BOOK →</button>
@@ -1085,7 +1669,7 @@
       <section class="w-section" id="bandar-completed" aria-label="Completed season mirror">
         <div class="eyebrow">🏁 Completed replay · no wallet</div>
         <h2>Practice 9001 already finished. <span>Inspect its mirror.</span></h2>
-        <p class="w-lede">A real completed season: tape drawn on-chain from 8 committed candidates, played 8 rounds, mirror opened, standing finalized (−4,935 — a real loss, not a staged win). Live from contract, no wallet.</p>
+        <p class="w-lede">A real completed season (historical — the live Practice room rotates via its registry): tape drawn on-chain from 8 committed candidates, played 8 rounds, mirror opened, standing finalized (−4,935 — a real loss, not a staged win). Live from contract, no wallet.</p>
         <div class="w-judge" style="margin:0">
           <button class="w-cta" type="button" id="bandar-completed-load">LOAD COMPLETED MIRROR (NO WALLET) →</button>
           <div id="bandar-completed-body" role="status" style="margin-top:14px">Practice season 9001 · contract <a href="https://sepolia.etherscan.io/address/0x55B90Bcc62f1454fB3dE69D2892138489131A0D9" target="_blank" rel="noopener noreferrer">0x55B90Bcc62f1454fB3dE69D2892138489131A0D9</a> — tap to read its mirror, pool draw and finalized standing from Sepolia.</div>
@@ -1099,8 +1683,8 @@
           <p><strong>Tape.</strong> S11/S12: operator-known, committed pre-play. S13/Practice: encrypted draw from 8 operator-known candidates; operator didn't pick, can't enter, may infer as closes reveal. Commitment = integrity, not operator secrecy.</p>
           <p><strong>Steward</strong> drives closes/disclosures, can delay/stall; can't substitute closes, read books, or play for rewards. Not “fully decentralized / trustless / fair randomness”.</p>
           <p><strong>Privacy.</strong> Payloads/books encrypted; addresses, action counts, published results public. Owners decrypt their own book.</p>
-          <p><strong>Tests.</strong> Public repo 63 passing / 1 pending / 0 failing (security spec 12/0; the 1 pending is counterfactual front-run replay, designed not built). GitHub Actions runs the suite on every push.</p>
-          <p><strong>Verify:</strong> contracts + tests <a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener noreferrer">github.com/arrijalu/be-a-whale</a> (<code>npm install &amp;&amp; npm test</code>) · frontend <a href="https://github.com/arrijalu/bandar-demo-gpt" target="_blank" rel="noopener noreferrer">github.com/arrijalu/bandar-demo-gpt</a> · All five live contracts are source-verified on Etherscan + Sourcify: S13 Pool Ranked <a href="https://sepolia.etherscan.io/address/0xe2135a6850dDa422888059d12761428F9495F3ee#code" target="_blank" rel="noopener noreferrer">0xe213…F3ee</a> · S11 <a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952#code" target="_blank" rel="noopener noreferrer">0xdb34…3952</a> · S12 <a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F#code" target="_blank" rel="noopener noreferrer">0xBbD7…bd5F</a> · Practice 9002 (rotates; registry is source) <a href="https://sepolia.etherscan.io/address/0x4F83744F7eE196E31B975dE3a0df5018515bEA63#code" target="_blank" rel="noopener noreferrer">0x4F83…EA63</a> · Registry <a href="https://sepolia.etherscan.io/address/0xB402815CFB4cFBde80541f03Ad01FE00E879717b#code" target="_blank" rel="noopener noreferrer">0xB402…717b</a> (Sourcify links + 8 candidate-tape hashes per pool season in the repo README).</p>
+          <p><strong>Tests.</strong> Public repo 63 passing / 13 pending / 0 failing at the 13 Dec integration check. GitHub Actions runs the suite on every push.</p>
+          <p><strong>Verify:</strong> contracts + tests <a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener noreferrer">github.com/arrijalu/be-a-whale</a> (<code>npm install &amp;&amp; npm test</code>) · frontend <a href="https://github.com/arrijalu/bandar-demo-gpt" target="_blank" rel="noopener noreferrer">github.com/arrijalu/bandar-demo-gpt</a> · Ranked/liquidation contracts are source-verified on Etherscan + Sourcify: S13 Pool Ranked <a href="https://sepolia.etherscan.io/address/0xe2135a6850dDa422888059d12761428F9495F3ee#code" target="_blank" rel="noopener noreferrer">0xe213…F3ee</a> · S11 <a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952#code" target="_blank" rel="noopener noreferrer">0xdb34…3952</a> · S12 <a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F#code" target="_blank" rel="noopener noreferrer">0xBbD7…bd5F</a>. Practice rotates to a fresh contract each season — the live address is whatever the registry <a href="https://sepolia.etherscan.io/address/0xB402815CFB4cFBde80541f03Ad01FE00E879717b" target="_blank" rel="noopener noreferrer">0xB402…717b</a> points at right now (read it there; a hard-coded practice address here would go stale), and the current practice contract is not claimed Etherscan-verified. Each ACT carries a 15.9M gas limit (up to ~14.7M observed, under the EIP-7825 cap). (Sourcify links + 8 candidate-tape hashes per pool season in the repo README).</p>
         </div>
       </section>
 
@@ -1132,7 +1716,7 @@
           <button class="button" id="bandar-back-welcome" type="button" title="Back to the welcome page">← Welcome</button>
           <span class="chip network" id="bandar-network">Sepolia</span>
           <span class="chip" id="bandar-wallet-address">Not connected</span>
-          <button class="button" id="bandar-guest-btn" type="button" title="Temporary wallet in this browser + free test ETH drip — no MetaMask needed">▶ Main tanpa MetaMask</button>
+          <button class="button" id="bandar-guest-btn" type="button" title="Temporary wallet in this browser + free test ETH drip — no MetaMask needed">▶ Play as guest</button>
           <button class="button" id="bandar-wallet-btn" type="button">Connect wallet ↗</button>
         </div>
       </div>
@@ -1163,13 +1747,13 @@
           <section class="panel" aria-label="Market and portfolio">
             <div class="section-head"><h2>Your seat at the market</h2><span class="eyebrow">Encrypted actions</span></div>
             <div class="stats">
-              <div class="stat primary"><img class="stat-art" src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Cash balance</span><div class="number" id="bandar-cash">200,000</div></div>
-              <div class="stat"><img class="stat-art" src="assets3d/tool-3.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Inventory / units</span><div class="number" id="bandar-inventory">0</div></div>
+              <div class="stat primary"><img class="stat-art" src="assets3d/tool-0.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Cash balance</span><div class="number" id="bandar-cash">…</div></div>
+              <div class="stat"><img class="stat-art" src="assets3d/tool-3.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Inventory / units</span><div class="number" id="bandar-inventory">…</div></div>
             </div>
             <div class="substats">
-              <div><img class="stat-art" src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Mark / quote</span><div class="number" id="bandar-mark">100</div></div>
-              <div><img class="stat-art" src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Heat</span><div class="number" id="bandar-heat">—</div></div>
-              <div><img class="stat-art" src="assets3d/tool-1.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Retail capacity · your exit</span><div class="number" id="bandar-crowd">—</div></div>
+              <div><img class="stat-art" src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Mark / quote</span><div class="number" id="bandar-mark">…</div></div>
+              <div><img class="stat-art" src="assets3d/tool-6.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Heat</span><div class="number" id="bandar-heat">…</div></div>
+              <div><img class="stat-art" src="assets3d/tool-1.webp" alt="" loading="lazy" decoding="async"><span class="stat-label">Exit capacity</span><div class="number" id="bandar-crowd">…</div></div>
             </div>
             <div class="chart-wrap">
               <svg class="chart" id="bandar-chart" viewBox="0 0 520 200" role="img" aria-labelledby="bandar-chart-title bandar-chart-desc">
@@ -1279,6 +1863,7 @@
             <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener noreferrer">Alchemy faucet</a>
             — or <button type="button" data-demo-open style="background:none;border:0;color:inherit;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer;padding:0">play the demo, no wallet</button>.</p>
           <p class="fine" style="text-align:center;margin:10px 0 0">Your move is encrypted on Zama FHEVM. Tools raise retail capacity (exit liquidity) — they never move the on-chain price.</p>
+                  <button type="button" id="b8-animations" aria-pressed="false">Animations</button>
         </section>
       </div>
 
@@ -1395,7 +1980,7 @@
     </main>
     <footer><span>BE A WHALE</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=5b6b4e0f"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=aed141a4"></script>
 
   <script>
     (function(){
@@ -1438,5 +2023,156 @@
       document.addEventListener("keydown", function(e){ if(e.key === "Escape" && w.style.display !== "none" && !w.classList.contains("leaving")) enter(); });
     })();
   </script>
+<script>
+(() => {
+  const welcome = document.getElementById("bandar-welcome");
+  const shell = welcome.querySelector(".w-shell");
+  const bar = shell.querySelector(".b3-tabs");
+  const tabs = Array.from(bar.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(tab => {
+    const panel = document.createElement("div");
+    panel.id = tab.getAttribute("aria-controls");
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+    return panel;
+  });
+  const [play, proof] = panels;
+  for (const node of Array.from(shell.children)) {
+    if (node === bar || node.matches(".edu-banner, .w-top")) continue;
+    const isProof = node.matches("#bandar-proof, #bandar-completed, #bandar-trust");
+    (isProof ? proof : play).append(node);
+  }
+  bar.after(play, proof);
+
+  function sizeHero() {
+    if (play.hidden || !welcome.clientHeight) return;
+    const top = play.getBoundingClientRect().top - welcome.getBoundingClientRect().top
+      - welcome.clientTop + welcome.scrollTop;
+    play.style.setProperty("--b3-hero-room", Math.max(0, Math.ceil(welcome.clientHeight - top)) + "px");
+  }
+
+  function select(index) {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
+    });
+    sizeHero();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", event => {
+      let next;
+      switch (event.key) {
+        case "ArrowLeft":
+        case "ArrowRight": next = 1 - i; break;
+        case "Home": next = 0; break;
+        case "End": next = 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+
+  select(0);
+  const observer = new ResizeObserver(sizeHero);
+  for (const node of [welcome, shell.querySelector(".edu-banner"), shell.querySelector(".w-top"), bar]) {
+    observer.observe(node);
+  }
+})();
+</script>
+<script>
+(() => {
+  const key = "b8.animations";
+  const system = matchMedia("(prefers-reduced-motion: reduce)");
+  const button = document.getElementById("b8-animations");
+  let enabled = true;
+  try { enabled = localStorage.getItem(key) !== "off"; } catch {}
+
+  function sync() {
+    const on = enabled && !system.matches;
+    document.documentElement.dataset.motion = on ? "on" : "off";
+    button.setAttribute("aria-pressed", String(on));
+    button.disabled = system.matches;
+    button.textContent = system.matches ? "Animations (off by system)" : "Animations";
+    if (!on) {
+      document.querySelectorAll("[data-b8-particle]").forEach(node => node.remove());
+    }
+  }
+
+  button.addEventListener("click", () => {
+    enabled = !enabled;
+    try { localStorage.setItem(key, enabled ? "on" : "off"); } catch {}
+    sync();
+  });
+  system.addEventListener("change", sync);
+  sync();
+})();
+</script>
+<script>
+(() => {
+  const clip = document.getElementById('b9-clip');
+  const frame = clip.querySelector('.b9-frame');
+  const play = clip.querySelector('.b9-play');
+  const video = clip.querySelector('video');
+  const status = clip.querySelector('[role="status"]');
+
+  function failed() {
+    video.pause();
+    video.hidden = true;
+    play.hidden = true;
+    status.hidden = false;
+  }
+
+  play.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    video.src = play.href;
+    video.hidden = false;
+    play.hidden = true;
+    video.focus();
+    video.play().catch(error => {
+      if (error.name !== 'AbortError') failed();
+    });
+  });
+  video.addEventListener('error', failed);
+
+  function pauseIfHidden() {
+    const r = frame.getBoundingClientRect();
+    if (document.hidden || !r.width || !r.height ||
+        r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth ||
+        clip.closest('[hidden], [inert], [aria-hidden="true"]') ||
+        getComputedStyle(frame).visibility !== 'visible') video.pause();
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+    }, { threshold: 0 }).observe(frame);
+  } else {
+    window.addEventListener('scroll', pauseIfHidden, { passive: true, capture: true });
+    window.addEventListener('resize', pauseIfHidden);
+  }
+  document.addEventListener('visibilitychange', pauseIfHidden);
+  video.addEventListener('play', pauseIfHidden);
+
+  function watchPanel() {
+    const observer = new MutationObserver(pauseIfHidden);
+    for (let el = clip; el; el = el.parentElement) {
+      observer.observe(el, { attributes: true });
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', watchPanel, { once: true });
+  } else {
+    watchPanel();
+  }
+})();
+</script>
 </body>
 </html>
