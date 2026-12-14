@@ -1521,7 +1521,7 @@ header > .topbar .button {
         <div class="eyebrow">⚖️ Judge quickstart — 5 minutes</div>
         <h2>Start with Practice. Everything else can wait.</h2>
         <ol>
-          <li><strong>Practice is the default</strong> (8×30s, no ladder). Live phase/joinability below is read from Sepolia pre-wallet; if Ranked/Liquidation are roster-locked, use Practice or the completed mirror.</li>
+          <li><strong>Practice is the default</strong> (8×60s, no ladder). Live phase/joinability below is read from Sepolia pre-wallet; if Ranked/Liquidation are roster-locked, use Practice or the completed mirror.</li>
           <li><strong>No wallet setup:</strong> tap “Play as guest” — a temporary browser wallet is created on your device, our drip sends it free Sepolia test ETH, and you are seated in Practice automatically. Your own Phantom/MetaMask/Rabby still works via “Enter the room”.</li>
           <li><strong>Check the fairness yourself:</strong> <a href="#bandar-proof">one-screen proof receipt</a> below — pool commitment, draw transaction, mirror, operator exclusion, and a “try to read a rival's book” button that must be refused.</li>
           <li><strong>Capacity ≠ price:</strong> tools change exit capacity/heat, never the sealed price. Selling pays a small bonus — you get 102 for every 100 of the closing price; leftover units settle at 95 for every 100.</li>
@@ -1557,11 +1557,11 @@ header > .topbar .button {
             <p>Bankruptcy, not PnL: book marked at 95% of inventory each round; under 100,000 = liquidated. Points: survival + survivor bonus + capped profit share. Last bandar standing wins.</p>
             <span class="w-mode-cta" data-live-cta="liquidation">ENTER LIQUIDATION →</span>
           </button>
-          <button class="w-mode" type="button" data-w-enter data-w-mode="practice" title="On-chain practice — 30-second rounds, join while the room is in SETUP; rooms rotate after each mirror">
-            <span class="w-live">★ Judge route · 30s rounds · no wallet setup needed · <span class="w-live-status" data-live-status="practice">checking Sepolia…</span></span>
+          <button class="w-mode" type="button" data-w-enter data-w-mode="practice" title="On-chain practice — 60-second rounds, join while the room is in SETUP; rooms rotate after each mirror">
+            <span class="w-live">★ Judge route · 60s rounds · no wallet setup needed · <span class="w-live-status" data-live-status="practice">checking Sepolia…</span></span>
             <img src="assets3d/tool-5.webp" alt="" loading="lazy" decoding="async">
             <h3>Practice</h3>
-            <p><strong>No wallet setup needed</strong> — “Play as guest” makes a temporary browser wallet and drips it free test ETH (200,000 mock bankroll). Own wallet works too. 8×30s, no ranking score at stake; after you sit, bots seat, the room seals and round 1 opens — allow about 90 seconds; Sepolia confirmations can take longer. Tape drawn on-chain from 8 operator-known candidates.</p>
+            <p><strong>No wallet setup needed</strong> — “Play as guest” makes a temporary browser wallet and drips it free test ETH (200,000 mock bankroll). Own wallet works too. 8×60s, no ranking score at stake; after you sit, bots seat, the room seals and round 1 opens — allow about 90 seconds; Sepolia confirmations can take longer. Tape drawn on-chain from 8 operator-known candidates.</p>
             <span class="w-mode-cta" data-live-cta="practice">★ START PRACTICE →</span>
           </button>
         </div>
@@ -1569,7 +1569,7 @@ header > .topbar .button {
 
         <div class="w-stats">
           <div class="w-stat"><b>9</b><span>Sealed closes</span></div>
-          <div class="w-stat"><b>8 rounds</b><span>Ranked 2m · Practice 30s</span></div>
+          <div class="w-stat"><b>8 rounds</b><span>Ranked 2m · Practice 60s</span></div>
           <div class="w-stat"><b>200,000</b><span>Starting balance</span></div>
           <div class="w-stat"><b>60</b><span>Actions / round cap</span></div>
         </div>
@@ -1714,7 +1714,7 @@ header > .topbar .button {
               <option value="ranked">Ranked · S11</option>
               <option value="poolRanked">Pool Ranked · S13</option>
               <option value="liquidation">Liquidation · S12</option>
-              <option value="practice">Practice · 30s</option>
+              <option value="practice">Practice · 60s</option>
             </select>
           </div>
           <button class="button" type="button" data-demo-open title="Simulated game, no wallet">🎮 Demo</button>
@@ -1853,7 +1853,7 @@ header > .topbar .button {
           <div id="bandar-queue" aria-label="Queued actions — collect now, sign together">
             <div class="queue-head"><strong>🧾 Collect actions, sign together</strong>
               <span id="bandar-queue-signs" class="fine"></span></div>
-            <p class="fine" style="margin:4px 0 8px">Too many wallet signs? Queue several moves first (dial + tools, tap “+ Queue”), then sign the whole batch in one flow. Queueing works while the room seals — handy in 30s Practice rounds. Queue clears when the round changes.</p>
+            <p class="fine" style="margin:4px 0 8px">Too many wallet signs? Queue several moves first (dial + tools, tap “+ Queue”), then sign the whole batch in one flow. Queueing works while the room seals — handy in 60s Practice rounds. Queue clears when the round changes.</p>
             <div class="queue-row">
               <button class="button" type="button" id="bandar-queue-add">+ Queue this move</button>
               <button class="button" type="button" id="bandar-queue-clear" hidden>Clear</button>
@@ -1986,7 +1986,7 @@ header > .topbar .button {
     </main>
     <footer><span>BE A WHALE</span><span>SEPOLIA / POWERED BY ZAMA FHEVM</span></footer>
   </div>
-  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=606fa2f0"></script>
+  <script src="./js/engine.js"></script><script src="./js/ui.js"></script><script type="module" src="./bundle.js?v=fc5d69f5"></script>
 
   <script>
     (function(){
